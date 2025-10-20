@@ -196,14 +196,16 @@
         <section class="hero relative flex items-center pt-20 md:pt-24">
           <div class="absolute inset-0">
             <!-- Subtle background video (behind gradients) -->
-            <video class="absolute inset-0 w-full h-full object-cover opacity-90 pointer-events-none" autoplay muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" style="filter: blur(1px) saturate(1.05);">
+            <video class="absolute inset-0 w-full h-full object-cover opacity-100 pointer-events-none hero-video" autoplay muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" style="filter: blur(1.5px) saturate(1.2) contrast(1.08);">
               <source src="/uploads/Logo_Animation_for_Website_Hero.mp4" type="video/mp4" />
             </video>
             <div class="absolute inset-0 bg-gradient-to-br from-violet-100/40 via-white to-teal-100/40"></div>
+            <!-- Brand tint overlay (soft) -->
+            <div class="absolute inset-0 pointer-events-none" style="mix-blend-mode: overlay; background: linear-gradient(135deg, rgba(139,92,246,0.08), rgba(20,184,166,0.08));"></div>
             <div class="absolute top-20 left-10 w-72 h-72 bg-violet-300/20 rounded-full blur-3xl"></div>
             <div class="absolute bottom-20 right-10 w-96 h-96 bg-teal-300/20 rounded-full blur-3xl"></div>
             <!-- Bottom fade to blend hero into next section -->
-            <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent via-white/80 to-white"></div>
+            <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-b from-transparent via-white/85 to-white"></div>
           </div>
           <div class="relative z-10 w-full px-5">
             <div class="max-w-xl">
