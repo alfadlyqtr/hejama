@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+  <head>
+    <!-- Meta: Core -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+    <!-- Meta: PWA & Theming -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="theme-color" content="#c5a052" />
+
+    <title>hejama</title>
+    <meta name="description" content="Restore your health with expert physiotherapy and hijama in Doha. Personalized, science-backed care for men and women." />
+
+    <!-- Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      // Tailwind Config: Custom colors (gold & turquoise), shadows, container
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'system-ui', 'ui-sans-serif', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'Noto Sans', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'],
+            },
+            colors: {
+              gold: {
+                DEFAULT: '#c5a052', // rich gold accent
+                dark: '#a78842',
+                light: '#e3cb86',
+              },
+              turquoise: {
+                DEFAULT: '#14b8a6', // modern turquoise (teal-500)
+                dark: '#0d9488',
+                light: '#5eead4',
+              },
+            },
+            boxShadow: {
+              soft: '0 8px 24px rgba(0, 0, 0, 0.08)',
+              lift: '0 14px 28px rgba(0, 0, 0, 0.12)',
+              btn: '0 10px 20px rgba(197, 160, 82, 0.35)',
+              btnAlt: '0 10px 20px rgba(20, 184, 166, 0.35)',
+            },
+            screens: {
+              'xs': '390px',
+            },
+          },
+        },
+        darkMode: 'media',
+      };
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+    <!-- Base Styles: App background and safe-area handling -->
+    <style>
+      :root {
+        color-scheme: light;
+        --safe-top: env(safe-area-inset-top);
+        --safe-right: env(safe-area-inset-right);
+        --safe-bottom: env(safe-area-inset-bottom);
+        --safe-left: env(safe-area-inset-left);
+      }
+      html, body {
+        height: 100%;
+      }
+      body {
+        /* Subtle layered gradients to enhance glass backdrops */
+        background: radial-gradient(1200px 800px at 20% 0%, #e6f7f5 0%, rgba(230,247,245,0.6) 30%, transparent 60%),
+                    linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+        -webkit-tap-highlight-color: transparent;
+      }
+    </style>
+  </head>
+  <body class="h-full font-sans text-gray-800 antialiased selection:bg-turquoise/10 selection:text-gray-900">
+    <!-- App Shell: centers content on large screens, mobile-first full width -->
+    <div class="min-h-full w-full flex justify-center">
+      <main
+        class="relative w-full max-w-md sm:max-w-lg md:max-w-2xl lg:max-w-3xl bg-white shadow-soft md:shadow-lift md:rounded-3xl md:my-8 overflow-clip"
+        style="padding-top: var(--safe-top); padding-bottom: var(--safe-bottom);"
+      >
+        <!-- Header removed -->
+
+        <!-- Hero: Full height feel on mobile -->
+        <section class="relative h-[88vh] min-h-[560px] flex items-center">
+          <div class="absolute inset-0 bg-gradient-to-b from-white via-white to-slate-50/60"></div>
+          <div class="relative z-10 w-full px-5">
+            <div class="max-w-xl">
+              <h1 class="text-3xl xs:text-4xl md:text-5xl font-extrabold leading-tight tracking-tight text-gray-900" data-i18n="hero.title">
+                Restore Your Health with Expert Physiotherapy & Hijama
+              </h1>
+              <p class="mt-4 text-base xs:text-lg text-gray-600" data-i18n="hero.subtitle">
+                Personalized, science-backed care for men and women in Doha.
+              </p>
+
+              <!-- CTAs: Prominent, 3D effect -->
+              <div class="mt-8 grid grid-cols-1 xs:grid-cols-2 gap-3">
+                <a
+                  href="#book-men"
+                  class="group inline-flex items-center justify-center rounded-xl bg-gradient-to-br from-amber-400 via-amber-500 to-amber-600 text-white font-semibold px-5 py-3 shadow-2xl hover:shadow-[0_24px_48px_rgba(0,0,0,0.25)] transition-transform duration-200 transform hover:scale-[1.03] active:scale-100 ring-1 ring-white/40"
+                  style="text-shadow: 0 1px 0 rgba(0,0,0,0.08);"
+                >
+                  <span class="mr-2" data-i18n="cta.men">Book Appointment for Men</span>
+                  <i data-lucide="arrow-right" class="w-5 h-5 opacity-90 group-hover:translate-x-0.5 transition"></i>
+                </a>
+                <a
+                  href="#book-women"
+                  class="group inline-flex items-center justify-center rounded-xl bg-gradient-to-br from-teal-400 via-teal-500 to-teal-600 text-white font-semibold px-5 py-3 shadow-2xl hover:shadow-[0_24px_48px_rgba(0,0,0,0.25)] transition-transform duration-200 transform hover:scale-[1.03] active:scale-100 ring-1 ring-white/40"
+                  style="text-shadow: 0 1px 0 rgba(0,0,0,0.08);"
+                >
+                  <span class="mr-2" data-i18n="cta.women">Book Appointment for Women</span>
+                  <i data-lucide="arrow-right" class="w-5 h-5 opacity-90 group-hover:translate-x-0.5 transition"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Services Overview -->
+        <section class="px-5 py-10 bg-white">
+          <div class="max-w-5xl mx-auto">
+            <h2 class="text-xl xs:text-2xl font-bold text-gray-900 mb-5" data-i18n="services.title">Our Core Services</h2>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-5">
+              <!-- Card: Hijama -->
+              <div
+                class="group rounded-2xl bg-white/30 backdrop-blur-xl border border-white/60 ring-1 ring-white/40 p-4 shadow-2xl transition-transform duration-200 hover:scale-[1.03] hover:shadow-[0_24px_48px_rgba(0,0,0,0.25)] cursor-pointer"
+              >
+                <div class="h-10 w-10 rounded-xl bg-gold/10 flex items-center justify-center mb-3">
+                  <i data-lucide="droplets" class="w-5 h-5 text-gold"></i>
+                </div>
+                <div class="font-semibold text-gray-900" data-i18n="services.hijama.title">Hijama (Cupping)</div>
+                <p class="mt-1 text-sm text-gray-600" data-i18n="services.hijama.desc">Traditional therapy to promote circulation and recovery.</p>
+              </div>
+
+              <!-- Card: Physiotherapy -->
+              <div
+                class="group rounded-2xl bg-white/30 backdrop-blur-xl border border-white/60 ring-1 ring-white/40 p-4 shadow-2xl transition-transform duration-200 hover:scale-[1.03] hover:shadow-[0_24px_48px_rgba(0,0,0,0.25)] cursor-pointer"
+              >
+                <div class="h-10 w-10 rounded-xl bg-turquoise/10 flex items-center justify-center mb-3">
+                  <i data-lucide="activity" class="w-5 h-5 text-turquoise"></i>
+                </div>
+                <div class="font-semibold text-gray-900" data-i18n="services.physio.title">Physiotherapy</div>
+                <p class="mt-1 text-sm text-gray-600" data-i18n="services.physio.desc">Evidence-based care to restore movement and function.</p>
+              </div>
+
+              <!-- Card: Dry Needling -->
+              <div
+                class="group rounded-2xl bg-white/30 backdrop-blur-xl border border-white/60 ring-1 ring-white/40 p-4 shadow-2xl transition-transform duration-200 hover:scale-[1.03] hover:shadow-[0_24px_48px_rgba(0,0,0,0.25)] cursor-pointer"
+              >
+                <div class="h-10 w-10 rounded-xl bg-gold/10 flex items-center justify-center mb-3">
+                  <i data-lucide="syringe" class="w-5 h-5 text-gold"></i>
+                </div>
+                <div class="font-semibold text-gray-900" data-i18n="services.needling.title">Dry Needling</div>
+                <p class="mt-1 text-sm text-gray-600" data-i18n="services.needling.desc">Targeted relief for muscle tension and trigger points.</p>
+              </div>
+
+              <!-- Card: Massage Therapy -->
+              <div
+                class="group rounded-2xl bg-white/30 backdrop-blur-xl border border-white/60 ring-1 ring-white/40 p-4 shadow-2xl transition-transform duration-200 hover:scale-[1.03] hover:shadow-[0_24px_48px_rgba(0,0,0,0.25)] cursor-pointer"
+              >
+                <div class="h-10 w-10 rounded-xl bg-turquoise/10 flex items-center justify-center mb-3">
+                  <i data-lucide="hand-heart" class="w-5 h-5 text-turquoise"></i>
+                </div>
+                <div class="font-semibold text-gray-900" data-i18n="services.massage.title">Massage Therapy</div>
+                <p class="mt-1 text-sm text-gray-600" data-i18n="services.massage.desc">Relaxation and recovery through therapeutic touch.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Modal removed on homepage -->
+
+        <!-- Trust & Team -->
+        <section class="px-5 py-10 bg-slate-50">
+          <div class="max-w-5xl mx-auto">
+            <h2 class="text-xl xs:text-2xl font-bold text-gray-900 mb-5" data-i18n="trust.title">Expert Care You Can Trust</h2>
+
+            <div class="grid md:grid-cols-2 gap-6 md:gap-10">
+              <!-- Left: Intro -->
+              <div class="rounded-2xl bg-white/30 backdrop-blur-xl border border-white/60 ring-1 ring-white/40 p-5 shadow-2xl transition-transform duration-200 hover:scale-[1.03] hover:shadow-[0_24px_48px_rgba(0,0,0,0.25)]">
+                <p class="text-gray-700 leading-relaxed">
+                  Meet our dedicated physical therapists,
+                  <span class="font-semibold text-gray-900">Mohammed Ziad</span> and
+                  <span class="font-semibold text-gray-900">Marwa Al-Khaled</span>.
+                  With years of experience, they provide tailored treatments to help you achieve your wellness goals.
+                </p>
+              </div>
+
+              <!-- Right: Testimonial (static placeholder) -->
+              <div class="rounded-2xl bg-white/30 backdrop-blur-xl border border-white/60 ring-1 ring-white/40 p-5 shadow-2xl transition-transform duration-200 hover:scale-[1.03] hover:shadow-[0_24px_48px_rgba(0,0,0,0.25)]">
+                <div class="flex items-start gap-3">
+                  <div class="h-10 w-10 rounded-full bg-gold/10 flex items-center justify-center shrink-0">
+                    <i data-lucide="quote" class="w-5 h-5 text-gold"></i>
+                  </div>
+                  <blockquote class="text-gray-700">
+                    “An exceptional and professional experience. I felt better after just one session.”
+                    <footer class="mt-2 text-sm text-gray-500">— A. Al-Mansoori</footer>
+                  </blockquote>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Instagram Feed Placeholder -->
+        <section class="px-5 py-10 bg-white">
+          <div class="max-w-5xl mx-auto">
+            <h2 class="text-xl xs:text-2xl font-bold text-gray-900 mb-5" data-i18n="instagram.title">Follow Our Journey</h2>
+
+            <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 xs:gap-3">
+              <!-- Six square placeholders -->
+              <div class="aspect-square rounded-xl bg-slate-100 border border-slate-200 overflow-hidden hover:shadow-soft transition">
+                <div class="w-full h-full bg-gradient-to-br from-slate-100 to-slate-200"></div>
+              </div>
+              <div class="aspect-square rounded-xl bg-slate-100 border border-slate-200 overflow-hidden hover:shadow-soft transition">
+                <div class="w-full h-full bg-gradient-to-br from-slate-100 to-slate-200"></div>
+              </div>
+              <div class="aspect-square rounded-xl bg-slate-100 border border-slate-200 overflow-hidden hover:shadow-soft transition">
+                <div class="w-full h-full bg-gradient-to-br from-slate-100 to-slate-200"></div>
+              </div>
+              <div class="aspect-square rounded-xl bg-slate-100 border border-slate-200 overflow-hidden hover:shadow-soft transition">
+                <div class="w-full h-full bg-gradient-to-br from-slate-100 to-slate-200"></div>
+              </div>
+              <div class="aspect-square rounded-xl bg-slate-100 border border-slate-200 overflow-hidden hover:shadow-soft transition">
+                <div class="w-full h-full bg-gradient-to-br from-slate-100 to-slate-200"></div>
+              </div>
+              <div class="aspect-square rounded-xl bg-slate-100 border border-slate-200 overflow-hidden hover:shadow-soft transition">
+                <div class="w-full h-full bg-gradient-to-br from-slate-100 to-slate-200"></div>
+              </div>
+            </div>
+
+            <div class="mt-6">
+              <a
+                href="https://instagram.com"
+                target="_blank"
+                rel="noopener"
+                class="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 font-semibold text-gray-800 hover:bg-slate-50 hover:shadow-soft transition"
+              >
+                <i data-lucide="instagram" class="w-5 h-5 text-gray-700"></i>
+                <span data-i18n="instagram.follow">Follow us on Instagram</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Footer: Minimal, app-like -->
+        <footer class="px-5 pt-6 pb-8 bg-white border-t border-slate-200">
+          <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <!-- Socials -->
+            <div class="flex items-center gap-4">
+              <a href="#" aria-label="Instagram" class="p-2 rounded-full border border-slate-200 hover:bg-slate-50 transition">
+                <i data-lucide="instagram" class="w-5 h-5 text-gray-700"></i>
+              </a>
+              <a href="#" aria-label="Facebook" class="p-2 rounded-full border border-slate-200 hover:bg-slate-50 transition">
+                <i data-lucide="facebook" class="w-5 h-5 text-gray-700"></i>
+              </a>
+              <a href="#" aria-label="TikTok" class="p-2 rounded-full border border-slate-200 hover:bg-slate-50 transition">
+                <i data-lucide="music-3" class="w-5 h-5 text-gray-700"></i>
+              </a>
+            </div>
+
+            <!-- Copyright -->
+            <div class="text-sm text-gray-500 text-center">
+              © 2025 Zeyad & Marwa Physiotherapy
+            </div>
+
+            <!-- Language toggle again (single button) -->
+            <button type="button" class="lang-toggle inline-flex items-center rounded-full bg-white/40 backdrop-blur-xl border border-white/60 ring-1 ring-white/40 px-3 py-1.5 text-xs font-semibold text-gray-800 hover:bg-white/60 transition" aria-label="Toggle language">
+              العربية
+            </button>
+          </div>
+        </footer>
+      </main>
+    </div>
+
+    
+
+    <!-- Inline PWA Manifest + Service Worker (single-file constraint) -->
+    <script>
+      // Create a minimal manifest dynamically and attach to DOM.
+      (function attachManifest() {
+        const manifest = {
+          name: "hejama",
+          short_name: "hejama",
+          description: "Premium physiotherapy & hijama in Doha.",
+          start_url: ".",
+          display: "standalone",
+          background_color: "#ffffff",
+          theme_color: "#c5a052",
+          icons: [
+            // Replace with real icons later; keeping placeholders for now
+            { src: "logo.png", sizes: "192x192", type: "image/png", purpose: "any maskable" }
+          ]
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("link");
+        link.rel = "manifest";
+        link.href = url;
+        document.head.appendChild(link);
+      })();
+
+      // Register a very small, inline service worker using a Blob URL to satisfy PWA installability in a single file.
+      (function registerInlineSW() {
+        if (!('serviceWorker' in navigator)) return;
+        const swCode = `
+          self.addEventListener('install', (e) => {
+            e.waitUntil((async () => {
+              const cache = await caches.open('zm-app-shell-v1');
+              await cache.addAll([
+                './',
+              ]);
+            })());
+            self.skipWaiting();
+          });
+
+          self.addEventListener('activate', (e) => {
+            e.waitUntil(self.clients.claim());
+          });
+
+          self.addEventListener('fetch', (event) => {
+            const { request } = event;
+            if (request.method !== 'GET') return;
+            // Simple app-shell cache-first, then network fallback
+            event.respondWith((async () => {
+              const cached = await caches.match(request);
+              if (cached) return cached;
+              try {
+                const response = await fetch(request);
+                return response;
+              } catch (err) {
+                // Basic offline fallback: return a simple Response if navigation fails
+                if (request.mode === 'navigate') {
+                  return new Response('<h1>Offline</h1><p>Please check your connection.</p>', {
+                    headers: { 'Content-Type': 'text/html' }
+                  });
+                }
+                throw err;
+              }
+            })());
+          });
+        `;
+        const blob = new Blob([swCode], { type: 'text/javascript' });
+        const swUrl = URL.createObjectURL(blob);
+        navigator.serviceWorker.register(swUrl, { scope: './' }).catch(console.error);
+      })();
+    </script>
+
+    <!-- Enhance icons after DOM is ready -->
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        if (window.lucide?.createIcons) {
+          window.lucide.createIcons();
+        }
+      });
+    </script>
+
+    <!-- Services modal interactivity -->
+    <script>
+      (function () {
+        let lastFocused = null;
+        const modal = document.getElementById('service-modal');
+        const overlay = document.getElementById('modal-overlay');
+        const closeBtn = document.getElementById('modal-close');
+        const titleEl = document.getElementById('modal-title');
+        const descEl = document.getElementById('modal-desc');
+
+        function openModal(title, desc) {
+          lastFocused = document.activeElement;
+          titleEl.textContent = title || '';
+          descEl.textContent = desc || '';
+          modal.classList.remove('hidden');
+          document.documentElement.classList.add('overflow-hidden');
+          closeBtn.focus({ preventScroll: true });
+        }
+
+        function closeModal() {
+          modal.classList.add('hidden');
+          document.documentElement.classList.remove('overflow-hidden');
+          if (lastFocused && typeof lastFocused.focus === 'function') {
+            lastFocused.focus({ preventScroll: true });
+          }
+        }
+
+        // Bind service cards
+        document.querySelectorAll('.service-card').forEach(card => {
+          card.addEventListener('click', () => {
+            const title = card.getAttribute('data-title');
+            const desc = card.getAttribute('data-desc');
+            openModal(title, desc);
+          });
+        });
+
+        // Close interactions
+        overlay?.addEventListener('click', closeModal);
+        closeBtn?.addEventListener('click', closeModal);
+        document.addEventListener('keydown', (e) => {
+          if (!modal.classList.contains('hidden') && e.key === 'Escape') {
+            closeModal();
+          }
+        });
+      })();
+    </script>
+
+    <!-- Simple i18n: EN / AR toggle -->
+    <script>
+      (function () {
+        const dict = {
+          en: {
+            'app.name': 'Zeyad & Marwa',
+            'hero.title': 'Restore Your Health with Expert Physiotherapy & Hijama',
+            'hero.subtitle': 'Personalized, science-backed care for men and women in Doha.',
+            'cta.men': 'Book Appointment for Men',
+            'cta.women': 'Book Appointment for Women',
+            'services.title': 'Our Core Services',
+            'services.hijama.title': 'Hijama (Cupping)',
+            'services.hijama.desc': 'Traditional therapy to promote circulation and recovery.',
+            'services.physio.title': 'Physiotherapy',
+            'services.physio.desc': 'Evidence-based care to restore movement and function.',
+            'services.needling.title': 'Dry Needling',
+            'services.needling.desc': 'Targeted relief for muscle tension and trigger points.',
+            'services.massage.title': 'Massage Therapy',
+            'services.massage.desc': 'Relaxation and recovery through therapeutic touch.',
+            'trust.title': 'Expert Care You Can Trust',
+            'instagram.title': 'Follow Our Journey',
+            'instagram.follow': 'Follow us on Instagram',
+            'nav.home': 'Home',
+            'nav.services': 'Services',
+            'nav.about': 'About',
+            'nav.contact': 'Contact',
+          },
+          ar: {
+            'app.name': 'زياد ومروة',
+            'hero.title': 'استعد صحتك مع العلاج الطبيعي والحجامة بخبرة',
+            'hero.subtitle': 'رعاية شخصية مدعومة بالعلم للرجال والنساء في الدوحة.',
+            'cta.men': 'حجز موعد للرجال',
+            'cta.women': 'حجز موعد للنساء',
+            'services.title': 'خدماتنا الأساسية',
+            'services.hijama.title': 'الحجامة',
+            'services.hijama.desc': 'علاج تقليدي لتعزيز الدورة الدموية والتعافي.',
+            'services.physio.title': 'العلاج الطبيعي',
+            'services.physio.desc': 'رعاية قائمة على الأدلة لاستعادة الحركة والوظيفة.',
+            'services.needling.title': 'الوخز الجاف',
+            'services.needling.desc': 'تخفيف مستهدف لشد العضلات ونقاط الزناد.',
+            'services.massage.title': 'التدليك العلاجي',
+            'services.massage.desc': 'الاسترخاء والتعافي عبر اللمس العلاجي.',
+            'trust.title': 'رعاية خبيرة يمكنك الوثوق بها',
+            'instagram.title': 'تابع رحلتنا',
+            'instagram.follow': 'تابعنا على إنستغرام',
+            'nav.home': 'الرئيسية',
+            'nav.services': 'الخدمات',
+            'nav.about': 'من نحن',
+            'nav.contact': 'اتصال',
+          }
+        };
+
+        function setToggleLabels(current) {
+          const nextLabel = current === 'ar' ? 'English' : 'العربية';
+          document.querySelectorAll('.lang-toggle').forEach(btn => {
+            btn.textContent = nextLabel;
+          });
+        }
+
+        function applyLang(lang) {
+          const strings = dict[lang] || dict.en;
+          document.documentElement.lang = lang;
+          document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+          document.body.style.fontFamily = 'Inter, system-ui, ui-sans-serif, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol';
+
+          document.querySelectorAll('[data-i18n]').forEach(el => {
+            const key = el.getAttribute('data-i18n');
+            if (strings[key]) el.textContent = strings[key];
+          });
+
+          setToggleLabels(lang);
+          localStorage.setItem('lang', lang);
+        }
+
+        function setupLangControls() {
+          document.querySelectorAll('.lang-toggle').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const current = (document.documentElement.lang || 'en');
+              const next = current === 'ar' ? 'en' : 'ar';
+              applyLang(next);
+            });
+          });
+        }
+
+        function detectInitialLang() {
+          const saved = localStorage.getItem('lang');
+          if (saved) return saved;
+          const nav = navigator;
+          const cand = (nav.languages && nav.languages[0]) || nav.language || nav.userLanguage || 'en';
+          const lower = String(cand).toLowerCase();
+          if (lower.startsWith('ar')) return 'ar';
+          return 'en';
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+          setupLangControls();
+          applyLang(detectInitialLang());
+        });
+      })();
+    </script>
+  </body>
+</html>

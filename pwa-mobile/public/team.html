@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>hejama — Team</title>
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: { sans: ['Inter','system-ui','ui-sans-serif','Segoe UI','Roboto','Helvetica Neue','Arial','Noto Sans'] },
+            colors: {
+              gold: { DEFAULT: '#c5a052', dark: '#a78842', light: '#e3cb86' },
+              turquoise: { DEFAULT: '#14b8a6', dark: '#0d9488', light: '#5eead4' }
+            },
+            boxShadow: {
+              soft: '0 8px 24px rgba(0,0,0,0.08)',
+              lift: '0 16px 32px rgba(0,0,0,0.14)',
+              card: '0 20px 40px rgba(20, 184, 166, 0.18)',
+              glass: 'inset 0 1px 0 rgba(255,255,255,0.35), 0 10px 25px rgba(0,0,0,0.08)'
+            },
+            screens: { xs: '390px' }
+          }
+        },
+        darkMode: 'media'
+      }
+    </script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+    <style>
+      html, body { height:100%; overflow-x:hidden; }
+      :root { --safe-top: env(safe-area-inset-top); --safe-bottom: env(safe-area-inset-bottom); }
+      body{
+        background:
+          radial-gradient(circle at 20% 10%, rgba(139,92,246,0.15) 0%, transparent 50%),
+          radial-gradient(circle at 80% 80%, rgba(236,72,153,0.12) 0%, transparent 50%),
+          radial-gradient(circle at 40% 60%, rgba(20,184,166,0.1) 0%, transparent 50%),
+          linear-gradient(135deg, #fafafa 0%, #f0f9ff 100%);
+        -webkit-tap-highlight-color: transparent;
+        padding-top: 6.5rem;
+      }
+      .glass{background:rgba(255,255,255,0.65);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.6)}
+      .cta-3d{ box-shadow: 0 14px 34px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.25); transition: box-shadow .3s ease, transform .3s ease; }
+      .cta-3d:hover{ box-shadow: 0 22px 50px rgba(0,0,0,0.26), inset 0 1px 0 rgba(255,255,255,0.3); transform: translateY(-2px); }
+      .card{ box-shadow: 0 14px 34px rgba(0,0,0,0.16); transition: box-shadow .3s ease, transform .3s ease; }
+      .card:hover{ box-shadow: 0 22px 50px rgba(0,0,0,0.24); transform: translateY(-2px); }
+      .mobile-header{ top:0 !important; }
+      .img-gloss{ position:absolute; inset:0; border-radius:inherit; background: linear-gradient(110deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.35) 50%, rgba(255,255,255,0) 100%); pointer-events:none; }
+      /* Organic splash blobs */
+      .splash-pink{ position:absolute; top:6%; left:14%; width:72%; height:86%; border-radius:56px; filter:blur(22px); opacity:.60; z-index:0;
+        background:
+          radial-gradient(35% 45% at 18% 52%, rgba(244,114,182,0.55), transparent 62%),
+          radial-gradient(36% 42% at 52% 42%, rgba(236,72,153,0.50), transparent 65%),
+          radial-gradient(30% 40% at 82% 60%, rgba(139,92,246,0.42), transparent 62%),
+          radial-gradient(24% 34% at 65% 75%, rgba(251,113,133,0.35), transparent 60%);
+      }
+      .splash-teal{ position:absolute; top:6%; left:12%; width:76%; height:86%; border-radius:56px; filter:blur(22px); opacity:.60; z-index:0;
+        background:
+          radial-gradient(35% 45% at 20% 50%, rgba(16,185,129,0.5), transparent 62%),
+          radial-gradient(36% 42% at 55% 40%, rgba(20,184,166,0.45), transparent 65%),
+          radial-gradient(30% 40% at 80% 60%, rgba(6,182,212,0.5), transparent 62%),
+          radial-gradient(24% 34% at 65% 78%, rgba(59,130,246,0.28), transparent 60%);
+      }
+    </style>
+  </head>
+  <body class="h-full font-sans text-gray-800 antialiased selection:bg-turquoise/10 selection:text-gray-900">
+    <!-- Shared Mobile Header injected by /mobile-header.js -->
+    <div class="min-h-full w-full flex justify-center">
+      <main class="relative w-full max-w-md sm:max-w-lg md:max-w-4xl lg:max-w-5xl bg-white md:rounded-3xl md:my-8 overflow-clip shadow-soft" style="padding-top:var(--safe-top);padding-bottom:var(--safe-bottom)">
+
+        <!-- Hero -->
+        <section class="relative">
+          <div class="absolute inset-0 bg-gradient-to-b from-white via-white to-slate-50/60"></div>
+          <div class="relative z-10 px-5 pt-6 pb-4">
+            <!-- EN -->
+            <div data-lang="en">
+              <div class="inline-flex items-center gap-2 mb-3 px-4 py-2 rounded-full bg-violet-100 border border-violet-200 transform transition will-change-transform hover:scale-105 active:scale-95" style="box-shadow: 0 10px 24px rgba(139,92,246,0.30);">
+                <i data-lucide="users" class="w-4 h-4 text-violet-600"></i>
+                <span class="text-sm font-semibold text-violet-700">Our Team</span>
+              </div>
+              <h1 class="text-3xl xs:text-4xl md:text-5xl font-black tracking-tight" style="background:linear-gradient(135deg,#8b5cf6 0%, #14b8a6 100%); -webkit-background-clip:text; background-clip:text; color:transparent;">Meet the People Behind Hejama</h1>
+              <p class="mt-3 text-slate-700 max-w-2xl">Dedicated, certified professionals providing compassionate, science‑backed care.</p>
+            </div>
+            <!-- AR -->
+            <div data-lang="ar" dir="rtl">
+              <div class="inline-flex items-center gap-2 mb-3 px-4 py-2 rounded-full bg-violet-100 border border-violet-200 transform transition will-change-transform hover:scale-105 active:scale-95" style="box-shadow: 0 10px 24px rgba(139,92,246,0.30);">
+                <i data-lucide="users" class="w-4 h-4 text-violet-600"></i>
+                <span class="text-sm font-semibold text-violet-700">فريقنا</span>
+              </div>
+              <h1 class="text-3xl xs:text-4xl md:text-5xl font-black tracking-tight" style="background:linear-gradient(135deg,#8b5cf6 0%, #14b8a6 100%); -webkit-background-clip:text; background-clip:text; color:transparent;">تعرّف على فريق حجامة</h1>
+              <p class="mt-3 text-slate-700 max-w-2xl">فريق محترف معتمد يقدّم رعاية رحيمة قائمة على الأدلة العلمية.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Team grid -->
+        <section class="px-5 pb-10 bg-white">
+          <div class="max-w-5xl mx-auto space-y-8">
+
+            <!-- Member 1: Marwa Al‑Khaled -->
+            <article class="relative">
+              <!-- BG: Pink Heart -->
+              <div class="block pointer-events-none absolute z-0 -left-6 -top-12 opacity-90" aria-hidden="true">
+                <svg width="680" height="680" viewBox="0 0 200 200" fill="none">
+                  <defs>
+                    <linearGradient id="bgHeart" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#f472b6" />
+                      <stop offset="60%" stop-color="#ec4899" />
+                      <stop offset="100%" stop-color="#8b5cf6" />
+                    </linearGradient>
+                    <filter id="bgSoft" x="-20%" y="-20%" width="140%" height="140%">
+                      <feGaussianBlur stdDeviation="16" />
+                    </filter>
+                  </defs>
+                  <path d="M100 180 C60 150 20 120 20 80 C20 55 40 40 60 40 C77 40 90 50 100 65 C110 50 123 40 140 40 C160 40 180 55 180 80 C180 120 140 150 100 180 Z" fill="url(#bgHeart)" filter="url(#bgSoft)"/>
+                </svg>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-12 items-center gap-6">
+                <!-- Extraordinary 3D photo frame -->
+                <div class="md:col-span-5 relative group [perspective:1200px] z-10">
+                  <div class="absolute -inset-3 rounded-[32px] bg-gradient-to-br from-violet-300/50 via-transparent to-teal-300/50 blur-2xl opacity-90 group-hover:opacity-100 transition"></div>
+                  <div class="relative rounded-[28px] overflow-hidden [transform-style:preserve-3d] shadow-[0_30px_70px_rgba(0,0,0,0.25)] ring-1 ring-white/70 transition duration-500">
+                    <div class="img-gloss"></div>
+                    <!-- reflective gloss -->
+                    <div class="pointer-events-none absolute inset-0 bg-[linear-gradient(110deg,rgba(255,255,255,0.0)_0%,rgba(255,255,255,0.25)_35%,rgba(255,255,255,0.0)_65%)] translate-x-[-120%] group-hover:translate-x-[120%] transition-transform duration-1000"></div>
+                    <!-- subtle parallax light blobs -->
+                    <div class="pointer-events-none absolute -top-10 -left-10 w-48 h-48 bg-violet-300/30 rounded-full blur-3xl"></div>
+                    <div class="pointer-events-none absolute -bottom-10 -right-10 w-56 h-56 bg-teal-300/30 rounded-full blur-3xl"></div>
+                    <img src="/uploads/Marwa Al-Khaled.webp" alt="Marwa Al‑Khaled" class="relative w-full h-80 md:h-[560px] object-cover object-top rounded-3xl ring-1 ring-white/70 shadow-[0_22px_50px_rgba(0,0,0,0.25)] transform group-hover:scale-[1.01] transition duration-300" />
+                  </div>
+                  <!-- Achievements under image (Marwa) -->
+                  <div class="mt-3" data-lang="en">
+                    <div class="rounded-2xl bg-white/80 backdrop-blur border border-white/70 shadow-[0_12px_28px_rgba(0,0,0,0.12)] p-4">
+                      <div class="flex items-center gap-2 mb-2 text-violet-700 font-bold"><i data-lucide="trophy" class="w-4 h-4"></i><span>Notable Achievements</span></div>
+                      <ul class="text-sm text-gray-700 space-y-1">
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle" class="w-4 h-4 text-emerald-500 mt-0.5"></i><span>Relieved chronic joint and muscle pain for many clients.</span></li>
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle" class="w-4 h-4 text-emerald-500 mt-0.5"></i><span>Improved hormonal balance and menstrual symptoms.</span></li>
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle" class="w-4 h-4 text-emerald-500 mt-0.5"></i><span>Supported fertility‑related cases with integrative rehab.</span></li>
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle" class="w-4 h-4 text-emerald-500 mt-0.5"></i><span>Reduced anxiety and stress; enhanced sleep and vitality.</span></li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="mt-3" data-lang="ar" dir="rtl">
+                    <div class="rounded-2xl bg-white/80 backdrop-blur border border-white/70 shadow-[0_12px_28px_rgba(0,0,0,0.12)] p-4 text-right">
+                      <div class="flex items-center gap-2 mb-2 text-pink-700 font-bold"><i data-lucide="trophy" class="w-4 h-4"></i><span>الإنجازات البارزة</span></div>
+                      <ul class="text-sm text-gray-700 space-y-1">
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle" class="w-4 h-4 text-emerald-500 mt-0.5"></i><span>مساعدة حالات عديدة في تحسّن آلام المفاصل والصداع المزمن.</span></li>
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle" class="w-4 h-4 text-emerald-500 mt-0.5"></i><span>تحسين أعراض اضطراب الهرمونات وآلام الدورة.</span></li>
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle" class="w-4 h-4 text-emerald-500 mt-0.5"></i><span>دعم حالات تأخر الإنجاب عبر برامج تأهيلية متكاملة.</span></li>
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle" class="w-4 h-4 text-emerald-500 mt-0.5"></i><span>تقليل التوتر والقلق وتحسين جودة النوم وزيادة النشاط.</span></li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+                <!-- Curved ribbon between image and text (female) -->
+                <div class="hidden md:block absolute inset-0 pointer-events-none" aria-hidden="true">
+                  <svg class="absolute left-1/4 top-0 h-[640px] w-[720px]" viewBox="0 0 600 600" fill="none">
+                    <defs>
+                      <linearGradient id="marwaRibbon" x1="0" y1="0" x2="600" y2="600" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#f472b6" stop-opacity="0.60"/>
+                        <stop offset="45%" stop-color="#ec4899" stop-opacity="0.55"/>
+                        <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0.50"/>
+                      </linearGradient>
+                      <filter id="softBlur" x="-20%" y="-20%" width="140%" height="140%">
+                        <feGaussianBlur stdDeviation="20"/>
+                      </filter>
+                    </defs>
+                    <path d="M60,80 C180,60 260,160 360,200 C460,240 520,300 540,360 C560,420 520,470 430,490 C340,510 220,500 160,470 C100,440 80,380 90,320 C100,260 120,180 60,80 Z" fill="url(#marwaRibbon)" filter="url(#softBlur)"/>
+                  </svg>
+                </div>
+                
+                
+                <!-- Bio card EN -->
+                <div class="md:col-span-6 relative z-10" data-lang="en">
+                  <div class="relative z-10">
+                    <div class="absolute -inset-1 rounded-[28px] bg-gradient-to-br from-violet-200/40 to-teal-200/40 blur-xl"></div>
+                    <div class="relative z-10 rounded-[28px] bg-white/95 border border-white/70 shadow-[0_26px_56px_rgba(0,0,0,0.18)] p-6 md:p-7 transform transition will-change-transform hover:-translate-y-1 hover:scale-[1.01] flex flex-col min-h-[520px] md:min-h-[560px]">
+                      <div class="inline-flex items-center gap-2 mb-2 px-3 py-1.5 rounded-full bg-white/80 backdrop-blur-sm border border-violet-200 shadow-lg">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-violet-600"></i>
+                        <span class="text-xs font-semibold text-violet-700">Women’s Health • Hijama • Dry Needling</span>
+                      </div>
+                      <h3 class="text-2xl font-extrabold text-gray-900">Marwa Al‑Khaled</h3>
+                      <p class="text-sm font-semibold text-gray-500 mt-1">Physiotherapist and Hijama Practitioner</p>
+                      <p class="mt-3 text-sm text-gray-700">Graduated: 2010 · Nationality: Syrian · Languages: Arabic, English, French.</p>
+                      <p class="mt-3 text-sm text-gray-700">Marwa has substantial experience across Syrian hospitals and medical centers in Qatar, with a special focus on women’s health in physiotherapy and cupping. She designs integrated rehabilitation programs combining natural therapies, cupping, and dry needling to relieve hormonal issues, menstrual pain, post‑partum conditions, and support fertility‑related journeys. She also addresses muscle pain, dizziness, tinnitus, shortness of breath, tension headaches, joint pain, and neuro issues such as sciatica and spinal disc problems.</p>
+                      <div class="mt-3 text-sm text-gray-700">
+                        <span class="font-semibold">Areas of Expertise:</span>
+                        <ul class="list-disc pl-5 mt-1 space-y-1">
+                          <li>Women’s Health & Hormonal Balance: Menstrual pain, post‑partum rehab, and fertility‑support programs.</li>
+                          <li>Physiotherapy + Hijama + Dry Needling: Integrated protocols tailored to individual recovery goals.</li>
+                          <li>Spinal & Joint Care: Sciatica, disc issues, neck and back pain management.</li>
+                          <li>Headache, Dizziness, Tinnitus Relief: Addressing musculoskeletal and cervical origins.</li>
+                        </ul>
+                      </div>
+                      
+                      <div class="mt-auto pt-4 flex items-center gap-3">
+                        <a href="#" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-white transition transform hover:scale-110" aria-label="Email" style="background:linear-gradient(135deg,#8b5cf6,#14b8a6); box-shadow: 0 10px 22px rgba(139,92,246,0.35);"><i data-lucide="mail" class="w-5 h-5"></i></a>
+                        <a href="#" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-white transition transform hover:scale-110" aria-label="LinkedIn" style="background:#0A66C2; box-shadow: 0 10px 22px rgba(10,102,194,0.35);"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!-- Bio card AR -->
+                <div class="md:col-span-6 relative z-10" data-lang="ar" dir="rtl">
+                  <div class="relative z-10">
+                    <div class="absolute -inset-1 rounded-[28px] bg-gradient-to-br from-pink-200/40 to-violet-200/40 blur-xl"></div>
+                    <div class="relative z-10 rounded-[28px] bg-white/95 border border-white/70 shadow-[0_26px_56px_rgba(0,0,0,0.18)] p-6 md:p-7 transform transition will-change-transform hover:-translate-y-1 hover:scale-[1.01] text-right flex flex-col min-h-[520px] md:min-h-[560px]">
+                      <div class="inline-flex items-center gap-2 mb-2 px-3 py-1.5 rounded-full bg-white/80 backdrop-blur-sm border border-pink-200 shadow-lg">
+                        <i data-lucide="heart" class="w-4 h-4 text-pink-600"></i>
+                        <span class="text-xs font-semibold text-pink-700">صحة المرأة • الحجامة • الإبر الجافة</span>
+                      </div>
+                      <h3 class="text-2xl font-extrabold text-gray-900">المعالجة الفيزيائية مروة الخالد</h3>
+                      <p class="text-sm font-semibold text-gray-500 mt-1">معالجة فيزيائية وممارسة للحجامة والإبر الصينية الجافة</p>
+                      <p class="mt-3 text-sm text-gray-700">سنة التخرج: 2010 · الجنسية: سورية · اللغات: عربي، انجليزي، فرنسي</p>
+                      <p class="mt-3 text-sm text-gray-700">تتمتع مروة بخبرة متينة في العمل بالمستشفيات السورية والمراكز الطبية في قطر، مع تركيز خاص على صحة المرأة ضمن إطار المعالجة الفيزيائية والحجامة. تضع برامج تأهيلية متكاملة تجمع بين العلاجات الطبيعية والحجامة والإبر الجافة لمعالجة اضطرابات الهرمونات وآلام الدورة ومشكلات ما بعد الولادة ودعم رحلات الخصوبة. كما تعالج آلام العضلات والدوار وطنين الأذن وضيق التنفس والصداع عضلي المنشأ، إضافة إلى آلام المفاصل والمشاكل العصبية مثل عرق النسا والانزلاق الغضروفي.</p>
+                      <div class="mt-3 text-sm text-gray-700">
+                        <span class="font-semibold">مجالات الخبرة:</span>
+                        <ul class="list-disc pr-5 mt-1 space-y-1" style="direction:rtl; text-align:right">
+                          <li>صحة المرأة وتوازن الهرمونات: آلام الدورة، التأهيل بعد الولادة، ودعم حالات الخصوبة.</li>
+                          <li>دمج المعالجة الفيزيائية مع الحجامة والإبر الجافة: بروتوكولات مخصصة للأهداف العلاجية.</li>
+                          <li>العناية بالعمود الفقري والمفاصل: عرق النسا، الانزلاق الغضروفي، وآلام الرقبة والظهر.</li>
+                          <li>تخفيف الصداع والدوار وطنين الأذن: معالجة الأسباب العضلية والمرتبطة بالفقرات العنقية.</li>
+                        </ul>
+                      </div>
+                      
+                      <div class="mt-auto pt-4 flex items-center justify-end gap-3">
+                        <a href="#" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-white transition transform hover:scale-110" aria-label="Email" style="background:linear-gradient(135deg,#ec4899,#8b5cf6); box-shadow: 0 10px 22px rgba(236,72,153,0.35);"><i data-lucide="mail" class="w-5 h-5"></i></a>
+                        <a href="#" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-white transition transform hover:scale-110" aria-label="LinkedIn" style="background:#0A66C2; box-shadow: 0 10px 22px rgba(10,102,194,0.35);"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Member 2: Mohammed Zeyad -->
+            <article class="relative">
+              <!-- BG: Green/Blue Star -->
+              <div class="hidden md:block pointer-events-none absolute -z-10 -right-10 -top-6 opacity-70" aria-hidden="true">
+                <svg width="540" height="540" viewBox="0 0 200 200" fill="none">
+                  <defs>
+                    <linearGradient id="bgStar" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#10b981" />
+                      <stop offset="50%" stop-color="#14b8a6" />
+                      <stop offset="100%" stop-color="#06b6d4" />
+                    </linearGradient>
+                    <filter id="bgSoft2" x="-20%" y="-20%" width="140%" height="140%">
+                      <feGaussianBlur stdDeviation="12" />
+                    </filter>
+                  </defs>
+                  <path d="M100 10 L120 65 L180 75 L135 115 L145 175 L100 145 L55 175 L65 115 L20 75 L80 65 Z" fill="url(#bgStar)" filter="url(#bgSoft2)"/>
+                </svg>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-12 items-center gap-5">
+                <div class="md:col-span-5 order-last md:order-first relative group z-10">
+                  <div class="absolute -inset-2 rounded-[28px] bg-gradient-to-br from-emerald-200/60 via-white/0 to-cyan-200/60 blur-2xl opacity-80 group-hover:opacity-100 transition"></div>
+                  <div class="relative rounded-3xl overflow-hidden">
+                    <div class="img-gloss"></div>
+                    <img src="/uploads/Mohammed Zeyad.webp" alt="Mohammed Zeyad" class="relative w-full h-80 md:h-[560px] object-cover object-top rounded-3xl ring-1 ring-white/70 shadow-[0_22px_50px_rgba(0,0,0,0.25)] transform group-hover:scale-[1.01] transition duration-300">
+                  </div>
+                  <!-- Achievements under image (Mohammed) -->
+                  <div class="mt-3" data-lang="en">
+                    <div class="rounded-2xl bg-white/80 backdrop-blur border border-white/70 shadow-[0_12px_28px_rgba(0,0,0,0.12)] p-4">
+                      <div class="flex items-center gap-2 mb-2 text-emerald-700 font-bold"><i data-lucide="trophy" class="w-4 h-4"></i><span>Notable Achievements</span></div>
+                      <ul class="text-sm text-gray-700 space-y-1">
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle" class="w-4 h-4 text-emerald-500 mt-0.5"></i><span>Helped many patients overcome chronic joint and muscle pain.</span></li>
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle" class="w-4 h-4 text-emerald-500 mt-0.5"></i><span>Improved quality of life for chronic headaches, spinal, and neuro disorders.</span></li>
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle" class="w-4 h-4 text-emerald-500 mt-0.5"></i><span>Positive outcomes for dizziness, tinnitus, anxiety, and sleep issues.</span></li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="mt-3" data-lang="ar" dir="rtl">
+                    <div class="rounded-2xl bg-white/80 backdrop-blur border border-white/70 shadow-[0_12px_28px_rgba(0,0,0,0.12)] p-4 text-right">
+                      <div class="flex items-center gap-2 mb-2 text-emerald-700 font-bold"><i data-lucide="trophy" class="w-4 h-4"></i><span>الإنجازات البارزة</span></div>
+                      <ul class="text-sm text-gray-700 space-y-1">
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle" class="w-4 h-4 text-emerald-500 mt-0.5"></i><span>تمكين عدد كبير من المرضى من التغلب على آلام المفاصل والعضلات المزمنة.</span></li>
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle" class="w-4 h-4 text-emerald-500 mt-0.5"></i><span>تحسين جودة الحياة لحالات الصداع المزمن وأمراض العمود الفقري والاضطرابات العصبية.</span></li>
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle" class="w-4 h-4 text-emerald-500 mt-0.5"></i><span>نتائج إيجابية لحالات الدوار وطنين الأذن والقلق واضطرابات النوم.</span></li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+                <!-- Curved ribbon between image and text (male) -->
+                <div class="hidden md:block absolute inset-0 pointer-events-none" aria-hidden="true">
+                  <svg class="absolute right-1/4 top-0 h-[640px] w-[740px]" viewBox="0 0 600 600" fill="none">
+                    <defs>
+                      <linearGradient id="mohRibbon" x1="0" y1="0" x2="600" y2="600" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#10b981" stop-opacity="0.60"/>
+                        <stop offset="50%" stop-color="#14b8a6" stop-opacity="0.55"/>
+                        <stop offset="100%" stop-color="#06b6d4" stop-opacity="0.52"/>
+                      </linearGradient>
+                    </defs>
+                    <path d="M520,90 C460,120 420,180 380,220 C340,260 320,300 330,360 C340,420 390,470 450,490 C510,510 560,500 580,460 C600,420 600,360 580,300 C560,240 540,160 520,90 Z" fill="url(#mohRibbon)" filter="url(#softBlur)"/>
+                  </svg>
+                </div>
+                
+                
+                <!-- EN -->
+                <div class="md:col-span-6" data-lang="en">
+                  <div class="relative">
+                    <div class="absolute -inset-1 rounded-[28px] bg-gradient-to-br from-emerald-200/40 to-cyan-200/40 blur-xl"></div>
+                    <div class="relative rounded-[28px] bg-white/95 border border-white/70 shadow-[0_26px_56px_rgba(0,0,0,0.18)] p-6 md:p-7 transform transition will-change-transform hover:-translate-y-1 hover:scale-[1.01] flex flex-col min-h-[520px] md:min-h-[560px]">
+                      <div class="inline-flex items-center gap-2 mb-2 px-3 py-1.5 rounded-full bg-white/80 backdrop-blur-sm border border-emerald-200 shadow-lg">
+                        <i data-lucide="activity" class="w-4 h-4 text-emerald-600"></i>
+                        <span class="text-xs font-semibold text-emerald-700">Musculoskeletal • Spine • Integrative Care</span>
+                      </div>
+                      <h3 class="text-2xl font-extrabold text-gray-900">Mohammed Zeyad</h3>
+                      <p class="text-sm font-semibold text-gray-500 mt-1">Physical Therapist & Certified Hijama/Dry Needling Practitioner</p>
+                      <p class="mt-3 text-sm text-gray-700">With a solid foundation of experience from hospitals in Syria and premier medical centers in Qatar, Mohammed Zeyad is a dedicated physical therapist who excels in restoring mobility and enhancing daily life for a diverse range of patients.</p>
+                      <div class="mt-3 text-sm text-gray-700"><span class="font-semibold">Quick Facts:</span> Graduated: 2010 · Nationality: Syrian · Languages: Arabic, English</div>
+                      <div class="mt-3 text-sm text-gray-700">
+                        <span class="font-semibold">Areas of Expertise:</span>
+                        <ul class="list-disc pl-5 mt-1 space-y-1">
+                          <li>Musculoskeletal Health: Expert treatment for joint, back, neck, and muscle pain, plus sports injuries.</li>
+                          <li>Spinal & Neurological Rehabilitation: Programs for sciatica, spinal disc issues, post‑stroke and spinal cord injury recovery.</li>
+                          <li>Pain & Tension Relief: Addresses tension‑related headaches, dizziness, and tinnitus from musculoskeletal or cervical spine issues.</li>
+                          <li>Integrated Therapeutic Approach: Combines physical therapy with Hijama and dry needling for holistic, safe, effective results.</li>
+                        </ul>
+                      </div>
+                      
+                      <div class="mt-auto pt-4 flex items-center gap-3">
+                        <a href="#" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-white transition transform hover:scale-110" aria-label="Email" style="background:linear-gradient(135deg,#10b981,#06b6d4); box-shadow: 0 10px 22px rgba(16,185,129,0.35);"><i data-lucide="mail" class="w-5 h-5"></i></a>
+                        <a href="#" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-white transition transform hover:scale-110" aria-label="LinkedIn" style="background:#0A66C2; box-shadow: 0 10px 22px rgba(10,102,194,0.35);"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!-- AR -->
+                <div class="md:col-span-6" data-lang="ar" dir="rtl">
+                  <div class="relative">
+                    <div class="absolute -inset-1 rounded-[28px] bg-gradient-to-br from-emerald-200/40 to-cyan-200/40 blur-xl"></div>
+                    <div class="relative rounded-[28px] bg-white/95 border border-white/70 shadow-[0_26px_56px_rgba(0,0,0,0.18)] p-6 md:p-7 transform transition will-change-transform hover:-translate-y-1 hover:scale-[1.01] text-right flex flex-col min-h-[520px] md:min-h-[560px]">
+                      <div class="inline-flex items-center gap-2 mb-2 px-3 py-1.5 rounded-full bg-white/80 backdrop-blur-sm border border-emerald-200 shadow-lg">
+                        <i data-lucide="activity" class="w-4 h-4 text-emerald-600"></i>
+                        <span class="text-xs font-semibold text-emerald-700">العضلات والمفاصل • العمود الفقري • رعاية تكاملية</span>
+                      </div>
+                      <h3 class="text-2xl font-extrabold text-gray-900">محمد زياد</h3>
+                      <p class="text-sm font-semibold text-gray-500 mt-1">أخصائي علاج فيزيائي وممارس معتمد للحجامة والإبر الجافة</p>
+                      <p class="mt-3 text-sm text-gray-700">يمتلك محمد زياد خبرة متينة اكتسبها من عمله في المستشفيات السورية والمراكز الطبية المرموقة في قطر. هو أخصائي علاج فيزيائي متخصص في استعادة القدرة الحركية وتحسين جودة الحياة اليومية لمجموعة واسعة من المرضى.</p>
+                      <div class="mt-3 text-sm text-gray-700"><span class="font-semibold">معلومات أساسية:</span> سنة التخرج: 2010 · الجنسية: سورية · اللغات: العربية، الإنجليزية</div>
+                      <div class="mt-3 text-sm text-gray-700">
+                        <span class="font-semibold">مجالات الخبرة:</span>
+                        <ul class="list-disc pr-5 mt-1 space-y-1" style="direction:rtl; text-align:right">
+                          <li>صحة العضلات والمفاصل: علاج آلام المفاصل، الظهر، الرقبة، والعضلات، والإصابات الرياضية.</li>
+                          <li>تأهيل العمود الفقري والأعصاب: برامج شاملة لعرق النسا، الانزلاق الغضروفي، وما بعد الجلطات الدماغية وإصابات النخاع الشوكي.</li>
+                          <li>علاج الألم والتوتر: معالجة الصداع، الدوار، وطنين الأذن الناتج عن التوتر العضلي أو مشاكل الفقرات العنقية.</li>
+                          <li>منهج علاجي متكامل: دمج العلاج الفيزيائي مع الحجامة والإبر الجافة لتحقيق نتائج شاملة وآمنة وفعّالة.</li>
+                        </ul>
+                      </div>
+                      
+                      <div class="mt-auto pt-4 flex items-center justify-end gap-3">
+                        <a href="#" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-white transition transform hover:scale-110" aria-label="Email" style="background:linear-gradient(135deg,#10b981,#06b6d4); box-shadow: 0 10px 22px rgba(16,185,129,0.35);"><i data-lucide="mail" class="w-5 h-5"></i></a>
+                        <a href="#" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-white transition transform hover:scale-110" aria-label="LinkedIn" style="background:#0A66C2; box-shadow: 0 10px 22px rgba(10,102,194,0.35);"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </section>
+
+        <!-- Footer (mirrors landing) -->
+        <footer class="px-5 pt-6 pb-8 bg-white border-t border-slate-200">
+          <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex flex-col items-center md:items-start">
+              <div class="text-xs font-semibold text-slate-600 opacity-80 text-center md:text-left mb-2">Follow us</div>
+              <div class="flex items-center gap-3">
+                <a href="#" aria-label="Instagram" class="group p-3 rounded-2xl transition-all duration-300 transform hover:scale-110 hover:shadow-lg" style="background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af,#515bd4);">
+                  <i data-lucide="instagram" class="w-5 h-5 text-white"></i>
+                </a>
+                <a href="#" aria-label="Facebook" class="group p-3 rounded-2xl bg-[#1877f2] transition-all duration-300 transform hover:scale-110 hover:shadow-lg" style="box-shadow: 0 4px 12px rgba(24,119,242,0.3);">
+                  <i data-lucide="facebook" class="w-5 h-5 text-white"></i>
+                </a>
+                <a href="#" aria-label="TikTok" class="group p-3 rounded-2xl bg-black transition-all duration-300 transform hover:scale-110 hover:shadow-lg" style="box-shadow: 0 4px 12px rgba(0,0,0,0.3);">
+                  <i data-lucide="music" class="w-5 h-5 text-white"></i>
+                </a>
+                <a href="https://wa.me/" target="_blank" rel="noopener" aria-label="WhatsApp" class="group p-3 rounded-2xl bg-[#25D366] transition-all duration-300 transform hover:scale-110 hover:shadow-lg" style="box-shadow: 0 4px 12px rgba(37,211,102,0.35);">
+                  <i data-lucide="message-circle" class="w-5 h-5 text-white"></i>
+                </a>
+              </div>
+            </div>
+            <div class="text-sm text-gray-500 text-center">
+              <span>© 2025 Zeyad & Marwa Physiotherapy · Made by</span>
+              <a href="https://tmw.qa" target="_blank" rel="noopener" class="font-semibold text-violet-600 hover:text-violet-700 transition">TMW</a>
+            </div>
+            <button type="button" class="lang-toggle inline-flex items-center rounded-full bg-white/40 backdrop-blur-xl border border-white/60 ring-1 ring-white/40 px-3 py-1.5 text-xs font-semibold text-gray-800 hover:bg-white/60 transition" aria-label="Toggle language">العربية</button>
+          </div>
+        </footer>
+
+      </main>
+    </div>
+
+    <script src="/mobile-header.js"></script>
+    <script>
+      (function(){
+        function applyLang(lang){
+          var isAr = lang === 'ar';
+          document.documentElement.setAttribute('lang', isAr ? 'ar' : 'en');
+          document.body.setAttribute('dir', isAr ? 'rtl' : 'ltr');
+          document.querySelectorAll('[data-lang="en"]').forEach(function(el){ el.style.display = isAr ? 'none' : ''; });
+          document.querySelectorAll('[data-lang="ar"]').forEach(function(el){ el.style.display = isAr ? '' : 'none'; });
+          var btn = document.querySelector('.lang-toggle');
+          if (btn) btn.textContent = isAr ? 'English' : 'العربية';
+          if (window.lucide && window.lucide.createIcons) window.lucide.createIcons();
+        }
+        var saved = localStorage.getItem('lang') || 'en';
+        applyLang(saved);
+        document.addEventListener('click', function(e){
+          var t = e.target.closest('.lang-toggle');
+          if (!t) return;
+          var current = localStorage.getItem('lang') || 'en';
+          var next = current === 'en' ? 'ar' : 'en';
+          localStorage.setItem('lang', next);
+          applyLang(next);
+        });
+      })();
+    </script>
+  </body>
+</html>

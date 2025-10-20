@@ -1,0 +1,710 @@
+            <!DOCTYPE html>
+<html lang="en" class="h-full">
+  <head>
+    <!-- Meta: Core -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+    <!-- PWA meta removed -->
+
+    <title>hejama</title>
+    <meta name="description" content="Restore your health with expert physiotherapy and hijama in Doha. Personalized, science-backed care for men and women." />
+
+    <!-- Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      // Tailwind Config: Custom colors (gold & turquoise), shadows, container
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'system-ui', 'ui-sans-serif', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'Noto Sans', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'],
+            },
+            colors: {
+              gold: {
+                DEFAULT: '#c5a052', // rich gold accent
+                dark: '#a78842',
+                light: '#e3cb86',
+              },
+              turquoise: {
+                DEFAULT: '#14b8a6', // modern turquoise (teal-500)
+                dark: '#0d9488',
+                light: '#5eead4',
+              },
+            },
+            boxShadow: {
+              soft: '0 8px 24px rgba(0, 0, 0, 0.08)',
+              lift: '0 14px 28px rgba(0, 0, 0, 0.12)',
+              btn: '0 10px 20px rgba(197, 160, 82, 0.35)',
+              btnAlt: '0 10px 20px rgba(20, 184, 166, 0.35)',
+            },
+            screens: {
+              'xs': '390px',
+            },
+          },
+        },
+        darkMode: 'media',
+      };
+    </script>
+    <script>
+      (function(){
+        // Configure Instagram follow link to point to your profile if username is provided
+        function applyIG(username){
+          const link = document.getElementById('ig-follow');
+          if(!link || !username) return;
+          const handle = String(username).trim().replace(/^@/, '');
+          link.href = 'https://instagram.com/' + handle;
+          const label = link.querySelector('span');
+          if(label) label.textContent = 'Follow @' + handle + ' on Instagram';
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+          const saved = localStorage.getItem('ig_username');
+          const provided = window.INSTAGRAM_USERNAME;
+          applyIG(provided || saved);
+        });
+      })();
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+    <!-- Base Styles: App background and safe-area handling -->
+    <style>
+      :root {
+        color-scheme: light;
+        --safe-top: env(safe-area-inset-top);
+        --safe-right: env(safe-area-inset-right);
+        --safe-bottom: env(safe-area-inset-bottom);
+        --safe-left: env(safe-area-inset-left);
+      }
+      html, body {
+        height: 100%;
+        transform: none !important;
+        perspective: none !important;
+        filter: none !important;
+        overflow-x: hidden;
+      }
+      body {
+        /* Vibrant modern gradients */
+        background: 
+          radial-gradient(circle at 20% 10%, rgba(139,92,246,0.15) 0%, transparent 50%),
+          radial-gradient(circle at 80% 80%, rgba(236,72,153,0.12) 0%, transparent 50%),
+          radial-gradient(circle at 40% 60%, rgba(20,184,166,0.1) 0%, transparent 50%),
+          linear-gradient(135deg, #fafafa 0%, #f0f9ff 100%);
+        -webkit-tap-highlight-color: transparent;
+        padding-top: 7.5rem;
+      }
+      /* Mobile Header */
+      .mobile-header{ position:fixed; left:0; right:0; top:0; z-index:2147483647; display:flex; justify-content:center; pointer-events:auto; }
+      .mobile-header .mh-wrap{ width:95%; max-width: 760px; display:flex; align-items:center; justify-content:space-between; gap:.75rem; padding:.7rem 1rem; border-radius:9999px; 
+        background:
+          linear-gradient(90deg, rgba(139,92,246,0.25), rgba(20,184,166,0.25)),
+          linear-gradient(135deg, rgba(255,255,255,.98), rgba(255,255,255,.90));
+        border:1px solid rgba(255,255,255,0.95);
+        box-shadow:
+          0 22px 46px rgba(0,0,0,0.20),
+          0 6px 10px rgba(0,0,0,0.12),
+          inset 0 1px 0 rgba(255,255,255,0.95),
+          inset 0 -1px 0 rgba(0,0,0,0.05);
+        backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      }
+      .mh-left{ display:flex; align-items:center; }
+      .mh-badge{ width:34px; height:34px; border-radius:9999px; background:linear-gradient(160deg,#1a1a1a,#000); box-shadow:0 10px 20px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.08); overflow:hidden; }
+      .mh-badge img{ width:100%; height:100%; object-fit:cover; border-radius:9999px; display:block; }
+      .mh-right .mh-lang{ padding:.35rem .7rem; border-radius:9999px; background:#eee9db; border:1px solid rgba(0,0,0,.06); box-shadow:0 6px 12px rgba(0,0,0,.08), inset 0 1px 0 rgba(255,255,255,.9); font-weight:700; font-size:.78rem; color:#2b2b2b; }
+      .mh-nav{ list-style:none; display:flex; align-items:center; justify-content:center; gap:1.2rem; margin:0; padding:0; }
+      .mh-nav a{ display:flex; flex-direction:column; align-items:center; gap:.15rem; color:#6b7280; font-weight:700; font-size:.78rem; text-decoration:none; padding:.35rem .45rem; border-radius:12px; transition:transform .15s ease, box-shadow .2s ease, background .2s ease, color .2s ease; }
+      .mh-nav a i{ width:22px; height:22px; display:inline-block; opacity:.9; }
+      .mh-nav a .label{ font-size:11px; line-height:1; opacity:.75; text-shadow:0 1px 0 rgba(255,255,255,.85); }
+      .mh-nav a:hover{ color:#0f172a; }
+      .mh-nav a[data-active="true"]{ background:rgba(255,255,255,.60); box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 10px 22px rgba(0,0,0,.18); transform: translateY(-1px); }
+      .mh-nav a[data-active="true"] .label{ opacity:.98; }
+      /* Active icon accent colors */
+      .mh-nav a[data-key="home"][data-active="true"] i{ color:#0f172a; filter: drop-shadow(0 2px 6px rgba(15,23,42,0.25)); }
+      .mh-nav a[data-key="services"][data-active="true"] i{ color:#7c3aed; filter: drop-shadow(0 2px 6px rgba(76,29,149,0.35)); }
+      .mh-nav a[data-key="team"][data-active="true"] i{ color:#0ea5e9; filter: drop-shadow(0 2px 6px rgba(14,165,233,0.35)); }
+      .mh-nav a[data-key="contact"][data-active="true"] i{ color:#10b981; filter: drop-shadow(0 2px 6px rgba(16,185,129,0.35)); }
+      @media (max-width: 420px){ .mh-nav a .label{ display:block; } }
+      /* Ensure compositor stability for fixed header */
+      .mobile-header{ transform: translateZ(0); will-change: transform; }
+      /* Instagram wrap: gradient ring matching header */
+      .ig-wrap{ border-radius:16px; padding:2px; background:
+        linear-gradient(90deg, rgba(139,92,246,0.5), rgba(20,184,166,0.5));
+        box-shadow: 0 14px 32px rgba(0,0,0,0.18); }
+      .ig-inner{ border-radius:14px; overflow:hidden; background:#ffffff; }
+      /* Responsive heights for the Instagram iframe to avoid empty space */
+      .ig-inner iframe{ height:220px; }
+      @media (max-width: 1024px){ .ig-inner iframe{ height:200px; } }
+      @media (max-width: 768px){ .ig-inner iframe{ height:180px; } }
+      @media (max-width: 480px){ .ig-inner iframe{ height:160px; } }
+      /* Responsive hero height to reduce empty space on small screens */
+      .hero{ height:clamp(460px, 80vh, 720px); }
+      @media (max-width: 768px){ .hero{ height:auto; min-height:420px; padding-top:1.25rem; padding-bottom:1.25rem; } }
+      /* RTL fixes for testimonials */
+      [dir="rtl"] #testimonials-grid .flex.items-start{ flex-direction: row-reverse; }
+      [dir="rtl"] #testimonials-grid blockquote{ text-align: right; }
+      [dir="rtl"] #testimonials-grid footer{ justify-content: flex-end; }
+      /* RTL fixes for testimonials nav buttons */
+      [dir="rtl"] #tprev,
+      [dir="rtl"] #tnext{ flex-direction: row-reverse; }
+      [dir="rtl"] #tprev .lucide-chevron-left,
+      [dir="rtl"] #tnext .lucide-chevron-right{ transform: scaleX(-1); }
+      /* Elevated shadows for requested elements */
+      #testimonials-grid > div{ box-shadow: 0 14px 34px rgba(0,0,0,0.18) !important; }
+      #testimonials-grid > div:hover{ box-shadow: 0 22px 48px rgba(0,0,0,0.26) !important; }
+      #add-testimonial{ box-shadow: 0 12px 26px rgba(236,72,153,0.45) !important; }
+      #add-testimonial:hover{ box-shadow: 0 18px 36px rgba(236,72,153,0.55) !important; }
+      #ig-follow{ box-shadow: 0 14px 34px rgba(221,42,123,0.45) !important; }
+      #ig-follow:hover{ box-shadow: 0 22px 48px rgba(221,42,123,0.55) !important; }
+      /* 3D effect for primary CTAs */
+      .hero .grid a{ box-shadow: 0 14px 34px rgba(0,0,0,0.18), 0 1px 0 rgba(255,255,255,0.25) inset; will-change: transform; }
+      .hero .grid a:hover{ box-shadow: 0 22px 50px rgba(0,0,0,0.26), 0 1px 0 rgba(255,255,255,0.3) inset; }
+      /* 3D for testimonials nav */
+      #tprev,#tnext{ box-shadow: 0 10px 24px rgba(139,92,246,0.35); }
+      #tprev:hover,#tnext:hover{ box-shadow: 0 16px 36px rgba(139,92,246,0.45); }
+      /* Strong brand-tinted shadows for hero CTAs */
+      .cta-men{ box-shadow: 0 16px 40px rgba(139,92,246,0.45), 0 1px 0 rgba(255,255,255,0.25) inset !important; }
+      .cta-men:hover{ box-shadow: 0 24px 60px rgba(139,92,246,0.55), 0 1px 0 rgba(255,255,255,0.3) inset !important; }
+      .cta-women{ box-shadow: 0 16px 40px rgba(236,72,153,0.45), 0 1px 0 rgba(255,255,255,0.25) inset !important; }
+      .cta-women:hover{ box-shadow: 0 24px 60px rgba(236,72,153,0.55), 0 1px 0 rgba(255,255,255,0.3) inset !important; }
+      /* Extra depth for second testimonial card */
+      #tcard-2{ box-shadow: 0 18px 48px rgba(139,92,246,0.28) !important; }
+      #tcard-2:hover{ box-shadow: 0 26px 64px rgba(139,92,246,0.36) !important; }
+      /* Header chip slight depth */
+      .mobile-header .mh-wrap{ box-shadow: 0 24px 54px rgba(0,0,0,0.22), 0 8px 16px rgba(0,0,0,0.14), inset 0 1px 0 rgba(255,255,255,0.95), inset 0 -1px 0 rgba(0,0,0,0.04); }
+      /* 3D shadows for services cards */
+      .services-grid > div{ box-shadow: 0 14px 34px rgba(0,0,0,0.16) !important; transition: box-shadow .3s ease, transform .3s ease; }
+      .services-grid > div:hover{ box-shadow: 0 22px 50px rgba(0,0,0,0.24) !important; }
+      /* Instagram badge tiny depth */
+      .ig-badge{ box-shadow: 0 8px 18px rgba(221,42,123,0.18); }
+    </style>
+
+    <!-- Header portal script temporarily removed; will re-add with new header -->
+  </head>
+  <body class="h-full font-sans text-gray-800 antialiased selection:bg-turquoise/10 selection:text-gray-900">
+    <!-- Shared Mobile Header injected by /mobile-header.js -->
+    <!-- App Shell: centers content on large screens, mobile-first full width -->
+    <div class="min-h-full w-full flex justify-center">
+      <main
+        class="relative w-full max-w-md sm:max-w-lg md:max-w-2xl lg:max-w-3xl bg-white shadow-soft md:shadow-lift md:rounded-3xl md:my-8 overflow-clip"
+        style="padding-top: var(--safe-top); padding-bottom: var(--safe-bottom);"
+      >
+        <!-- Header removed -->
+
+        <!-- Hero: Full height feel on mobile -->
+        <section class="hero relative flex items-center">
+          <div class="absolute inset-0">
+            <div class="absolute inset-0 bg-gradient-to-br from-violet-100/40 via-white to-teal-100/40"></div>
+            <div class="absolute top-20 left-10 w-72 h-72 bg-violet-300/20 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-20 right-10 w-96 h-96 bg-teal-300/20 rounded-full blur-3xl"></div>
+          </div>
+          <div class="relative z-10 w-full px-5">
+            <div class="max-w-xl">
+              <div class="inline-flex items-center gap-2 mb-3 px-4 py-2 rounded-full bg-white/80 backdrop-blur-sm border border-violet-200 shadow-lg">
+                <i data-lucide="sparkles" class="w-5 h-5 text-violet-600"></i>
+                <span class="text-sm font-semibold text-violet-700" data-i18n="hero.badge">Premium Hejama Service</span>
+              </div>
+              <h1 class="text-4xl xs:text-5xl md:text-6xl font-black leading-tight tracking-tight" data-i18n="hero.title" style="background:linear-gradient(135deg, #8b5cf6 0%, #14b8a6 100%); -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 4px 8px rgba(0,0,0,0.15));">
+                Restore Your Health with Expert Physiotherapy & Hijama
+              </h1>
+              <p class="mt-5 text-lg xs:text-xl font-medium text-slate-700 leading-relaxed" data-i18n="hero.subtitle" style="text-shadow: 0 1px 3px rgba(255,255,255,0.9);">
+                <i data-lucide="check-circle" class="w-5 h-5 text-teal-600 inline-block mr-2"></i>
+                Personalized, science-backed care for men and women in Doha.
+              </p>
+
+              <!-- CTAs: Prominent, 3D effect -->
+              <div class="mt-8 grid grid-cols-1 xs:grid-cols-2 gap-3">
+                <a
+                  href="#book-men"
+                  class="cta-men group relative inline-flex items-center justify-center rounded-2xl bg-gradient-to-br from-violet-600 via-purple-600 to-violet-700 text-white font-bold px-8 py-4 transition-all duration-300 transform hover:scale-105 hover:-translate-y-1 active:scale-100 overflow-hidden"
+                  style="box-shadow: 0 10px 30px -5px rgba(139,92,246,0.5), 0 0 0 1px rgba(255,255,255,0.1) inset;"
+                >
+                  <div class="absolute inset-0 bg-gradient-to-r from-white/0 via-white/20 to-white/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
+                  <i data-lucide="user" class="w-5 h-5 mr-2 relative z-10"></i>
+                  <span class="mr-2 relative z-10" data-i18n="cta.men">Book Appointment for Men</span>
+                  <i data-lucide="arrow-right" class="w-5 h-5 relative z-10 group-hover:translate-x-1 transition-transform"></i>
+                </a>
+                <a
+                  href="#book-women"
+                  class="cta-women group relative inline-flex items-center justify-center rounded-2xl bg-gradient-to-br from-pink-500 via-rose-500 to-pink-600 text-white font-bold px-8 py-4 transition-all duration-300 transform hover:scale-105 hover:-translate-y-1 active:scale-100 overflow-hidden"
+                  style="box-shadow: 0 10px 30px -5px rgba(236,72,153,0.5), 0 0 0 1px rgba(255,255,255,0.1) inset;"
+                >
+                  <div class="absolute inset-0 bg-gradient-to-r from-white/0 via-white/20 to-white/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
+                  <i data-lucide="heart" class="w-5 h-5 mr-2 relative z-10 text-pink-100"></i>
+                  <span class="mr-2 relative z-10 font-extrabold text-pink-100" data-i18n="cta.women">Book Appointment for Women</span>
+                  <i data-lucide="arrow-right" class="w-5 h-5 relative z-10 group-hover:translate-x-1 transition-transform"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Services Overview -->
+        <section class="px-5 py-16 bg-gradient-to-b from-white via-slate-50 to-white relative overflow-hidden">
+          <div class="absolute top-0 left-1/4 w-96 h-96 bg-violet-200/30 rounded-full blur-3xl"></div>
+          <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-teal-200/30 rounded-full blur-3xl"></div>
+          <div class="max-w-5xl mx-auto relative z-10">
+            <div class="text-center mb-10">
+              <div class="inline-flex items-center gap-2 mb-3 px-4 py-2 rounded-full bg-violet-100 border border-violet-200">
+                <i data-lucide="zap" class="w-4 h-4 text-violet-600"></i>
+                <span class="text-sm font-semibold text-violet-700" data-i18n="services.badge">What We Offer</span>
+              </div>
+              <h2 class="text-3xl xs:text-4xl font-black text-gray-900 mb-3" data-i18n="services.title" style="background:linear-gradient(135deg, #8b5cf6 0%, #14b8a6 100%); -webkit-background-clip:text; background-clip:text; color:transparent;">Our Core Services</h2>
+              <p class="text-slate-600 max-w-2xl mx-auto" data-i18n="services.subtitle">Expert treatments tailored to your wellness journey</p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-5 services-grid">
+              <!-- Card: Hijama -->
+              <div
+                class="group relative rounded-3xl bg-white border-2 border-violet-100 p-6 transition-all duration-300 hover:scale-105 hover:-translate-y-2 hover:border-violet-300 cursor-pointer overflow-hidden"
+                style="box-shadow: 0 4px 20px rgba(139,92,246,0.12), 0 0 0 1px rgba(255,255,255,0.8) inset;"
+              >
+                <div class="absolute top-0 right-0 w-32 h-32 bg-violet-100/50 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2 group-hover:scale-150 transition-transform duration-500"></div>
+                <div class="relative z-10">
+                  <div class="h-14 w-14 rounded-2xl bg-gradient-to-br from-violet-500 to-purple-600 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform" style="box-shadow: 0 8px 20px rgba(139,92,246,0.35);">
+                    <i data-lucide="droplets" class="w-7 h-7 text-white"></i>
+                  </div>
+                  <div class="font-bold text-lg text-gray-900 mb-2" data-i18n="services.hijama.title">Hijama (Cupping)</div>
+                  <p class="text-sm text-gray-600 leading-relaxed" data-i18n="services.hijama.desc">Traditional therapy to promote circulation and recovery.</p>
+                </div>
+              </div>
+
+              <!-- Card: Physiotherapy -->
+              <div
+                class="group relative rounded-3xl bg-white border-2 border-teal-100 p-6 transition-all duration-300 hover:scale-105 hover:-translate-y-2 hover:border-teal-300 cursor-pointer overflow-hidden"
+                style="box-shadow: 0 4px 20px rgba(20,184,166,0.12), 0 0 0 1px rgba(255,255,255,0.8) inset;"
+              >
+                <div class="absolute top-0 right-0 w-32 h-32 bg-teal-100/50 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2 group-hover:scale-150 transition-transform duration-500"></div>
+                <div class="relative z-10">
+                  <div class="h-14 w-14 rounded-2xl bg-gradient-to-br from-teal-500 to-cyan-600 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform" style="box-shadow: 0 8px 20px rgba(20,184,166,0.35);">
+                    <i data-lucide="activity" class="w-7 h-7 text-white"></i>
+                  </div>
+                  <div class="font-bold text-lg text-gray-900 mb-2" data-i18n="services.physio.title">Physiotherapy</div>
+                  <p class="text-sm text-gray-600 leading-relaxed" data-i18n="services.physio.desc">Evidence-based care to restore movement and function.</p>
+                </div>
+              </div>
+
+              <!-- Card: Dry Needling -->
+              <div
+                class="group relative rounded-3xl bg-white border-2 border-pink-100 p-6 transition-all duration-300 hover:scale-105 hover:-translate-y-2 hover:border-pink-300 cursor-pointer overflow-hidden"
+                style="box-shadow: 0 4px 20px rgba(236,72,153,0.12), 0 0 0 1px rgba(255,255,255,0.8) inset;"
+              >
+                <div class="absolute top-0 right-0 w-32 h-32 bg-pink-100/50 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2 group-hover:scale-150 transition-transform duration-500"></div>
+                <div class="relative z-10">
+                  <div class="h-14 w-14 rounded-2xl bg-gradient-to-br from-pink-500 to-rose-600 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform" style="box-shadow: 0 8px 20px rgba(236,72,153,0.35);">
+                    <i data-lucide="syringe" class="w-7 h-7 text-white"></i>
+                  </div>
+                  <div class="font-bold text-lg text-gray-900 mb-2" data-i18n="services.needling.title">Dry Needling</div>
+                  <p class="text-sm text-gray-600 leading-relaxed" data-i18n="services.needling.desc">Targeted relief for muscle tension and trigger points.</p>
+                </div>
+              </div>
+
+              <!-- Card: Massage Therapy -->
+              <div
+                class="group relative rounded-3xl bg-white border-2 border-violet-100 p-6 transition-all duration-300 hover:scale-105 hover:-translate-y-2 hover:border-violet-300 cursor-pointer overflow-hidden"
+                style="box-shadow: 0 4px 20px rgba(139,92,246,0.12), 0 0 0 1px rgba(255,255,255,0.8) inset;"
+              >
+                <div class="absolute top-0 right-0 w-32 h-32 bg-violet-100/50 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2 group-hover:scale-150 transition-transform duration-500"></div>
+                <div class="relative z-10">
+                  <div class="h-14 w-14 rounded-2xl bg-gradient-to-br from-violet-500 to-purple-600 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform" style="box-shadow: 0 8px 20px rgba(139,92,246,0.35);">
+                    <i data-lucide="hand-heart" class="w-7 h-7 text-white"></i>
+                  </div>
+                  <div class="font-bold text-lg text-gray-900 mb-2" data-i18n="services.massage.title">Massage Therapy</div>
+                  <p class="text-sm text-gray-600 leading-relaxed" data-i18n="services.massage.desc">Relaxation and recovery through therapeutic touch.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Modal removed on homepage -->
+
+        <!-- Trust & Team -->
+        <section id="testimonials-section" class="px-5 py-16 bg-gradient-to-b from-white to-slate-50 relative overflow-hidden">
+          <div class="absolute top-1/2 left-0 w-96 h-96 bg-pink-200/20 rounded-full blur-3xl"></div>
+          <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-10">
+              <div class="inline-flex items-center gap-2 mb-3 px-4 py-2 rounded-full bg-pink-100 border border-pink-200 t-badge">
+                <i data-lucide="star" class="w-4 h-4 text-pink-600"></i>
+                <span class="text-sm font-semibold text-pink-700" data-i18n="testimonials.badge">Testimonials</span>
+              </div>
+              <h2 class="text-3xl xs:text-4xl font-black text-gray-900 mb-3" data-i18n="trust.title" style="background:linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%); -webkit-background-clip:text; background-clip:text; color:transparent;">Expert Care You Can Trust</h2>
+              <p class="text-slate-600 mb-6" data-i18n="testimonials.subtitle">Hear from our satisfied clients</p>
+              <button id="add-testimonial" type="button" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-pink-500 to-rose-600 text-white px-5 py-2.5 text-sm font-bold transition-all duration-300 transform hover:scale-105 hover:shadow-xl active:scale-95" style="box-shadow: 0 6px 20px rgba(236,72,153,0.4);">
+                <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                <span data-i18n="testimonials.add">Add Testimonial</span>
+              </button>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6 md:gap-8" id="testimonials-grid">
+              <div class="relative rounded-3xl bg-white border-2 border-pink-100 p-6 transition-all duration-300 hover:scale-105 hover:shadow-2xl" id="tcard-1" style="box-shadow: 0 8px 30px rgba(236,72,153,0.15);">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-pink-100/40 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2"></div>
+                <div class="relative z-10">
+                  <div class="flex items-start gap-4">
+                    <div class="h-12 w-12 rounded-2xl bg-gradient-to-br from-pink-500 to-rose-600 flex items-center justify-center shrink-0" style="box-shadow: 0 6px 16px rgba(236,72,153,0.3);">
+                      <i data-lucide="quote" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <blockquote class="text-gray-700 font-medium leading-relaxed">
+                      <span class="tquote"></span>
+                      <footer class="mt-3 flex items-center gap-2 text-sm text-pink-600 font-semibold">
+                        <i data-lucide="user-circle" class="w-4 h-4"></i>
+                        <span class="tauthor"></span>
+                      </footer>
+                    </blockquote>
+                  </div>
+                </div>
+              </div>
+              <div class="relative rounded-3xl bg-white border-2 border-violet-100 p-6 transition-all duration-300 hover:scale-105 hover:shadow-2xl" id="tcard-2" style="box-shadow: 0 8px 30px rgba(139,92,246,0.15);">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-violet-100/40 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2"></div>
+                <div class="relative z-10">
+                  <div class="flex items-start gap-4">
+                    <div class="h-12 w-12 rounded-2xl bg-gradient-to-br from-violet-500 to-purple-600 flex items-center justify-center shrink-0" style="box-shadow: 0 6px 16px rgba(139,92,246,0.3);">
+                      <i data-lucide="quote" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <blockquote class="text-gray-700 font-medium leading-relaxed">
+                      <span class="tquote"></span>
+                      <footer class="mt-3 flex items-center gap-2 text-sm text-violet-600 font-semibold">
+                        <i data-lucide="user-circle" class="w-4 h-4"></i>
+                        <span class="tauthor"></span>
+                      </footer>
+                    </blockquote>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 flex items-center justify-center gap-3">
+              <button id="tprev" type="button" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-violet-500 to-purple-600 text-white px-6 py-2.5 text-sm font-bold transition-all duration-300 transform hover:scale-105 hover:shadow-xl active:scale-95" style="box-shadow: 0 6px 20px rgba(139,92,246,0.4);">
+                <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                <span data-i18n="testimonials.prev">Prev</span>
+              </button>
+              <button id="tnext" type="button" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-violet-500 to-purple-600 text-white px-6 py-2.5 text-sm font-bold transition-all duration-300 transform hover:scale-105 hover:shadow-xl active:scale-95" style="box-shadow: 0 6px 20px rgba(139,92,246,0.4);">
+                <span data-i18n="testimonials.next">Next</span>
+                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Instagram Feed -->
+        <section class="px-5 py-16 bg-gradient-to-b from-slate-50 to-white relative overflow-hidden">
+          <div class="absolute top-1/2 right-0 w-96 h-96 bg-purple-200/20 rounded-full blur-3xl"></div>
+          <div class="max-w-5xl mx-auto relative z-10">
+            <div class="text-center mb-8">
+              <div class="inline-flex items-center gap-2 mb-3 px-4 py-2 rounded-full ig-badge" style="background:linear-gradient(90deg,rgba(245,133,41,0.1),rgba(221,42,123,0.1),rgba(129,52,175,0.1)); border:1px solid rgba(221,42,123,0.2);">
+                <i data-lucide="instagram" class="w-4 h-4" style="color:#dd2a7b;"></i>
+                <span class="text-sm font-semibold" data-i18n="instagram.badge" style="background:linear-gradient(90deg,#f58529,#dd2a7b,#8134af);-webkit-background-clip:text;background-clip:text;color:transparent;">Follow Us</span>
+              </div>
+              <h2 class="text-3xl xs:text-4xl font-black mb-3" data-i18n="instagram.title" style="background:linear-gradient(90deg,#f58529,#dd2a7b,#8134af,#515bd4);-webkit-background-clip:text;background-clip:text;color:transparent;">Follow Our Journey</h2>
+              <p class="text-slate-600" data-i18n="instagram.subtitle">Stay updated with our latest treatments and success stories</p>
+            </div>
+
+            <div class="ig-wrap">
+              <div class="ig-inner">
+                <!-- SnapWidget -->
+                <iframe
+                  src="https://snapwidget.com/embed/1110557"
+                  class="snapwidget-widget"
+                  allowtransparency="true"
+                  frameborder="0"
+                  scrolling="no"
+                  title="Posts from Instagram"
+                  style="border:0; overflow:hidden; width:100%; display:block;"
+                ></iframe>
+              </div>
+            </div>
+
+            <div class="mt-6">
+              <a
+                id="ig-follow"
+                href="https://instagram.com"
+                target="_blank"
+                rel="noopener"
+                class="group inline-flex items-center gap-2 rounded-2xl px-6 py-3.5 font-bold text-white transition-all duration-300 transform hover:scale-105 hover:shadow-2xl active:scale-100"
+                style="background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af,#515bd4); box-shadow: 0 10px 30px rgba(221,42,123,0.4);"
+              >
+                <i data-lucide="instagram" class="w-5 h-5 text-white group-hover:scale-110 transition-transform"></i>
+                <span data-i18n="instagram.follow">Follow us on Instagram</span>
+                <i data-lucide="external-link" class="w-4 h-4 text-white/80 group-hover:translate-x-0.5 transition-transform"></i>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Footer: Minimal, app-like -->
+        <footer class="px-5 pt-6 pb-8 bg-white border-t border-slate-200">
+          <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <!-- Socials -->
+            <div class="flex flex-col items-center md:items-start">
+              <div class="text-xs font-semibold text-slate-600 opacity-80 text-center md:text-left mb-2" data-i18n="footer.socials">Follow us</div>
+              <div class="flex items-center gap-3">
+                <a href="#" aria-label="Instagram" class="group p-3 rounded-2xl transition-all duration-300 transform hover:scale-110 hover:shadow-lg" style="background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af,#515bd4);">
+                  <i data-lucide="instagram" class="w-5 h-5 text-white"></i>
+                </a>
+                <a href="#" aria-label="Facebook" class="group p-3 rounded-2xl bg-[#1877f2] transition-all duration-300 transform hover:scale-110 hover:shadow-lg" style="box-shadow: 0 4px 12px rgba(24,119,242,0.3);">
+                  <i data-lucide="facebook" class="w-5 h-5 text-white"></i>
+                </a>
+                <a href="#" aria-label="TikTok" class="group p-3 rounded-2xl bg-black transition-all duration-300 transform hover:scale-110 hover:shadow-lg" style="box-shadow: 0 4px 12px rgba(0,0,0,0.3);">
+                  <i data-lucide="music" class="w-5 h-5 text-white"></i>
+                </a>
+                <a href="https://wa.me/" target="_blank" rel="noopener" aria-label="WhatsApp" class="group p-3 rounded-2xl bg-[#25D366] transition-all duration-300 transform hover:scale-110 hover:shadow-lg" style="box-shadow: 0 4px 12px rgba(37,211,102,0.35);">
+                  <i data-lucide="message-circle" class="w-5 h-5 text-white"></i>
+                </a>
+              </div>
+            </div>
+
+            <!-- Copyright -->
+            <div class="text-sm text-gray-500 text-center" id="site-footer-copy">
+              <span data-i18n="footer.text">© 2025 Zeyad & Marwa Physiotherapy · Made by</span>
+              
+              <a href="https://tmw.qa" target="_blank" rel="noopener" class="font-semibold text-violet-600 hover:text-violet-700 transition">TMW</a>
+            </div>
+
+            <!-- Language toggle again (single button) -->
+            <button type="button" class="lang-toggle inline-flex items-center rounded-full bg-white/40 backdrop-blur-xl border border-white/60 ring-1 ring-white/40 px-3 py-1.5 text-xs font-semibold text-gray-800 hover:bg-white/60 transition" aria-label="Toggle language">
+              العربية
+            </button>
+          </div>
+        </footer>
+      </main>
+    </div>
+
+    <!-- HEADER REMOVED: will be recreated fresh -->
+
+    <style>
+      .old-header{ display:none; }
+      .top-nav{ -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); background: linear-gradient(to bottom right, rgba(255,255,255,0.98), rgba(255,255,255,0.92)); border:1.5px solid rgba(255,255,255,0.95); box-shadow:
+        0 14px 28px rgba(0,0,0,0.20),
+        0 6px 10px rgba(0,0,0,0.12),
+        inset 0 1px 0 rgba(255,255,255,0.9),
+        inset 0 -1px 0 rgba(0,0,0,0.05);
+        overflow:hidden; }
+      .top-nav .ring-grad{ z-index:0 !important; pointer-events:none; will-change: transform; transform: translateZ(0); }
+      .fixed-header{ position:fixed !important; left:0; right:0; top:3rem; z-index:2147483647; backface-visibility: hidden; transform: translate3d(0,0,0); will-change: transform; width:100%; }
+      .fixed-header .top-nav{ pointer-events:auto; }
+      body{ padding-top: 0; }
+      .brand-badge{ display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:9999px; 
+        background: linear-gradient(to bottom right, #1a1a1a, #000000);
+        border:1.5px solid rgba(0,0,0,0.9);
+        box-shadow: 0 12px 24px rgba(0,0,0,0.35), 0 1px 0 rgba(255,255,255,0.12) inset;
+        -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+      .titem{ position:relative; width:44px; height:44px; display:flex; align-items:center; justify-content:center; color:#475569; border-radius:12px; transition: transform .15s ease, box-shadow .2s ease, background .2s ease; }
+      .titem:hover{ background:rgba(255,255,255,0.5); box-shadow: inset 0 1px 0 rgba(255,255,255,0.8); }
+      .titem.active{ color:#0f172a; }
+      .titem .cap{ position:absolute; top:-8px; width:52px; height:6px; z-index:2; background:#ffffff; border:none; border-bottom:none; border-radius:999px; box-shadow:0 8px 22px rgba(0,0,0,.22), 0 0 8px rgba(255,255,255,0.85); }
+      .titem .beam{ position:absolute; top:-2px; bottom:-2px; width:110px; z-index:1; clip-path:polygon(29% 0, 71% 0, 0% 100%, 100% 100%); filter:blur(6px); opacity:.96; background:
+        linear-gradient(to bottom, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0.22) 70%, rgba(255,255,255,0.04) 100%);
+      }
+      .titem .beam::before,
+      .titem .beam::after{ content:none; }
+      .titem.active::after{ content:""; position:absolute; bottom:-10px; left:50%; transform:translateX(-50%); width:120px; height:22px; background: radial-gradient(closest-side, rgba(255,255,255,0.38), rgba(255,255,255,0) 70%); filter: blur(10px); opacity:.75; }
+      .titem .label{ position:absolute; bottom:-6px; font-size:11px; font-weight:700; color:#0f172a; opacity:0; transition:opacity .2s ease; text-shadow:0 1px 0 rgba(255,255,255,0.8); }
+      .titem.active i{ filter: drop-shadow(0 2px 6px rgba(15,23,42,0.25)); }
+      .titem.active .label{ opacity:1; }
+      .btn-3d{ background-image:linear-gradient(to bottom right,#ffffffaa,#ffffff70); border:1px solid rgba(255,255,255,0.7); box-shadow:0 8px 18px rgba(0,0,0,0.14), inset 0 1px 0 rgba(255,255,255,0.65); }
+    </style>
+
+    
+
+    <!-- PWA manifest and service worker removed -->
+
+    <!-- Enhance icons after DOM is ready -->
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        // Proactively unregister any existing SW to prevent stale cache during dev
+        if (navigator.serviceWorker) {
+          navigator.serviceWorker.getRegistrations?.().then(list => {
+            list.forEach(reg => reg.unregister().catch(()=>{}));
+          }).catch(()=>{});
+        }
+        if (window.lucide?.createIcons) {
+          window.lucide.createIcons();
+        }
+        // Active state is handled inside /mobile-header.js
+
+        // Manual pin fallback: if some outer environment breaks fixed, cancel movement by translating with scroll
+        // Manual pin fallback no longer needed; header script manages placement
+      });
+    </script>
+
+    <!-- Single shared mobile header script -->
+    <script src="/mobile-header.js"></script>
+
+    <!-- Removed unused modal script to avoid console errors -->
+
+    <!-- Simple i18n: EN / AR toggle -->
+    <script>
+      (function(){
+        const data = [
+          { quote: 'An exceptional and professional experience. I felt better after just one session.', author: '— A. Al-Mansoori' },
+          { quote: 'Very kind, knowledgeable, and effective treatment. Highly recommended!', author: '— S. Al-Kuwari' },
+          { quote: 'Great results and a welcoming environment.', author: '— R. Hassan' },
+          { quote: 'They listened carefully and tailored the therapy to my needs.', author: '— L. Ahmad' }
+        ];
+        let idx = 0;
+
+        function render(){
+          const c1 = document.getElementById('tcard-1');
+          const c2 = document.getElementById('tcard-2');
+          if(!c1 || !c2 || data.length === 0) return;
+          const i1 = idx % data.length;
+          const i2 = (idx + 1) % data.length;
+          const rtl = (document.documentElement.dir || '').toLowerCase() === 'rtl';
+          const lq = rtl ? '«' : '“';
+          const rq = rtl ? '»' : '”';
+          // Quotes
+          c1.querySelector('.tquote').textContent = lq + data[i1].quote + rq;
+          c2.querySelector('.tquote').textContent = lq + data[i2].quote + rq;
+          // Authors: remove leading dash in RTL
+          const a1Raw = data[i1].author || '';
+          const a2Raw = data[i2].author || '';
+          const a1Clean = a1Raw.replace(/^\s*[—-]\s*/, '').trim();
+          const a2Clean = a2Raw.replace(/^\s*[—-]\s*/, '').trim();
+          c1.querySelector('.tauthor').textContent = rtl ? a1Clean : a1Raw;
+          c2.querySelector('.tauthor').textContent = rtl ? a2Clean : a2Raw;
+          if (window.lucide?.createIcons) window.lucide.createIcons();
+        }
+
+        function next(){ idx = (idx + 2) % data.length; render(); }
+        function prev(){ idx = (idx - 2 + data.length) % data.length; render(); }
+
+        document.addEventListener('DOMContentLoaded', () => {
+          document.getElementById('tnext')?.addEventListener('click', next);
+          document.getElementById('tprev')?.addEventListener('click', prev);
+          document.getElementById('add-testimonial')?.addEventListener('click', () => {
+            const q = prompt('Testimonial text');
+            if (!q) return;
+            const a = prompt('Author (e.g., — J. Doe)') || '';
+            data.push({ quote: q.trim(), author: a.trim() });
+            render();
+          });
+          render();
+        });
+      })();
+    </script>
+    <script>
+      (function () {
+        const dict = {
+          en: {
+            'app.name': 'Zeyad & Marwa',
+            'hero.badge': 'Premium Hejama Service',
+            'hero.title': 'Restore Your Health with Expert Physiotherapy & Hijama',
+            'hero.subtitle': 'Personalized, science-backed care for men and women in Doha.',
+            'testimonials.badge': 'Testimonials',
+            'testimonials.subtitle': 'Hear from our satisfied clients',
+            'testimonials.add': 'Add Testimonial',
+            'testimonials.prev': 'Prev',
+            'testimonials.next': 'Next',
+            'cta.men': 'Book Appointment for Men',
+            'cta.women': 'Book Appointment for Women',
+            'services.title': 'Our Core Services',
+            'services.hijama.title': 'Hijama (Cupping)',
+            'services.hijama.desc': 'Traditional therapy to promote circulation and recovery.',
+            'services.physio.title': 'Physiotherapy',
+            'services.physio.desc': 'Evidence-based care to restore movement and function.',
+            'services.needling.title': 'Dry Needling',
+            'services.needling.desc': 'Targeted relief for muscle tension and trigger points.',
+            'services.massage.title': 'Massage Therapy',
+            'services.massage.desc': 'Relaxation and recovery through therapeutic touch.',
+            'trust.title': 'Expert Care You Can Trust',
+            'instagram.title': 'Follow Our Journey',
+            'instagram.badge': 'Follow Us',
+            'instagram.subtitle': 'Stay updated with our latest treatments and success stories',
+            'instagram.follow': 'Follow us on Instagram',
+            'footer.socials': 'Follow us',
+            'footer.text': '© 2025 Zeyad & Marwa Physiotherapy · Made by',
+            'nav.home': 'Home',
+            'nav.services': 'Services',
+            'nav.about': 'About',
+            'nav.contact': 'Contact',
+          },
+          ar: {
+            'app.name': 'زياد ومروة',
+            'hero.badge': 'خدمة حجامة مميزة',
+            'hero.title': 'استعد صحتك مع العلاج الطبيعي والحجامة بخبرة',
+            'hero.subtitle': 'رعاية شخصية مدعومة بالعلم للرجال والنساء في الدوحة.',
+            'testimonials.badge': 'آراء العملاء',
+            'testimonials.subtitle': 'استمع إلى تجارب عملائنا المميزين',
+            'testimonials.add': 'أضف رأيًا',
+            'testimonials.prev': 'السابق',
+            'testimonials.next': 'التالي',
+            'cta.men': 'حجز موعد للرجال',
+            'cta.women': 'حجز موعد للنساء',
+            'services.title': 'خدماتنا الأساسية',
+            'services.hijama.title': 'الحجامة',
+            'services.hijama.desc': 'علاج تقليدي لتعزيز الدورة الدموية والتعافي.',
+            'services.physio.title': 'العلاج الطبيعي',
+            'services.physio.desc': 'رعاية قائمة على الأدلة لاستعادة الحركة والوظيفة.',
+            'services.needling.title': 'الوخز الجاف',
+            'services.needling.desc': 'تخفيف مستهدف لشد العضلات ونقاط الزناد.',
+            'services.massage.title': 'التدليك العلاجي',
+            'services.massage.desc': 'الاسترخاء والتعافي عبر اللمس العلاجي.',
+            'trust.title': 'رعاية خبيرة يمكنك الوثوق بها',
+            'instagram.title': 'تابع رحلتنا',
+            'instagram.badge': 'تابعنا',
+            'instagram.subtitle': 'تابع أحدث علاجاتنا وقصص النجاح',
+            'instagram.follow': 'تابعنا على إنستغرام',
+            'footer.socials': 'تابعنا',
+            'footer.text': '© 2025 زياد ومروة للعلاج الطبيعي · تنفيذ',
+            'nav.home': 'الرئيسية',
+            'nav.services': 'الخدمات',
+            'nav.about': 'من نحن',
+            'nav.contact': 'اتصال',
+          }
+        };
+
+        function setToggleLabels(current) {
+          const nextLabel = current === 'ar' ? 'English' : 'العربية';
+          document.querySelectorAll('.lang-toggle').forEach(btn => {
+            btn.textContent = nextLabel;
+          });
+        }
+
+        function applyLang(lang) {
+          const strings = dict[lang] || dict.en;
+          document.documentElement.lang = lang;
+          document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+          document.body.style.fontFamily = 'Inter, system-ui, ui-sans-serif, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol';
+
+          document.querySelectorAll('[data-i18n]').forEach(el => {
+            const key = el.getAttribute('data-i18n');
+            if (strings[key]) el.textContent = strings[key];
+          });
+
+          setToggleLabels(lang);
+          localStorage.setItem('lang', lang);
+        }
+
+        function setupLangControls() {
+          document.querySelectorAll('.lang-toggle').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const current = (document.documentElement.lang || 'en');
+              const next = current === 'ar' ? 'en' : 'ar';
+              applyLang(next);
+            });
+          });
+        }
+
+        function detectInitialLang() {
+          const saved = localStorage.getItem('lang');
+          if (saved) return saved;
+          const nav = navigator;
+          const cand = (nav.languages && nav.languages[0]) || nav.language || nav.userLanguage || 'en';
+          const lower = String(cand).toLowerCase();
+          if (lower.startsWith('ar')) return 'ar';
+          return 'en';
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+          setupLangControls();
+          applyLang(detectInitialLang());
+        });
+      })();
+    </script>
+  </body>
+</html>
