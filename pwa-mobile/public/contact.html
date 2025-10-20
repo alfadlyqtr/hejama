@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" class="h-full">
+<html lang="en" class="h-full" translate="no">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="google" content="notranslate" />
     <title>hejama — Contact</title>
 
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -46,7 +47,11 @@
       .card{ box-shadow: 0 14px 34px rgba(0,0,0,0.16); transition: box-shadow .3s ease, transform .3s ease; }
       .card:hover{ box-shadow: 0 22px 50px rgba(0,0,0,0.24); transform: translateY(-2px); }
       .mobile-header{ top:0 !important; }
+      /* Force LTR rendering for phone numbers only; does not affect page dir */
+      .num-ltr{ direction:ltr; unicode-bidi:bidi-override; }
+      
     </style>
+    
   </head>
   <body class="h-full font-sans text-gray-800 antialiased selection:bg-turquoise/10 selection:text-gray-900">
     <!-- Shared Mobile Header injected by /mobile-header.js -->
@@ -61,118 +66,65 @@
           <div class="relative z-10 px-5 pt-6 pb-5 text-center" data-lang="en">
             <div class="inline-flex items-center gap-2 mb-3 px-4 py-2 rounded-full bg-violet-100 border border-violet-200">
               <i data-lucide="phone" class="w-4 h-4 text-violet-600"></i>
-              <span class="text-sm font-semibold text-violet-700">Get in Touch</span>
+              <span class="text-sm font-semibold text-violet-700" data-i18n="contact.hero.badge">Get in Touch</span>
             </div>
-            <h1 class="text-3xl xs:text-4xl md:text-5xl font-black tracking-tight" style="background:linear-gradient(135deg,#8b5cf6 0%, #14b8a6 100%); -webkit-background-clip:text; background-clip:text; color:transparent;">Contact Us</h1>
-            <p class="mt-3 text-slate-700 max-w-2xl mx-auto">We'd love to hear from you. Book, ask a question, or say hello — we reply quickly.</p>
+            <h1 class="text-3xl xs:text-4xl md:text-5xl font-black tracking-tight" style="background:linear-gradient(135deg,#8b5cf6 0%, #14b8a6 100%); -webkit-background-clip:text; background-clip:text; color:transparent;" data-i18n="contact.hero.title">Contact Us</h1>
+            <p class="mt-3 text-slate-700 max-w-2xl mx-auto" data-i18n="contact.hero.subtitle">We'd love to hear from you. Book, ask a question, or say hello — we reply quickly.</p>
             <div class="mt-5 max-w-3xl mx-auto rounded-3xl glass card p-6 text-center">
-              <h3 class="text-xl font-extrabold mb-4" style="background:linear-gradient(135deg,#ec4899 0%, #8b5cf6 100%); -webkit-background-clip:text; background-clip:text; color:transparent;">Follow Us</h3>
+              <h3 class="text-xl font-extrabold mb-4" style="background:linear-gradient(135deg,#ec4899 0%, #8b5cf6 100%); -webkit-background-clip:text; background-clip:text; color:transparent;" data-i18n="footer.follow">Follow us</h3>
               <div class="flex items-center justify-center gap-4">
-                <a href="#" class="p-3 rounded-2xl bg-[#25D366] text-white cta-3d" aria-label="WhatsApp"><i data-lucide="message-circle" class="w-5 h-5"></i></a>
-                <a href="#" class="p-3 rounded-2xl bg-[#1877f2] text-white cta-3d" aria-label="Facebook"><i data-lucide="facebook" class="w-5 h-5"></i></a>
-                <a href="#" class="p-3 rounded-2xl bg-black text-white cta-3d" aria-label="TikTok"><i data-lucide="music" class="w-5 h-5"></i></a>
-                <a href="#" class="p-3 rounded-2xl text-white cta-3d" aria-label="Instagram" style="background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af,#515bd4);"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                <a href="https://wa.me/97450350170" target="_blank" rel="noopener" class="p-3 rounded-2xl bg-[#25D366] text-white cta-3d" aria-label="WhatsApp"><i data-lucide="message-circle" class="w-5 h-5"></i></a>
+                <a href="https://www.facebook.com/share/1Baz17Q4aN/" target="_blank" rel="noopener" class="p-3 rounded-2xl bg-[#1877f2] text-white cta-3d" aria-label="Facebook"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+                <a href="https://www.tiktok.com/@hijama.qa" target="_blank" rel="noopener" class="p-3 rounded-2xl bg-black text-white cta-3d" aria-label="TikTok"><i data-lucide="music" class="w-5 h-5"></i></a>
+                <a href="https://www.instagram.com/zeyad_marwa_physiotherapy" target="_blank" rel="noopener" class="p-3 rounded-2xl text-white cta-3d" aria-label="Instagram" style="background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af,#515bd4);"><i data-lucide="instagram" class="w-5 h-5"></i></a>
               </div>
             </div>
           </div>
-          <div class="relative z-10 px-5 pt-6 pb-5 text-center" data-lang="ar" dir="rtl">
-            <div class="inline-flex items-center gap-2 mb-3 px-4 py-2 rounded-full bg-violet-100 border border-violet-200">
-              <i data-lucide="phone" class="w-4 h-4 text-violet-600"></i>
-              <span class="text-sm font-semibold text-violet-700">تواصل معنا</span>
-            </div>
-            <h1 class="text-3xl xs:text-4xl md:text-5xl font-black tracking-tight" style="background:linear-gradient(135deg,#8b5cf6 0%, #14b8a6 100%); -webkit-background-clip:text; background-clip:text; color:transparent;">اتصل بنا</h1>
-            <p class="mt-3 text-slate-700 max-w-2xl mx-auto">يسعدنا تواصلكم. احجز موعداً، اطرح سؤالاً، أو أرسل لنا رسالة — نرد بسرعة.</p>
-            <div class="mt-5 max-w-3xl mx-auto rounded-3xl glass card p-6 text-center">
-              <h3 class="text-xl font-extrabold mb-4" style="background:linear-gradient(135deg,#ec4899 0%, #8b5cf6 100%); -webkit-background-clip:text; background-clip:text; color:transparent;">تابعونا</h3>
-              <div class="flex items-center justify-center gap-4">
-                <a href="#" class="p-3 rounded-2xl bg-[#25D366] text-white cta-3d" aria-label="واتساب"><i data-lucide="message-circle" class="w-5 h-5"></i></a>
-                <a href="#" class="p-3 rounded-2xl bg-[#1877f2] text-white cta-3d" aria-label="فيسبوك"><i data-lucide="facebook" class="w-5 h-5"></i></a>
-                <a href="#" class="p-3 rounded-2xl bg-black text-white cta-3d" aria-label="تيك توك"><i data-lucide="music" class="w-5 h-5"></i></a>
-                <a href="#" class="p-3 rounded-2xl text-white cta-3d" aria-label="إنستغرام" style="background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af,#515bd4);"><i data-lucide="instagram" class="w-5 h-5"></i></a>
-              </div>
-            </div>
-          </div>
+          
         </section>
 
-        <!-- Map + Form section (AR) -->
-        <section class="px-5 pb-10 bg-white" data-lang="ar" dir="rtl">
+        <!-- Working Hours -->
+        <section class="px-5 pb-10 bg-white">
           <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
-
-            <!-- Map card AR -->
-            <div class="rounded-3xl glass card overflow-hidden text-right">
-              <div class="p-4 flex items-center gap-2"><i data-lucide="map-pin" class="w-5 h-5 text-gold"></i><h3 class="font-bold text-gold">موقعنا</h3></div>
-              <iframe
-                title="map-ar"
-                width="100%" height="320" style="border:0; display:block"
-                loading="lazy" allowfullscreen
-                referrerpolicy="no-referrer-when-downgrade"
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3151.835434509374!2d144.95373531531572!3d-37.81720997975171!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzfCsDQ5JzAyLjAiUyAxNDTCsDU3JzE0LjQiRQ!5e0!3m2!1sen!2s!4v1600000000000">
-              </iframe>
+            <div class="rounded-3xl glass card p-5">
+              <div class="flex items-center gap-2 mb-2"><i data-lucide="clock" class="w-5 h-5 text-violet-600"></i><h3 class="font-bold" data-i18n="contact.hours.title">Working Hours</h3></div>
+              <p class="text-sm text-gray-700" data-i18n="contact.hours.weekdays">Sunday to Thursday</p>
+              <ul class="mt-2 text-sm text-gray-700 space-y-1">
+                <li><span data-i18n="contact.hours.morning">8:00 AM – 2:00 PM</span></li>
+                <li><span data-i18n="contact.hours.evening">5:00 PM – 8:00 PM</span></li>
+              </ul>
             </div>
-
-            <!-- Message form card AR -->
-            <form class="rounded-3xl card p-5 bg-gradient-to-br from-white/90 to-slate-50/80 border-2 border-white/70 ring-1 ring-white/60 shadow-lift text-right">
-              <div class="flex items-center gap-2 mb-3"><i data-lucide="inbox" class="w-5 h-5 text-turquoise"></i><h3 class="font-bold text-turquoise">أرسل لنا رسالة</h3></div>
-              <div class="grid grid-cols-1 gap-3">
-                <label class="text-sm font-semibold text-gray-700">الاسم
-                  <input type="text" required class="mt-1 w-full rounded-2xl border-2 border-violet-200/70 ring-1 ring-violet-100/60 bg-gradient-to-br from-white to-slate-50 px-4 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),_0_10px_24px_rgba(0,0,0,0.10)] focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-violet-400 focus:shadow-[inset_0_1px_0_rgba(255,255,255,1),_0_18px_44px_rgba(139,92,246,0.25)] placeholder:text-gray-400 transition" placeholder="اكتب اسمك" />
-                </label>
-                <label class="text-sm font-semibold text-gray-700">الهاتف
-                  <input type="tel" class="mt-1 w-full rounded-2xl border-2 border-violet-200/70 ring-1 ring-violet-100/60 bg-gradient-to-br from-white to-slate-50 px-4 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),_0_10px_24px_rgba(0,0,0,0.10)] focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-violet-400 focus:shadow-[inset_0_1px_0_rgba(255,255,255,1),_0_18px_44px_rgba(139,92,246,0.25)] placeholder:text-gray-400 transition" placeholder="(+974)" />
-                </label>
-                <label class="text-sm font-semibold text-gray-700">الرسالة
-                  <textarea rows="4" class="mt-1 w-full rounded-2xl border-2 border-violet-200/70 ring-1 ring-violet-100/60 bg-gradient-to-br from-white to-slate-50 px-4 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),_0_10px_24px_rgba(0,0,0,0.10)] focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-violet-400 focus:shadow-[inset_0_1px_0_rgba(255,255,255,1),_0_18px_44px_rgba(139,92,246,0.25)] placeholder:text-gray-400 transition" placeholder="كيف نستطيع مساعدتك؟"></textarea>
-                </label>
-                <button type="submit" class="mt-2 inline-flex items-center gap-2 rounded-2xl bg-gradient-to-br from-violet-600 via-purple-600 to-violet-700 text-white font-bold px-6 py-3 transition-all duration-300 transform hover:scale-105 hover:-translate-y-1 active:scale-100 overflow-hidden cta-3d">
-                  <i data-lucide="send" class="w-5 h-5"></i>
-                  إرسال الرسالة
-                </button>
-              </div>
-            </form>
-
+            <div class="rounded-3xl glass card p-5">
+              <div class="flex items-center gap-2 mb-2"><i data-lucide="calendar" class="w-5 h-5 text-amber-600"></i><h3 class="font-bold" data-i18n="contact.hours.notes.title">Special Timings</h3></div>
+              <ul class="text-sm text-gray-700 space-y-1">
+                <li data-i18n="contact.hours.note.ramadan">Ramadan timings: To be announced</li>
+                <li data-i18n="contact.hours.note.eid">Eid holidays: To be announced</li>
+              </ul>
+            </div>
           </div>
         </section>
+
+        
 
         <!-- Contact grid -->
         <section class="px-5 pb-8 bg-white">
           <div class="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5" data-lang="en">
 
             <div class="rounded-3xl glass card p-5">
-              <div class="flex items-center gap-2"><i data-lucide="phone" class="w-5 h-5 text-turquoise"></i><h3 class="font-bold text-turquoise">Call Us</h3></div>
-              <p class="mt-2 text-sm text-gray-600">Available during working hours.</p>
-              <a href="tel:+97400000000" class="mt-3 inline-flex items-center gap-2 rounded-xl bg-turquoise text-white text-sm font-semibold px-4 py-2 cta-3d"><i data-lucide="phone" class="w-4 h-4"></i>+974 0000 0000</a>
+              <div class="flex items-center gap-2"><i data-lucide="phone" class="w-5 h-5 text-turquoise"></i><h3 class="font-bold text-turquoise" data-i18n="contact.cards.call.title">Call Us</h3></div>
+              <p class="mt-2 text-sm text-gray-600" data-i18n="contact.cards.call.desc">Available during working hours.</p>
+              <a href="tel:+97450171707" class="mt-3 inline-flex items-center gap-2 rounded-xl bg-turquoise text-white text-sm font-semibold px-4 py-2 cta-3d"><i data-lucide="phone" class="w-4 h-4"></i><span class="num-ltr" dir="ltr">+974 5017 1707</span></a>
             </div>
 
             <div class="rounded-3xl glass card p-5">
-              <div class="flex items-center gap-2"><i data-lucide="message-circle" class="w-5 h-5 text-[#25D366]"></i><h3 class="font-bold" style="color:#25D366">WhatsApp</h3></div>
-              <p class="mt-2 text-sm text-gray-600">Fastest way to reach us.</p>
-              <a href="https://wa.me/" target="_blank" rel="noopener" class="mt-3 inline-flex items-center gap-2 rounded-xl text-white text-sm font-semibold px-4 py-2 cta-3d" style="background:#25D366"><i data-lucide="message-circle" class="w-4 h-4"></i>Chat on WhatsApp</a>
+              <div class="flex items-center gap-2"><i data-lucide="message-circle" class="w-5 h-5 text-[#25D366]"></i><h3 class="font-bold" style="color:#25D366" data-i18n="contact.cards.whatsapp.title">WhatsApp</h3></div>
+              <p class="mt-2 text-sm text-gray-600" data-i18n="contact.cards.whatsapp.desc">Fastest way to reach us.</p>
+              <a href="https://wa.me/97450350170" target="_blank" rel="noopener" class="mt-3 inline-flex items-center gap-2 rounded-xl text-white text-sm font-semibold px-4 py-2 cta-3d" style="background:#25D366"><i data-lucide="message-circle" class="w-4 h-4"></i><span data-i18n="contact.cards.whatsapp.btn">Chat on WhatsApp</span></a>
             </div>
 
             <div class="rounded-3xl glass card p-5">
-              <div class="flex items-center gap-2"><i data-lucide="mail" class="w-5 h-5 text-gold"></i><h3 class="font-bold text-gold">Email</h3></div>
-              <p class="mt-2 text-sm text-gray-600">We respond within 24 hours.</p>
-              <a href="mailto:contact@example.com" class="mt-3 inline-flex items-center gap-2 rounded-xl bg-gradient-to-br from-amber-400 via-amber-500 to-amber-600 text-white text-sm font-semibold px-4 py-2 cta-3d"><i data-lucide="send" class="w-4 h-4"></i>contact@example.com</a>
-            </div>
-
-          </div>
-          <div class="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5" data-lang="ar" dir="rtl">
-
-            <div class="rounded-3xl glass card p-5 text-right">
-              <div class="flex items-center gap-2"><i data-lucide="phone" class="w-5 h-5 text-turquoise"></i><h3 class="font-bold text-turquoise">اتصل بنا</h3></div>
-              <p class="mt-2 text-sm text-gray-600">متاحون خلال ساعات العمل.</p>
-              <a href="tel:+97400000000" class="mt-3 inline-flex items-center gap-2 rounded-xl bg-turquoise text-white text-sm font-semibold px-4 py-2 cta-3d"><i data-lucide="phone" class="w-4 h-4"></i>+974 0000 0000</a>
-            </div>
-
-            <div class="rounded-3xl glass card p-5 text-right">
-              <div class="flex items-center gap-2"><i data-lucide="message-circle" class="w-5 h-5 text-[#25D366]"></i><h3 class="font-bold" style="color:#25D366">واتساب</h3></div>
-              <p class="mt-2 text-sm text-gray-600">أسرع وسيلة للتواصل معنا.</p>
-              <a href="https://wa.me/" target="_blank" rel="noopener" class="mt-3 inline-flex items-center gap-2 rounded-xl text-white text-sm font-semibold px-4 py-2 cta-3d" style="background:#25D366"><i data-lucide="message-circle" class="w-4 h-4"></i>تحدث عبر واتساب</a>
-            </div>
-
-            <div class="rounded-3xl glass card p-5 text-right">
-              <div class="flex items-center gap-2"><i data-lucide="mail" class="w-5 h-5 text-gold"></i><h3 class="font-bold text-gold">البريد الإلكتروني</h3></div>
-              <p class="mt-2 text-sm text-gray-600">نرد خلال 24 ساعة.</p>
+              <div class="flex items-center gap-2"><i data-lucide="mail" class="w-5 h-5 text-gold"></i><h3 class="font-bold text-gold" data-i18n="contact.cards.email.title">Email</h3></div>
+              <p class="mt-2 text-sm text-gray-600" data-i18n="contact.cards.email.desc">We respond within 24 hours.</p>
               <a href="mailto:contact@example.com" class="mt-3 inline-flex items-center gap-2 rounded-xl bg-gradient-to-br from-amber-400 via-amber-500 to-amber-600 text-white text-sm font-semibold px-4 py-2 cta-3d"><i data-lucide="send" class="w-4 h-4"></i>contact@example.com</a>
             </div>
 
@@ -181,36 +133,31 @@
 
         <!-- Map + Form section -->
         <section class="px-5 pb-10 bg-white">
-          <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6" data-lang="en">
+          <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
 
             <!-- Map card -->
             <div class="rounded-3xl glass card overflow-hidden">
-              <div class="p-4 flex items-center gap-2"><i data-lucide="map-pin" class="w-5 h-5 text-gold"></i><h3 class="font-bold text-gold">Our Location</h3></div>
-              <iframe
-                title="map"
-                width="100%" height="320" style="border:0; display:block"
-                loading="lazy" allowfullscreen
-                referrerpolicy="no-referrer-when-downgrade"
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3151.835434509374!2d144.95373531531572!3d-37.81720997975171!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzfCsDQ5JzAyLjAiUyAxNDTCsDU3JzE0LjQiRQ!5e0!3m2!1sen!2s!4v1600000000000">
-              </iframe>
+              <div class="p-4 flex items-center gap-2"><i data-lucide="map-pin" class="w-5 h-5 text-gold"></i><h3 class="font-bold text-gold" data-i18n="contact.cards.location.title">Our Location</h3></div>
+              <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3606.7241187775257!2d51.46401937617056!3d25.31347147763635!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e45db9b4ae28971%3A0xd7d630272ed9f89e!2sMillennium%20Medical%20Center!5e0!3m2!1sen!2sqa!4v1760979969831!5m2!1sen!2sqa" width="100%" height="320" style="border:0; display:block" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+              <div class="p-4 pt-2"><a href="https://maps.app.goo.gl/rPHLmvRjdh7hVLXPA" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-violet-600 text-white font-semibold shadow-soft hover:bg-violet-700 transition"><i data-lucide="map-pin" class="w-4 h-4"></i><span data-i18n="contact.maps.open">Open in Google Maps</span></a></div>
             </div>
 
             <!-- Message form card -->
             <form class="rounded-3xl card p-5 bg-gradient-to-br from-white/90 to-slate-50/80 border-2 border-white/70 ring-1 ring-white/60 shadow-lift">
-              <div class="flex items-center gap-2 mb-3"><i data-lucide="inbox" class="w-5 h-5 text-turquoise"></i><h3 class="font-bold text-turquoise">Drop Us a Message</h3></div>
+              <div class="flex items-center gap-2 mb-3"><i data-lucide="inbox" class="w-5 h-5 text-turquoise"></i><h3 class="font-bold text-turquoise" data-i18n="contact.form.title">Drop Us a Message</h3></div>
               <div class="grid grid-cols-1 gap-3">
-                <label class="text-sm font-semibold text-gray-700">Name
-                  <input type="text" required class="mt-1 w-full rounded-2xl border-2 border-violet-200/70 ring-1 ring-violet-100/60 bg-gradient-to-br from-white to-slate-50 px-4 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),_0_10px_24px_rgba(0,0,0,0.10)] focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-violet-400 focus:shadow-[inset_0_1px_0_rgba(255,255,255,1),_0_18px_44px_rgba(139,92,246,0.25)] placeholder:text-gray-400 transition" placeholder="Your name" />
+                <label class="text-sm font-semibold text-gray-700" data-i18n="contact.form.name">Name
+                  <input type="text" required class="mt-1 w-full rounded-2xl border-2 border-violet-300 ring-1 ring-violet-100 bg-white px-4 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),_0_10px_24px_rgba(0,0,0,0.10)] focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-violet-400 focus:shadow-[inset_0_1px_0_rgba(255,255,255,1),_0_18px_44px_rgba(139,92,246,0.25)] placeholder:text-gray-400 transition" data-i18n-attr="placeholder" data-i18n-key="contact.form.name.ph" placeholder="Your name" />
                 </label>
-                <label class="text-sm font-semibold text-gray-700">Phone
-                  <input type="tel" class="mt-1 w-full rounded-2xl border-2 border-violet-200/70 ring-1 ring-violet-100/60 bg-gradient-to-br from-white to-slate-50 px-4 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),_0_10px_24px_rgba(0,0,0,0.10)] focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-violet-400 focus:shadow-[inset_0_1px_0_rgba(255,255,255,1),_0_18px_44px_rgba(139,92,246,0.25)] placeholder:text-gray-400 transition" placeholder="(+974)" />
+                <label class="text-sm font-semibold text-gray-700" data-i18n="contact.form.phone">Phone
+                  <input type="tel" class="mt-1 w-full rounded-2xl border-2 border-violet-300 ring-1 ring-violet-100 bg-white px-4 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),_0_10px_24px_rgba(0,0,0,0.10)] focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-violet-400 focus:shadow-[inset_0_1px_0_rgba(255,255,255,1),_0_18px_44px_rgba(139,92,246,0.25)] placeholder:text-gray-400 transition" data-i18n-attr="placeholder" data-i18n-key="contact.form.phone.ph" placeholder="(+974)" />
                 </label>
-                <label class="text-sm font-semibold text-gray-700">Message
-                  <textarea rows="4" class="mt-1 w-full rounded-2xl border-2 border-violet-200/70 ring-1 ring-violet-100/60 bg-gradient-to-br from-white to-slate-50 px-4 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),_0_10px_24px_rgba(0,0,0,0.10)] focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-violet-400 focus:shadow-[inset_0_1px_0_rgba(255,255,255,1),_0_18px_44px_rgba(139,92,246,0.25)] placeholder:text-gray-400 transition" placeholder="How can we help?"></textarea>
+                <label class="text-sm font-semibold text-gray-700" data-i18n="contact.form.message">Message
+                  <textarea rows="4" class="mt-1 w-full rounded-2xl border-2 border-violet-300 ring-1 ring-violet-100 bg-white px-4 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),_0_10px_24px_rgba(0,0,0,0.10)] focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-violet-400 focus:shadow-[inset_0_1px_0_rgba(255,255,255,1),_0_18px_44px_rgba(139,92,246,0.25)] placeholder:text-gray-400 transition" data-i18n-attr="placeholder" data-i18n-key="contact.form.message.ph" placeholder="How can we help?"></textarea>
                 </label>
                 <button type="submit" class="mt-2 inline-flex items-center gap-2 rounded-2xl bg-gradient-to-br from-violet-600 via-purple-600 to-violet-700 text-white font-bold px-6 py-3 transition-all duration-300 transform hover:scale-105 hover:-translate-y-1 active:scale-100 overflow-hidden cta-3d">
                   <i data-lucide="send" class="w-5 h-5"></i>
-                  Send Message
+                  <span data-i18n="contact.form.submit">Send Message</span>
                 </button>
               </div>
             </form>
@@ -222,35 +169,35 @@
 
         <!-- Footer (mirrors landing) -->
         <footer class="px-5 pt-6 pb-8 bg-white border-t border-slate-200">
-          <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-            <div class="flex flex-col items-center md:items-start">
-              <div class="text-xs font-semibold text-slate-600 opacity-80 text-center md:text-left mb-2">Follow us</div>
+          <div class="max-w-5xl mx-auto flex flex-col items-center justify-center text-center gap-4">
+            <div class="flex flex-col items-center">
+              <div class="text-xs font-semibold text-slate-600 opacity-80 text-center mb-2" data-i18n="footer.follow">Follow us</div>
               <div class="flex items-center gap-3">
-                <a href="#" aria-label="Instagram" class="group p-3 rounded-2xl transition-all duration-300 transform hover:scale-110 hover:shadow-lg" style="background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af,#515bd4);">
+                <a href="https://www.instagram.com/zeyad_marwa_physiotherapy" target="_blank" rel="noopener" aria-label="Instagram" class="group p-3 rounded-2xl transition-all duration-300 transform hover:scale-110 hover:shadow-lg" style="background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af,#515bd4);">
                   <i data-lucide="instagram" class="w-5 h-5 text-white"></i>
                 </a>
-                <a href="#" aria-label="Facebook" class="group p-3 rounded-2xl bg-[#1877f2] transition-all duration-300 transform hover:scale-110 hover:shadow-lg" style="box-shadow: 0 4px 12px rgba(24,119,242,0.3);">
+                <a href="https://www.facebook.com/share/1Baz17Q4aN/" target="_blank" rel="noopener" aria-label="Facebook" class="group p-3 rounded-2xl bg-[#1877f2] transition-all duration-300 transform hover:scale-110 hover:shadow-lg" style="box-shadow: 0 4px 12px rgba(24,119,242,0.3);">
                   <i data-lucide="facebook" class="w-5 h-5 text-white"></i>
                 </a>
-                <a href="#" aria-label="TikTok" class="group p-3 rounded-2xl bg-black transition-all duration-300 transform hover:scale-110 hover:shadow-lg" style="box-shadow: 0 4px 12px rgba(0,0,0,0.3);">
+                <a href="https://www.tiktok.com/@hijama.qa" target="_blank" rel="noopener" aria-label="TikTok" class="group p-3 rounded-2xl bg-black transition-all duration-300 transform hover:scale-110 hover:shadow-lg" style="box-shadow: 0 4px 12px rgba(0,0,0,0.3);">
                   <i data-lucide="music" class="w-5 h-5 text-white"></i>
                 </a>
-                <a href="https://wa.me/" target="_blank" rel="noopener" aria-label="WhatsApp" class="group p-3 rounded-2xl bg-[#25D366] transition-all duration-300 transform hover:scale-110 hover:shadow-lg" style="box-shadow: 0 4px 12px rgba(37,211,102,0.35);">
+                <a href="https://wa.me/97450350170" target="_blank" rel="noopener" aria-label="WhatsApp" class="group p-3 rounded-2xl bg-[#25D366] transition-all duration-300 transform hover:scale-110 hover:shadow-lg" style="box-shadow: 0 4px 12px rgba(37,211,102,0.35);">
                   <i data-lucide="message-circle" class="w-5 h-5 text-white"></i>
                 </a>
               </div>
             </div>
             <div class="text-sm text-gray-500 text-center">
-              <span>© 2025 Zeyad & Marwa Physiotherapy · Made by</span>
+              <span data-i18n="footer.copy">© 2025 Zeyad & Marwa Physiotherapy · Made by</span>
               <a href="https://tmw.qa" target="_blank" rel="noopener" class="font-semibold text-violet-600 hover:text-violet-700 transition">TMW</a>
             </div>
-            <button type="button" class="lang-toggle inline-flex items-center rounded-full bg-white/40 backdrop-blur-xl border border-white/60 ring-1 ring-white/40 px-3 py-1.5 text-xs font-semibold text-gray-800 hover:bg-white/60 transition" aria-label="Toggle language">العربية</button>
           </div>
         </footer>
 
       </main>
     </div>
 
+    <script src="/i18n.js"></script>
     <script src="/mobile-header.js"></script>
     <script>
       document.addEventListener('DOMContentLoaded', () => {

@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" class="h-full">
+<html lang="en" class="h-full" translate="no">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="google" content="notranslate" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <title>hejama · About Us</title>
 
@@ -45,7 +46,7 @@
           radial-gradient(circle at 40% 60%, rgba(20,184,166,0.1) 0%, transparent 50%),
           linear-gradient(135deg, #fafafa 0%, #f0f9ff 100%);
         -webkit-tap-highlight-color: transparent;
-        padding-top: 7.5rem;
+        padding-top: 6.5rem;
       }
       .hero{ height:auto; padding-top:1.25rem; padding-bottom:1.25rem; }
       .section-card{ box-shadow: 0 14px 34px rgba(0,0,0,0.16); transition: box-shadow .3s ease, transform .3s ease; }
@@ -63,13 +64,18 @@
       .group.flipped .details{ max-height:320px; opacity:1; transform:translateY(0); }
       .group .chev{ transition: transform .4s ease; }
       .group.flipped .chev{ transform: rotate(90deg); }
+      /* 3D styling for marquee strip */
+      .marquee-3d{ border-radius:24px; background: linear-gradient(135deg, rgba(255,255,255,0.92), rgba(255,255,255,0.82)); border:1.5px solid rgba(255,255,255,0.95); box-shadow: 0 14px 34px rgba(0,0,0,0.16), inset 0 1px 0 rgba(255,255,255,0.85); }
+      .marquee-3d .animate-[marquee_18s_linear_infinite]{ padding-top:.25rem; padding-bottom:.25rem; }
+      
     </style>
+    
   </head>
   <body class="h-full font-sans text-gray-800 antialiased selection:bg-turquoise/10 selection:text-gray-900">
     <div class="min-h-full w-full flex justify-center">
-      <main class="relative w-full max-w-md sm:max-w-lg md:max-w-2xl lg:max-w-3xl bg-white shadow-soft md:shadow-lift md:rounded-3xl md:my-8 overflow-clip" style="padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom);">
+      <main class="relative w-full max-w-md sm:max-w-lg md:max-w-4xl lg:max-w-5xl bg-white shadow-soft md:shadow-lift md:rounded-3xl md:my-8 overflow-clip" style="padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom);">
 
-        <section class="hero relative">
+        <section class="hero relative pt-20 md:pt-24">
           <div class="absolute inset-0">
             <div class="absolute inset-0 bg-gradient-to-br from-violet-100/40 via-white to-teal-100/40"></div>
             <div class="absolute top-16 left-10 w-64 h-64 bg-violet-300/20 rounded-full blur-3xl"></div>
@@ -79,24 +85,16 @@
             <div class="grid grid-cols-1 md:grid-cols-12 items-center gap-6">
               <!-- Left: Text EN/AR -->
               <div class="md:col-span-7">
-                <!-- EN -->
-                <div data-lang="en">
+                <!-- English content (always visible) -->
+                <div>
                   <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/80 backdrop-blur-sm border border-violet-200 shadow-lg transform transition will-change-transform hover:scale-105 active:scale-95">
                     <i data-lucide="info" class="w-4 h-4 text-violet-600"></i>
-                    <span class="text-xs font-semibold text-violet-700">About Us</span>
+                    <span class="text-xs font-semibold text-violet-700" data-i18n="about.hero.badge">About Us</span>
                   </div>
-                  <h1 class="mt-3 text-3xl xs:text-4xl md:text-5xl font-black leading-tight tracking-tight" style="background:linear-gradient(135deg,#8b5cf6 0%, #14b8a6 100%); -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 4px 8px rgba(0,0,0,0.15));">Zeyad & Marwa Physiotherapy & Hijama</h1>
-                  <p class="mt-2 text-slate-700 text-base xs:text-lg">Premier wellness care blending science‑backed physiotherapy with authentic cupping therapy.</p>
+                  <h1 class="mt-3 text-3xl xs:text-4xl md:text-5xl font-black leading-tight tracking-tight" style="background:linear-gradient(135deg,#8b5cf6 0%, #14b8a6 100%); -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 4px 8px rgba(0,0,0,0.15));" data-i18n="about.hero.title">Zeyad & Marwa Physiotherapy & Hijama</h1>
+                  <p class="mt-2 text-slate-700 text-base xs:text-lg" data-i18n="about.hero.tagline">Premier wellness care blending science‑backed physiotherapy with authentic cupping therapy.</p>
                 </div>
-                <!-- AR -->
-                <div data-lang="ar" dir="rtl">
-                  <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/80 backdrop-blur-sm border border-violet-200 shadow-lg transform transition will-change-transform hover:scale-105 active:scale-95">
-                    <i data-lucide="info" class="w-4 h-4 text-violet-600"></i>
-                    <span class="text-xs font-semibold text-violet-700">من نحن</span>
-                  </div>
-                  <h1 class="mt-3 text-3xl xs:text-4xl md:text-5xl font-black leading-tight tracking-tight" style="background:linear-gradient(135deg,#8b5cf6 0%, #14b8a6 100%); -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 4px 8px rgba(0,0,0,0.15));">عيادة زياد ومروة للعلاج الطبيعي والحجامة</h1>
-                  <p class="mt-2 text-slate-700 text-base xs:text-lg">رعاية صحية متميزة تجمع بين العلاج الفيزيائي القائم على الأدلة والحجامة الأصيلة.</p>
-                </div>
+                
               </div>
               <!-- Right: 3D Orb + Brand -->
               <div class="md:col-span-5 flex items-center justify-center">
@@ -113,38 +111,19 @@
           </div>
         </section>
 
-        <!-- Services Spotlight (AR) -->
-        <section class="px-5 py-6 bg-white" data-lang="ar" dir="rtl">
-          <div class="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div class="group rounded-2xl glass p-5 shadow-glass hover:shadow-card transition card-tilt text-right">
-              <div class="inline-flex items-center gap-2">
-                <i data-lucide="footprints" class="w-5 h-5 text-pink-600"></i>
-                <span class="text-xs font-semibold text-pink-700">النسخة العربية المحسّنة</span>
-              </div>
-              <div class="flex items-center gap-2 mt-1">
-                <h3 class="font-semibold text-pink-700">مساج القدم – ريفليكسولوجي</h3>
-              </div>
-              <p class="mt-2 text-sm text-gray-600">مساج متخصص يحفّز نقاط القدم لدعم توازن الجسم وتعزيز الراحة.</p>
-              <button class="details-toggle mt-3 inline-flex items-center gap-1 rounded-xl bg-gradient-to-br from-rose-500 to-pink-600 text-white text-sm font-semibold px-3 py-2 shadow-2xl cta-3d" aria-expanded="false">
-                <span>عرض التفاصيل</span>
-                <i data-lucide="chevron-right" class="w-4 h-4 chev"></i>
-              </button>
-              <div class="details mt-3 text-sm text-gray-700">
-                مساج علاجي يحفز النقاط الانعكاسية في القدم لاستعادة تدفق الطاقة، تنشيط الدورة الدموية، وتفعيل قدرة الجسم على الشفاء الذاتي. مثالي لتخفيف التوتر، تحسين النوم، وتعزيز العافية.
-              </div>
-            </div>
-          </div>
-        </section>
+        
+
+        
 
         <!-- Marquee strip -->
-        <section class="px-0 py-2 bg-white/70 backdrop-blur">
+        <section class="px-0 py-2 bg-white/70 backdrop-blur marquee-3d">
           <div class="overflow-hidden">
             <div class="flex gap-8 whitespace-nowrap animate-[marquee_18s_linear_infinite] px-5 text-sm font-semibold tracking-wide">
-              <span class="inline-flex items-center gap-1 text-violet-700"><i data-lucide="activity" class="w-3.5 h-3.5"></i>Physiotherapy</span>
-              <span class="inline-flex items-center gap-1 text-teal-700"><i data-lucide="droplets" class="w-3.5 h-3.5"></i>Hijama</span>
-              <span class="inline-flex items-center gap-1 text-amber-700"><i data-lucide="syringe" class="w-3.5 h-3.5"></i>Dry Needling</span>
-              <span class="inline-flex items-center gap-1 text-rose-700"><i data-lucide="heart" class="w-3.5 h-3.5"></i>Women’s Health</span>
-              <span class="inline-flex items-center gap-1 text-emerald-700"><i data-lucide="dumbbell" class="w-3.5 h-3.5"></i>Rehabilitation</span>
+              <span class="inline-flex items-center gap-1 text-violet-700"><i data-lucide="activity" class="w-3.5 h-3.5"></i><span data-i18n="about.marquee.physio">Physiotherapy</span></span>
+              <span class="inline-flex items-center gap-1 text-teal-700"><i data-lucide="droplets" class="w-3.5 h-3.5"></i><span data-i18n="about.marquee.hijama">Hijama</span></span>
+              <span class="inline-flex items-center gap-1 text-amber-700"><i data-lucide="syringe" class="w-3.5 h-3.5"></i><span data-i18n="about.marquee.needling">Dry Needling</span></span>
+              <span class="inline-flex items-center gap-1 text-rose-700"><i data-lucide="heart" class="w-3.5 h-3.5"></i><span data-i18n="about.marquee.women">Women’s Health</span></span>
+              <span class="inline-flex items-center gap-1 text-emerald-700"><i data-lucide="dumbbell" class="w-3.5 h-3.5"></i><span data-i18n="about.marquee.rehab">Rehabilitation</span></span>
               <span class="inline-flex items-center gap-1 text-violet-700"><i data-lucide="activity" class="w-3.5 h-3.5"></i>Physiotherapy</span>
               <span class="inline-flex items-center gap-1 text-teal-700"><i data-lucide="droplets" class="w-3.5 h-3.5"></i>Hijama</span>
               <span class="inline-flex items-center gap-1 text-amber-700"><i data-lucide="syringe" class="w-3.5 h-3.5"></i>Dry Needling</span>
@@ -159,15 +138,15 @@
           <div class="max-w-5xl mx-auto grid grid-cols-3 gap-3 text-center">
             <div class="rounded-2xl p-3 border backdrop-blur ring-1 ring-white/50 transition-all duration-300 transform hover:-translate-y-1 hover:scale-[1.02]" style="border-image: linear-gradient(135deg,#8b5cf6,#14b8a6) 1; background:linear-gradient(135deg,rgba(139,92,246,0.10),rgba(20,184,166,0.10)); box-shadow: 0 18px 40px rgba(0,0,0,0.14), inset 0 1px 0 rgba(255,255,255,0.85);">
               <div class="text-2xl font-black text-gray-900">15+</div>
-              <div class="text-xs font-semibold text-slate-600">Years Experience</div>
+              <div class="text-xs font-semibold text-slate-600" data-i18n="about.stats.years">Years Experience</div>
             </div>
             <div class="rounded-2xl p-3 border backdrop-blur ring-1 ring-white/50 transition-all duration-300 transform hover:-translate-y-1 hover:scale-[1.02]" style="border-image: linear-gradient(135deg,#14b8a6,#8b5cf6) 1; background:linear-gradient(135deg,rgba(20,184,166,0.10),rgba(139,92,246,0.10)); box-shadow: 0 18px 40px rgba(0,0,0,0.14), inset 0 1px 0 rgba(255,255,255,0.85);">
               <div class="text-2xl font-black text-gray-900">3K+</div>
-              <div class="text-xs font-semibold text-slate-600">Sessions Delivered</div>
+              <div class="text-xs font-semibold text-slate-600" data-i18n="about.stats.sessions">Sessions Delivered</div>
             </div>
             <div class="rounded-2xl p-3 border backdrop-blur ring-1 ring-white/50 transition-all duration-300 transform hover:-translate-y-1 hover:scale-[1.02]" style="border-image: linear-gradient(135deg,#ec4899,#8b5cf6) 1; background:linear-gradient(135deg,rgba(236,72,153,0.10),rgba(139,92,246,0.10)); box-shadow: 0 18px 40px rgba(0,0,0,0.14), inset 0 1px 0 rgba(255,255,255,0.85);">
               <div class="text-2xl font-black text-gray-900">4.9★</div>
-              <div class="text-xs font-semibold text-slate-600">Satisfaction</div>
+              <div class="text-xs font-semibold text-slate-600" data-i18n="about.stats.satisfaction">Satisfaction</div>
             </div>
           </div>
         </section>
@@ -184,9 +163,9 @@
             <div class="section-card rounded-3xl bg-white border-2 border-violet-100 p-6">
               <div class="inline-flex items-center gap-2 mb-2 px-3 py-1.5 rounded-full bg-violet-100 border border-violet-200 transform transition will-change-transform hover:scale-105 active:scale-95" style="box-shadow: 0 10px 24px rgba(139,92,246,0.35);">
                 <i data-lucide="sparkles" class="w-4 h-4 text-violet-600"></i>
-                <span class="text-sm font-semibold text-violet-700">Our Story & Philosophy</span>
+                <span class="text-sm font-semibold text-violet-700" data-i18n="about.section.story.badge">Our Story & Philosophy</span>
               </div>
-              <p class="text-slate-700 leading-relaxed">
+              <p class="text-slate-700 leading-relaxed" data-i18n="about.section.story.text">
                 Welcome to Zeyad & Marwa Physiotherapy & Hijama. We are dedicated to providing a premier wellness experience, offering a comprehensive suite of services from advanced physiotherapy and acupuncture to a full spectrum of medical cupping therapies. Whether you're seeking preventive care, recovering from an injury, or enhancing your athletic performance, our doors are open to everyone.
               </p>
             </div>
@@ -194,9 +173,9 @@
             <div class="section-card rounded-3xl bg-white border-2 border-teal-100 p-6">
               <div class="inline-flex items-center gap-2 mb-2 px-3 py-1.5 rounded-full bg-teal-100 border border-teal-200 transform transition will-change-transform hover:scale-105 active:scale-95" style="box-shadow: 0 10px 24px rgba(20,184,166,0.35);">
                 <i data-lucide="user-cog" class="w-4 h-4 text-teal-600"></i>
-                <span class="text-sm font-semibold text-teal-700">A Personalized Approach</span>
+                <span class="text-sm font-semibold text-teal-700" data-i18n="about.section.personal.badge">A Personalized Approach</span>
               </div>
-              <p class="text-slate-700 leading-relaxed">
+              <p class="text-slate-700 leading-relaxed" data-i18n="about.section.personal.text">
                 Your health journey is unique. That's why we meticulously assess each individual case, collaborating with experienced medical specialists to design a treatment plan that is perfectly tailored to your body's needs. We listen, we care, and we guide you on the most effective path to recovery and vitality.
               </p>
             </div>
@@ -204,9 +183,9 @@
             <div class="section-card rounded-3xl bg-white border-2 border-pink-100 p-6">
               <div class="inline-flex items-center gap-2 mb-2 px-3 py-1.5 rounded-full bg-pink-100 border border-pink-200 transform transition will-change-transform hover:scale-105 active:scale-95" style="box-shadow: 0 10px 24px rgba(236,72,153,0.35);">
                 <i data-lucide="hand-heart" class="w-4 h-4 text-pink-600"></i>
-                <span class="text-sm font-semibold text-pink-700">Our Commitment to You</span>
+                <span class="text-sm font-semibold text-pink-700" data-i18n="about.section.commit.badge">Our Commitment to You</span>
               </div>
-              <p class="text-slate-700 leading-relaxed">
+              <p class="text-slate-700 leading-relaxed" data-i18n="about.section.commit.text">
                 At our core, we believe true care means taking full responsibility for your wellness journey with us. It's a commitment to excellence in everything we do, from the innovative therapies we provide to the supportive and professional environment we cultivate. We are here to empower you with the highest level of care.
               </p>
             </div>
@@ -218,9 +197,9 @@
             <div class="section-card rounded-3xl bg-white border-2 border-amber-100 p-6">
               <div class="inline-flex items-center gap-2 mb-2 px-3 py-1.5 rounded-full bg-amber-100 border border-amber-200 transform transition will-change-transform hover:scale-105 active:scale-95" style="box-shadow: 0 10px 24px rgba(245,158,11,0.35);">
                 <i data-lucide="goal" class="w-4 h-4 text-amber-600"></i>
-                <span class="text-sm font-semibold text-amber-700">Our Vision: A New Standard of Wellness</span>
+                <span class="text-sm font-semibold text-amber-700" data-i18n="about.section.vision.badge">Our Vision: A New Standard of Wellness</span>
               </div>
-              <p class="text-slate-700 leading-relaxed">
+              <p class="text-slate-700 leading-relaxed" data-i18n="about.section.vision.text">
                 We are redefining the future of natural healthcare. Our vision is to provide a truly integrated healing experience that harmonizes natural therapies with scientific, evidence-based methods. We are passionately dedicated to crafting personalized treatment plans that restore vibrant health and vitality, especially for those navigating chronic conditions.
               </p>
             </div>
@@ -228,81 +207,37 @@
             <div class="section-card rounded-3xl bg-white border-2 border-emerald-100 p-6">
               <div class="inline-flex items-center gap-2 mb-2 px-3 py-1.5 rounded-full bg-emerald-100 border border-emerald-200 transform transition will-change-transform hover:scale-105 active:scale-95" style="box-shadow: 0 10px 24px rgba(16,185,129,0.35);">
                 <i data-lucide="trending-up" class="w-4 h-4 text-emerald-600"></i>
-                <span class="text-sm font-semibold text-emerald-700">Empowering Your Health Journey</span>
+                <span class="text-sm font-semibold text-emerald-700" data-i18n="about.section.empower.badge">Empowering Your Health Journey</span>
               </div>
-              <p class="text-slate-700 leading-relaxed">
+              <p class="text-slate-700 leading-relaxed" data-i18n="about.section.empower.text">
                 Our goal extends beyond treatment. We strive to alleviate pain, significantly improve your quality of life, and empower you with the hope and strength to overcome any health challenge. We champion the art of preventive cupping therapy, a powerful tool to enhance your well-being, fortify your immune system, and ensure your body functions at its absolute best.
               </p>
             </div>
           </div>
         </section>
 
-        <section data-lang="ar" class="px-5 py-10 bg-gradient-to-b from-white via-slate-50 to-white relative overflow-hidden">
-          <div class="text-center mb-6">
-            <div class="inline-flex items-center gap-2 mb-3 px-4 py-2 rounded-full bg-white/80 backdrop-blur-sm border border-violet-200 shadow-lg transform transition will-change-transform hover:scale-105 active:scale-95" style="box-shadow: 0 10px 24px rgba(139,92,246,0.30);">
-              <i data-lucide="globe" class="w-4 h-4 text-violet-600"></i>
-              <span class="text-sm font-semibold text-violet-700">النسخة العربية المحسّنة</span>
-            </div>
-            <h2 class="text-2xl xs:text-3xl font-black text-gray-900" style="background:linear-gradient(135deg, #8b5cf6 0%, #14b8a6 100%); -webkit-background-clip:text; background-clip:text; color:transparent;">قصتنا وفلسفتنا</h2>
-          </div>
-          <div class="grid gap-5" dir="rtl">
-            <div class="section-card rounded-3xl bg-white border-2 border-violet-100 p-6 text-right">
-              <p class="text-slate-700 leading-relaxed">
-                أهلاً بكم في عيادة زياد ومروة للعلاج الطبيعي والحجامة. نلتزم بتقديم تجربة علاجية استثنائية، عبر مجموعة متكاملة من الخدمات التي تشمل العلاج الطبيعي المتقدم، والإبر الصينية، وكافة أنواع الحجامة الطبية. سواء كنتم تسعون للوقاية، أو تتعافون من إصابة، أو تهدفون لتحسين أدائكم الرياضي، أبوابنا مفتوحة للجميع.
-              </p>
-            </div>
-            <div class="section-card rounded-3xl bg-white border-2 border-teal-100 p-6 text-right">
-              <h3 class="font-bold text-gray-900 mb-2">منهج شخصي ومخصص</h3>
-              <p class="text-slate-700 leading-relaxed">
-                رحلتكم الصحية فريدة من نوعها. لهذا السبب، نقوم بتقييم كل حالة بدقة، ونتعاون مع أخصائيين خبراء لوضع خطة علاجية مصممة خصيصاً لتلبية احتياجاتكم الجسدية. نحن نستمع، نهتم، ونوجهكم نحو أفضل مسار للشفاء واستعادة الحيوية.
-              </p>
-            </div>
-            <div class="section-card rounded-3xl bg-white border-2 border-pink-100 p-6 text-right">
-              <h3 class="font-bold text-gray-900 mb-2">تعهدنا لكم</h3>
-              <p class="text-slate-700 leading-relaxed">
-                نؤمن بأن الرعاية الحقيقية تعني تحمل المسؤولية الكاملة عن رحلتكم الصحية معنا. إنه تعهد بالتميز في كل ما نقدمه، بدءاً من العلاجات المبتكرة وصولاً إلى البيئة الداعمة والاحترافية التي نوفرها. نحن هنا لتمكينكم بأعلى مستويات الرعاية.
-              </p>
-            </div>
-          </div>
-
-          <div class="text-center mt-10">
-            <h2 class="text-2xl xs:text-3xl font-black text-gray-900 mb-3" style="background:linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%); -webkit-background-clip:text; background-clip:text; color:transparent;">رؤيتنا: معيار جديد للصحة والعافية</h2>
-          </div>
-          <div class="grid gap-5" dir="rtl">
-            <div class="section-card rounded-3xl bg-white border-2 border-amber-100 p-6 text-right">
-              <p class="text-slate-700 leading-relaxed">
-                نحن نعمل على إعادة تعريف مستقبل الرعاية الصحية الطبيعية. رؤيتنا هي تقديم تجربة علاجية متكاملة تجمع بين العلاجات الطبيعية الأصيلة والأساليب العلمية المثبتة. نكرّس شغفنا لوضع خطط علاجية شخصية تعيد لكم الصحة والحيوية، خاصة لأولئك الذين يواجهون تحديات مع الأمراض المزمنة.
-              </p>
-            </div>
-            <div class="section-card rounded-3xl bg-white border-2 border-emerald-100 p-6 text-right">
-              <h3 class="font-bold text-gray-900 mb-2">تمكين رحلتكم نحو العافية</h3>
-              <p class="text-slate-700 leading-relaxed">
-                أهدافنا تتجاوز حدود العلاج. نسعى جاهدين لتخفيف آلامكم، وتحسين جودة حياتكم بشكل ملموس، ومنحكم الأمل والقوة للتغلب على أي تحدٍ صحي. نحن من رواد العلاج بالحجامة الوقائية، فهي أداة فعّالة لتعزيز صحتكم، وتقوية جهازكم المناعي، وضمان عمل أجهزة الجسم بأفضل أداء ممكن.
-              </p>
-            </div>
-          </div>
-        </section>
+        
 
         <footer class="relative px-5 pt-6 pb-8 bg-white border-t border-slate-200">
           <div class="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-violet-400/70 via-teal-400/70 to-violet-400/70 pointer-events-none"></div>
-          <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+          <div class="max-w-5xl mx-auto flex flex-col items-center justify-center text-center gap-4">
             <!-- Socials -->
-            <div class="flex flex-col items-center md:items-start">
-              <div class="text-xs font-semibold text-slate-600 opacity-80 text-center md:text-left mb-2">Follow us</div>
+            <div class="flex flex-col items-center">
+              <div class="text-xs font-semibold text-slate-600 opacity-80 text-center mb-2" data-i18n="footer.follow">Follow us</div>
               <div class="flex items-center gap-3">
-                <a href="#" aria-label="Instagram" class="group p-3 rounded-2xl transition-all duration-300 transform hover:scale-110 hover:shadow-lg" style="background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af,#515bd4);">
+                <a href="https://www.instagram.com/zeyad_marwa_physiotherapy" target="_blank" rel="noopener" aria-label="Instagram" class="group p-3 rounded-2xl transition-all duration-300 transform hover:scale-110 hover:shadow-lg" style="background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af,#515bd4);">
                   <i data-lucide="instagram" class="w-5 h-5 text-white"></i>
                 </a>
-                <a href="#" aria-label="Facebook" class="group p-3 rounded-2xl bg-[#1877f2] transition-all duration-300 transform hover:scale-110 hover:shadow-lg" style="box-shadow: 0 4px 12px rgba(24,119,242,0.3);">
+                <a href="https://www.facebook.com/share/1Baz17Q4aN/" target="_blank" rel="noopener" aria-label="Facebook" class="group p-3 rounded-2xl bg-[#1877f2] transition-all duration-300 transform hover:scale-110 hover:shadow-lg" style="box-shadow: 0 4px 12px rgba(24,119,242,0.3);">
                   <i data-lucide="facebook" class="w-5 h-5 text-white"></i>
                 </a>
-                <a href="#" aria-label="TikTok" class="group p-3 rounded-2xl bg-black transition-all duration-300 transform hover:scale-110 hover:shadow-lg" style="box-shadow: 0 4px 12px rgba(0,0,0,0.3);">
+                <a href="https://www.tiktok.com/@hijama.qa" target="_blank" rel="noopener" aria-label="TikTok" class="group p-3 rounded-2xl bg-black transition-all duration-300 transform hover:scale-110 hover:shadow-lg" style="box-shadow: 0 4px 12px rgba(0,0,0,0.3);">
                   <i data-lucide="music" class="w-5 h-5 text-white"></i>
                 </a>
-                <a href="https://wa.me/" target="_blank" rel="noopener" aria-label="WhatsApp" class="group p-3 rounded-2xl bg-[#25D366] transition-all duration-300 transform hover:scale-110 hover:shadow-lg" style="box-shadow: 0 4px 12px rgba(37,211,102,0.35);">
+                <a href="https://wa.me/97450350170" target="_blank" rel="noopener" aria-label="WhatsApp" class="group p-3 rounded-2xl bg-[#25D366] transition-all duration-300 transform hover:scale-110 hover:shadow-lg" style="box-shadow: 0 4px 12px rgba(37,211,102,0.35);">
                   <i data-lucide="message-circle" class="w-5 h-5 text-white"></i>
                 </a>
-                <a href="https://maps.google.com" target="_blank" rel="noopener" aria-label="Google Maps" class="group p-3 rounded-2xl bg-[#4285F4] transition-all duration-300 transform hover:scale-110 hover:shadow-lg" style="box-shadow: 0 4px 12px rgba(66,133,244,0.35);">
+                <a href="https://maps.app.goo.gl/rPHLmvRjdh7hVLXPA" target="_blank" rel="noopener" aria-label="Google Maps" class="group p-3 rounded-2xl bg-[#4285F4] transition-all duration-300 transform hover:scale-110 hover:shadow-lg" style="box-shadow: 0 4px 12px rgba(66,133,244,0.35);">
                   <i data-lucide="map-pin" class="w-5 h-5 text-white"></i>
                 </a>
               </div>
@@ -310,7 +245,7 @@
 
             <!-- Copyright -->
             <div class="text-sm text-gray-500 text-center" id="site-footer-copy">
-              <span>© 2025 Zeyad & Marwa Physiotherapy · Made by</span>
+              <span data-i18n="footer.copy">© 2025 Zeyad & Marwa Physiotherapy · Made by</span>
               
               <a href="https://tmw.qa" target="_blank" rel="noopener" class="font-semibold text-violet-600 hover:text-violet-700 transition">TMW</a>
             </div>
@@ -321,30 +256,9 @@
       </main>
     </div>
 
+    <script src="/i18n.js"></script>
     <script src="/mobile-header.js"></script>
     <script>
-      (function(){
-        function applyLang(lang){
-          var isAr = lang === 'ar';
-          document.documentElement.setAttribute('lang', isAr ? 'ar' : 'en');
-          document.body.setAttribute('dir', isAr ? 'rtl' : 'ltr');
-          document.querySelectorAll('[data-lang="en"]').forEach(function(el){ el.style.display = isAr ? 'none' : ''; });
-          document.querySelectorAll('[data-lang="ar"]').forEach(function(el){ el.style.display = isAr ? '' : 'none'; });
-          var btn = document.querySelector('.lang-toggle');
-          if (btn) btn.textContent = isAr ? 'English' : 'العربية';
-          if (window.lucide && window.lucide.createIcons) window.lucide.createIcons();
-        }
-        var saved = localStorage.getItem('lang') || 'en';
-        applyLang(saved);
-        document.addEventListener('click', function(e){
-          var t = e.target.closest('.lang-toggle');
-          if (!t) return;
-          var current = localStorage.getItem('lang') || 'en';
-          var next = current === 'en' ? 'ar' : 'en';
-          localStorage.setItem('lang', next);
-          applyLang(next);
-        });
-      })();
       // Flip/reveal toggle for service cards
       document.addEventListener('click', function(e){
         var t = e.target.closest('.details-toggle');
