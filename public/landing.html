@@ -137,15 +137,27 @@
       .ig-wrap{ border-radius:16px; padding:2px; background:
         linear-gradient(90deg, rgba(139,92,246,0.5), rgba(20,184,166,0.5));
         box-shadow: 0 14px 32px rgba(0,0,0,0.18); }
-      .ig-inner{ border-radius:14px; overflow:hidden; background:#ffffff; }
-      /* Responsive heights for the Instagram iframe to avoid empty space */
-      .ig-inner iframe{ height:220px; }
-      @media (max-width: 1024px){ .ig-inner iframe{ height:200px; } }
-      @media (max-width: 768px){ .ig-inner iframe{ height:180px; } }
-      @media (max-width: 480px){ .ig-inner iframe{ height:160px; } }
+      .ig-inner{ border-radius:14px; overflow:hidden; background:#ffffff; line-height:0; }
+      /* Make iframe fill container exactly, prefer aspect-ratio to avoid bottom gaps */
+      .ig-inner iframe{ width:100% !important; height:auto !important; aspect-ratio: 3 / 1; display:block !important; margin:0 !important; padding:0 !important; }
+      .ig-inner iframe.snapwidget-widget{ width:100% !important; height:auto !important; aspect-ratio: 3 / 1; display:block !important; margin:0 !important; padding:0 !important; }
+      @media (max-width: 1024px){ .ig-inner iframe{ aspect-ratio: 16 / 7; } }
+      @media (max-width: 768px){ .ig-inner iframe{ aspect-ratio: 16 / 8; } }
+      @media (max-width: 480px){ .ig-inner iframe{ aspect-ratio: 16 / 9; } }
+      @media (max-width: 390px){ .ig-inner iframe{ aspect-ratio: 16 / 10; } }
       /* Responsive hero height to reduce empty space on small screens */
       .hero{ height:clamp(460px, 80vh, 720px); }
       @media (max-width: 768px){ .hero{ height:auto; min-height:420px; padding-top:1.25rem; padding-bottom:1.25rem; } }
+      /* Instagram section: compact mobile spacing */
+      @media (max-width: 768px){
+        #ig{ padding-top:.4rem !important; padding-bottom:.4rem !important; }
+        #ig .text-center{ margin-bottom:.35rem !important; }
+        #ig .mt-6{ margin-top:.25rem !important; }
+        #ig .ig-wrap{ margin-bottom:.2rem !important; }
+      }
+      @media (max-width: 480px){
+        #ig{ padding-top:.25rem !important; padding-bottom:.25rem !important; }
+      }
     </style>
     
     <!-- Elevated shadows for requested elements -->
@@ -199,7 +211,7 @@
               <source src="/uploads/logo ani white 2.mp4" type="video/mp4" />
             </video>
             
-            <div class="absolute inset-0 bg-gradient-to-br from-violet-100/40 via-white to-teal-100/40"></div>
+            <div class="absolute -inset-px bg-gradient-to-br from-violet-100/40 via-white to-teal-100/40 rounded-[inherit]" style="border-radius: inherit;"></div>
             <!-- Brand tint overlay (soft) -->
             <div class="absolute inset-0 pointer-events-none" style="mix-blend-mode: overlay; background: linear-gradient(135deg, rgba(139,92,246,0.08), rgba(20,184,166,0.08));"></div>
             <div class="absolute top-20 left-10 w-72 h-72 bg-violet-300/20 rounded-full blur-3xl"></div>
@@ -207,7 +219,7 @@
             <!-- Bottom fade to blend hero into next section -->
             <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-b from-transparent via-white/85 to-white"></div>
           </div>
-          <div class="relative z-10 w-full px-5">
+          <div class="relative z-10 w-full px-5 -mt-2 md:-mt-1">
             <!-- Keep inline animated logo block per request (sits behind text) -->
             <div class="pointer-events-none absolute inset-0 flex items-center justify-end pr-6 md:pr-16" aria-hidden="true" style="z-index:-1;">
               <video class="w-80 h-80 md:w-96 md:h-96 object-contain opacity-50" autoplay muted loop playsinline preload="none">
@@ -222,8 +234,9 @@
               <h1 class="text-4xl xs:text-5xl md:text-6xl font-black leading-tight tracking-tight" style="background:linear-gradient(135deg, #8b5cf6 0%, #14b8a6 100%); -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 4px 8px rgba(0,0,0,0.15));" data-i18n="landing.hero.title">
                 Restore Your Health with Expert Physiotherapy & Hijama
               </h1>
-                <i data-lucide="check-circle" class="w-5 h-5 text-teal-600 inline-block mr-2"></i>
-                Personalized, science-backed care for men and women in Doha.
+              <p class="mt-2 text-slate-700">
+                <span data-i18n="landing.hero.tagline">Personalized, science-backed care for men and women in Doha.</span>
+                <i data-lucide="check-circle" class="w-5 h-5 text-teal-600 inline-block ml-2"></i>
               </p>
 
               <div class="mt-8 grid grid-cols-1 xs:grid-cols-2 gap-3">
@@ -399,7 +412,7 @@
         </section>
 
         <!-- Instagram Feed -->
-        <section class="px-5 py-16 bg-gradient-to-b from-slate-50 to-white relative overflow-hidden">
+        <section id="ig" class="px-5 py-16 bg-gradient-to-b from-slate-50 to-white relative overflow-hidden">
           <div class="absolute top-1/2 right-0 w-96 h-96 bg-purple-200/20 rounded-full blur-3xl"></div>
           <div class="max-w-5xl mx-auto relative z-10">
             <div class="text-center mb-8">

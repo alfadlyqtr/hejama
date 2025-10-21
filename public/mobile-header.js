@@ -34,12 +34,30 @@
   .mh-nav a[data-key="team"]{color:#0ea5e9}
   .mh-nav a[data-key="about"]{color:#f59e0b}
   .mh-nav a[data-key="contact"]{color:#10b981}
-  /* Mobile tweaks: free space so the language button fits inside */
+  /* Mobile tweaks: keep labels visible but compact */
   @media (max-width:420px){
-    .mh-nav a .label{display:none}
+    .mh-nav a .label{display:block; font-size:10px; opacity:.9}
     .mobile-header .mh-wrap{padding:.50rem .66rem}
   }
   body{padding-top:calc(${TOP_PX}px + 68px)}
+  /* Seamless sections: extend backgrounds by 1px to hide hairline seams between stacked sections */
+  main > section{ position:relative }
+  main > section::before, main > section::after{ content:""; position:absolute; left:0; right:0; height:1px; background:inherit; pointer-events:none }
+  main > section::before{ top:-1px }
+  main > section::after{ bottom:-1px }
+  /* Remove any default margins that could create visible seams */
+  main > section{ margin-top:0; margin-bottom:0 }
+  main > section + section{ margin-top:-1px }
+  /* Normalize media to avoid fractional gaps */
+  video, img, svg{ display:block }
+  /* Enlarge gradient backgrounds by 2px vertically and shift up 1px to cover joins */
+  [class*="bg-gradient-"], [style*="linear-gradient"], [style*="radial-gradient"]{
+    background-repeat:no-repeat !important;
+    background-size:100% calc(100% + 2px) !important;
+    background-position:0 -1px !important;
+    background-origin:border-box;
+    background-clip:border-box;
+  }
   `;
 
   const style = document.createElement('style');
