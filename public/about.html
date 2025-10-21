@@ -101,8 +101,10 @@
                 <div class="relative w-56 h-56 md:w-64 md:h-64 orb">
                   <div class="gloss"></div>
                   <div class="absolute inset-6 rounded-full bg-white/20 backdrop-blur-lg ring-1 ring-white/40 flex items-center justify-center shadow-[0_25px_60px_rgba(0,0,0,0.25)]">
-                    <div class="h-24 w-24 rounded-2xl overflow-hidden bg-gradient-to-br from-black to-neutral-900 ring-1 ring-white/30 shadow-[0_18px_40px_rgba(0,0,0,0.35)] flex items-center justify-center">
-                      <img src="/uploads/logo.png" alt="INCH logo" class="w-[95%] h-[95%] object-contain" />
+                    <div class="h-24 w-24 rounded-2xl overflow-hidden bg-white ring-1 ring-slate-200 shadow-[0_18px_40px_rgba(0,0,0,0.10)] flex items-center justify-center">
+                      <video class="w-[95%] h-[95%] object-contain" autoplay muted loop playsinline preload="none" aria-label="INCH logo animation">
+                        <source src="/uploads/logo ani white.mp4" type="video/mp4" />
+                      </video>
                     </div>
                   </div>
                 </div>
@@ -117,18 +119,22 @@
 
         <!-- Marquee strip -->
         <section class="px-0 py-2 bg-white/70 backdrop-blur marquee-3d">
-          <div class="overflow-hidden">
-            <div class="flex gap-8 whitespace-nowrap animate-[marquee_18s_linear_infinite] px-5 text-sm font-semibold tracking-wide">
-              <span class="inline-flex items-center gap-1 text-violet-700"><i data-lucide="activity" class="w-3.5 h-3.5"></i><span data-i18n="about.marquee.physio">Physiotherapy</span></span>
-              <span class="inline-flex items-center gap-1 text-teal-700"><i data-lucide="droplets" class="w-3.5 h-3.5"></i><span data-i18n="about.marquee.hijama">Hijama</span></span>
-              <span class="inline-flex items-center gap-1 text-amber-700"><i data-lucide="syringe" class="w-3.5 h-3.5"></i><span data-i18n="about.marquee.needling">Dry Needling</span></span>
-              <span class="inline-flex items-center gap-1 text-rose-700"><i data-lucide="heart" class="w-3.5 h-3.5"></i><span data-i18n="about.marquee.women">Women’s Health</span></span>
-              <span class="inline-flex items-center gap-1 text-emerald-700"><i data-lucide="dumbbell" class="w-3.5 h-3.5"></i><span data-i18n="about.marquee.rehab">Rehabilitation</span></span>
-              <span class="inline-flex items-center gap-1 text-violet-700"><i data-lucide="activity" class="w-3.5 h-3.5"></i>Physiotherapy</span>
-              <span class="inline-flex items-center gap-1 text-teal-700"><i data-lucide="droplets" class="w-3.5 h-3.5"></i>Hijama</span>
-              <span class="inline-flex items-center gap-1 text-amber-700"><i data-lucide="syringe" class="w-3.5 h-3.5"></i>Dry Needling</span>
-              <span class="inline-flex items-center gap-1 text-rose-700"><i data-lucide="heart" class="w-3.5 h-3.5"></i>Women’s Health</span>
-              <span class="inline-flex items-center gap-1 text-emerald-700"><i data-lucide="dumbbell" class="w-3.5 h-3.5"></i>Rehabilitation</span>
+          <div class="overflow-hidden px-5">
+            <div class="marquee-track flex gap-8 w-max whitespace-nowrap text-sm font-semibold tracking-wide will-change-transform" style="animation: marquee 18s linear infinite;">
+              <div class="marquee-content flex gap-8">
+                <span class="inline-flex items-center gap-1 text-violet-700"><i data-lucide="activity" class="w-3.5 h-3.5"></i><span data-i18n="about.marquee.physio">Physiotherapy</span></span>
+                <span class="inline-flex items-center gap-1 text-teal-700"><i data-lucide="droplets" class="w-3.5 h-3.5"></i><span data-i18n="about.marquee.hijama">Hijama</span></span>
+                <span class="inline-flex items-center gap-1 text-amber-700"><i data-lucide="syringe" class="w-3.5 h-3.5"></i><span data-i18n="about.marquee.needling">Dry Needling</span></span>
+                <span class="inline-flex items-center gap-1 text-rose-700"><i data-lucide="heart" class="w-3.5 h-3.5"></i><span data-i18n="about.marquee.women">Women’s Health</span></span>
+                <span class="inline-flex items-center gap-1 text-emerald-700"><i data-lucide="dumbbell" class="w-3.5 h-3.5"></i><span data-i18n="about.marquee.rehab">Rehabilitation</span></span>
+              </div>
+              <div class="marquee-content flex gap-8" aria-hidden="true">
+                <span class="inline-flex items-center gap-1 text-violet-700"><i data-lucide="activity" class="w-3.5 h-3.5"></i><span data-i18n="about.marquee.physio">Physiotherapy</span></span>
+                <span class="inline-flex items-center gap-1 text-teal-700"><i data-lucide="droplets" class="w-3.5 h-3.5"></i><span data-i18n="about.marquee.hijama">Hijama</span></span>
+                <span class="inline-flex items-center gap-1 text-amber-700"><i data-lucide="syringe" class="w-3.5 h-3.5"></i><span data-i18n="about.marquee.needling">Dry Needling</span></span>
+                <span class="inline-flex items-center gap-1 text-rose-700"><i data-lucide="heart" class="w-3.5 h-3.5"></i><span data-i18n="about.marquee.women">Women’s Health</span></span>
+                <span class="inline-flex items-center gap-1 text-emerald-700"><i data-lucide="dumbbell" class="w-3.5 h-3.5"></i><span data-i18n="about.marquee.rehab">Rehabilitation</span></span>
+              </div>
             </div>
           </div>
         </section>
@@ -258,6 +264,7 @@
 
     <script src="/i18n.js"></script>
     <script src="/mobile-header.js"></script>
+    <script src="/footer.js"></script>
     <script>
       // Flip/reveal toggle for service cards
       document.addEventListener('click', function(e){
