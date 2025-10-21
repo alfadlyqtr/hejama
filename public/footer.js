@@ -46,6 +46,13 @@
       // Unify footer styles across all pages
       footer.className = 'relative px-5 pt-6 pb-8 bg-white border-t border-slate-200';
       footer.innerHTML = makeFooterHTML();
+      // Ensure footer is the last element in main (or body)
+      var container = document.querySelector('main') || document.body;
+      if (container && footer.parentElement !== container) {
+        container.appendChild(footer);
+      } else if (container && footer !== container.lastElementChild) {
+        container.appendChild(footer);
+      }
       if (window.lucide && window.lucide.createIcons) window.lucide.createIcons();
     }
 
