@@ -13,12 +13,12 @@
   // Create style
   const css = `
   .mobile-header{position:fixed;left:0;right:0;top:${TOP_PX}px;z-index:2147483647;display:flex;justify-content:center;pointer-events:auto;transform:translateZ(0);will-change:transform}
-  .mobile-header .mh-wrap{width:100%;max-width:${MAX_W}px;display:flex;align-items:center;gap:.75rem;padding:.7rem 1rem;border-radius:9999px;background:linear-gradient(90deg,rgba(139,92,246,.25),rgba(20,184,166,.25)),linear-gradient(135deg,rgba(255,255,255,.98),rgba(255,255,255,.9));border:1px solid rgba(255,255,255,.95);box-shadow:0 22px 46px rgba(0,0,0,.2),0 6px 10px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(0,0,0,.05);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
-  .mh-left,.mh-right{flex:0 0 auto;min-width:64px;display:flex;align-items:center;justify-content:center}
+  .mobile-header .mh-wrap{width:100%;max-width:${MAX_W}px;display:flex;align-items:center;gap:.75rem;padding:.7rem 1rem;border-radius:9999px;background:linear-gradient(90deg,rgba(139,92,246,.25),rgba(20,184,166,.25)),linear-gradient(135deg,rgba(255,255,255,.98),rgba(255,255,255,.9));border:1px solid rgba(255,255,255,.95);box-shadow:0 22px 46px rgba(0,0,0,.2),0 6px 10px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(0,0,0,.05);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-sizing:border-box;overflow:visible}
+  .mh-left,.mh-right{flex:0 0 auto;min-width:48px;display:flex;align-items:center;justify-content:center}
   .mh-badge{width:46px;height:46px;border-radius:9999px;background:#ffffff;border:1px solid rgba(0,0,0,.06);box-shadow:0 6px 14px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.95);position:relative;overflow:hidden}
   .mh-badge:after{content:"";position:absolute;inset:-2px;border-radius:9999px;box-shadow:0 0 0 2px rgba(255,255,255,.50),0 0 0 4px rgba(197,160,82,.10) inset;pointer-events:none}
   .mh-badge img{width:100%;height:100%;object-fit:contain;border-radius:9999px;display:block;margin:0}
-  .mh-right .mh-lang{padding:.36rem .72rem;border-radius:9999px;background:#efe6cf;border:1px solid rgba(0,0,0,.06);box-shadow:0 6px 12px rgba(0,0,0,.08),inset 0 1px 0 rgba(255,255,255,.9);font-weight:700;font-size:.78rem;color:#2b2b2b}
+  .mh-right .mh-lang{width:46px;height:46px;padding:0;border-radius:9999px;background:#efe6cf;border:1px solid rgba(0,0,0,.06);box-shadow:0 6px 12px rgba(0,0,0,.08),inset 0 1px 0 rgba(255,255,255,.9);font-weight:800;font-size:1.2rem;color:#2b2b2b;line-height:1;display:flex;align-items:center;justify-content:center}
   .mh-nav{list-style:none;flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:0;margin:0;padding:0}
   .mh-nav li{flex:1 1 0;display:flex;justify-content:center}
   .mh-nav a{display:flex;flex-direction:column;align-items:center;gap:.20rem;color:#334155;font-weight:700;font-size:.78rem;text-decoration:none;padding:.32rem .6rem;border-radius:14px;border:2px solid transparent;transition:box-shadow .15s ease,background .15s ease,color .15s ease,border-color .15s ease}
@@ -37,11 +37,7 @@
   /* Mobile tweaks: free space so the language button fits inside */
   @media (max-width:420px){
     .mh-nav a .label{display:none}
-    .mobile-header .mh-wrap{padding:.6rem .75rem}
-    .mh-right .mh-lang{padding:.28rem .56rem;font-size:.72rem}
-  }
-  @media (max-width:360px){
-    .mh-right .mh-lang{min-width:68px}
+    .mobile-header .mh-wrap{padding:.50rem .66rem}
   }
   body{padding-top:calc(${TOP_PX}px + 68px)}
   `;
@@ -91,15 +87,19 @@
   const langBtn = document.createElement('button');
   langBtn.type = 'button';
   langBtn.className = 'mh-lang';
-  // Fix width to avoid layout shifts when text changes
-  langBtn.style.minWidth = '84px';
+  // Fix width to avoid layout shifts when text changes (compact)
+  langBtn.style.minWidth = '34px';
   langBtn.style.textAlign = 'center';
   function updateLangBtn(){
     try{
       var lang = (window.currentLang || localStorage.getItem('lang') || 'en').toLowerCase();
-      // Show TARGET language name: if current is EN → العربية, if AR → English
-      langBtn.textContent = lang.startsWith('ar') ? 'English' : 'العربية';
-    }catch(e){ langBtn.textContent = 'English'; }
+      // Show TARGET language indicator as a single letter
+      // If current is AR → show 'E' (switch to English). If current is EN → show 'ع' (switch to Arabic)
+      var isAR = lang.startsWith('ar');
+      langBtn.textContent = isAR ? 'E' : 'ع';
+      langBtn.setAttribute('aria-label', isAR ? 'Switch to English' : 'التبديل إلى العربية');
+      langBtn.setAttribute('title', isAR ? 'Switch to English' : 'التبديل إلى العربية');
+    }catch(e){ langBtn.textContent = 'E'; }
   }
   langBtn.addEventListener('click', function(){
     try{
@@ -132,8 +132,9 @@
       var main = document.querySelector('main');
       if (!main) return;
       var rect = main.getBoundingClientRect();
-      // match wrap max-width to main's current rendered width
-      wrap.style.maxWidth = rect.width + 'px';
+      // match wrap width to main's current rendered width exactly
+      wrap.style.maxWidth = 'none';
+      wrap.style.width = rect.width + 'px';
     }catch(e){}
   }
   syncHeaderWidth();

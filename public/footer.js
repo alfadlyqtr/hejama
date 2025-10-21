@@ -38,10 +38,18 @@
     }
 
     function applyFooter(){
-      var footer = document.querySelector('footer');
+      // Find all existing footers and keep only one
+      var allFooters = Array.from(document.querySelectorAll('footer'));
+      var footer = allFooters[0];
       if (!footer){
         footer = document.createElement('footer');
         document.body.appendChild(footer);
+      }
+      // Remove any duplicate footers beyond the first
+      if (allFooters.length > 1){
+        for (var i = 1; i < allFooters.length; i++){
+          allFooters[i].remove();
+        }
       }
       // Unify footer styles across all pages
       footer.className = 'relative px-5 pt-6 pb-8 bg-white border-t border-slate-200';
