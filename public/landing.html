@@ -194,7 +194,7 @@
     <!-- Header portal script temporarily removed; will re-add with new header -->
   </head>
   <body class="h-full font-sans text-gray-800 antialiased selection:bg-turquoise/10 selection:text-gray-900">
-    <!-- Shared Mobile Header injected by /mobile-header.js -->
+    <!-- Shared Mobile Header injected by /buttom nav.js -->
     <!-- App Shell: centers content on large screens, mobile-first full width -->
     <div class="min-h-full w-full flex justify-center">
       <main
@@ -276,63 +276,75 @@
             </div>
 
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-5 services-grid">
-              <!-- Card: Hijama -->
+              <!-- Card: Hijama (Photo Card) -->
               <div
-                class="group relative rounded-3xl bg-white border-2 border-violet-100 p-6 transition-all duration-300 hover:scale-105 hover:-translate-y-2 hover:border-violet-300 cursor-pointer overflow-hidden"
-                style="box-shadow: 0 4px 20px rgba(139,92,246,0.12), 0 0 0 1px rgba(255,255,255,0.8) inset;"
+                class="group relative rounded-3xl border-2 border-violet-100 overflow-hidden cursor-pointer transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl"
+                style="box-shadow: 0 10px 26px rgba(139,92,246,0.18);"
               >
-                <div class="absolute top-0 right-0 w-32 h-32 bg-violet-100/50 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2 group-hover:scale-150 transition-transform duration-500"></div>
-                <div class="relative z-10">
-                  <div class="h-14 w-14 rounded-2xl bg-gradient-to-br from-violet-500 to-purple-600 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform" style="box-shadow: 0 8px 20px rgba(139,92,246,0.35);">
-                    <i data-lucide="droplets" class="w-7 h-7 text-white"></i>
+                <img src="/uploads/cupping hero pic.jpg" alt="Hijama" class="absolute inset-0 w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700" />
+                <div class="absolute inset-0 bg-gradient-to-b from-black/20 via-black/10 to-white/5"></div>
+                <div class="relative z-10 p-5">
+                  <div class="backdrop-blur-xl bg-white/0 border border-white/20 rounded-2xl p-4 shadow-[inset_0_1px_0_rgba(255,255,255,.50),0_2px_8px_rgba(0,0,0,.05)]">
+                    <div class="h-14 w-14 rounded-2xl bg-gradient-to-br from-violet-500 to-purple-600 flex items-center justify-center mb-3" style="box-shadow: 0 8px 20px rgba(139,92,246,0.35);">
+                      <i data-lucide="droplets" class="w-7 h-7 text-white"></i>
+                    </div>
+                    <div class="font-black text-lg text-gray-900 mb-1" data-i18n="landing.cards.hijama.title">Hijama (Cupping)</div>
+                    <p class="text-sm text-black leading-relaxed" data-i18n="landing.cards.hijama.desc">Traditional therapy to promote circulation and recovery.</p>
                   </div>
-                  <div class="font-bold text-lg text-gray-900 mb-2" data-i18n="landing.cards.hijama.title">Hijama (Cupping)</div>
-                  <p class="text-sm text-gray-600 leading-relaxed" data-i18n="landing.cards.hijama.desc">Traditional therapy to promote circulation and recovery.</p>
                 </div>
               </div>
 
-              <!-- Card: Physiotherapy -->
+              <!-- Card: Physiotherapy (Photo Card) -->
               <div
-                class="group relative rounded-3xl bg-white border-2 border-teal-100 p-6 transition-all duration-300 hover:scale-105 hover:-translate-y-2 hover:border-teal-300 cursor-pointer overflow-hidden"
-                style="box-shadow: 0 4px 20px rgba(20,184,166,0.12), 0 0 0 1px rgba(255,255,255,0.8) inset;"
+                class="group relative rounded-3xl border-2 border-teal-100 overflow-hidden cursor-pointer transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl"
+                style="box-shadow: 0 10px 26px rgba(20,184,166,0.18);"
               >
-                <div class="absolute top-0 right-0 w-32 h-32 bg-teal-100/50 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2 group-hover:scale-150 transition-transform duration-500"></div>
-                <div class="relative z-10">
-                  <div class="h-14 w-14 rounded-2xl bg-gradient-to-br from-teal-500 to-cyan-600 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform" style="box-shadow: 0 8px 20px rgba(20,184,166,0.35);">
-                    <i data-lucide="activity" class="w-7 h-7 text-white"></i>
+                <img src="/uploads/physiotherapy.jpeg" alt="Physiotherapy" class="absolute inset-0 w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700" />
+                <div class="absolute inset-0 bg-gradient-to-b from-black/20 via-black/10 to-white/5"></div>
+                <div class="relative z-10 p-5">
+                  <div class="backdrop-blur-xl bg-white/0 border border-white/20 rounded-2xl p-4 shadow-[inset_0_1px_0_rgba(255,255,255,.50),0_2px_8px_rgba(0,0,0,.05)]">
+                    <div class="h-14 w-14 rounded-2xl bg-gradient-to-br from-teal-500 to-cyan-600 flex items-center justify-center mb-3" style="box-shadow: 0 8px 20px rgba(20,184,166,0.35);">
+                      <i data-lucide="activity" class="w-7 h-7 text-white"></i>
+                    </div>
+                    <div class="font-black text-lg text-gray-900 mb-1" data-i18n="landing.cards.physio.title">Physiotherapy</div>
+                    <p class="text-sm text-black leading-relaxed" data-i18n="landing.cards.physio.desc">Evidence-based care to restore movement and function.</p>
                   </div>
-                  <div class="font-bold text-lg text-gray-900 mb-2" data-i18n="landing.cards.physio.title">Physiotherapy</div>
-                  <p class="text-sm text-gray-600 leading-relaxed" data-i18n="landing.cards.physio.desc">Evidence-based care to restore movement and function.</p>
                 </div>
               </div>
 
-              <!-- Card: Dry Needling -->
+              <!-- Card: Dry Needling (Photo Card) -->
               <div
-                class="group relative rounded-3xl bg-white border-2 border-gray-100 p-6 transition-all duration-300 hover:scale-105 hover:-translate-y-2 hover:border-gray-300 cursor-pointer overflow-hidden"
-                style="box-shadow: 0 4px 20px rgba(0,0,0,0.10), 0 0 0 1px rgba(255,255,255,0.8) inset;"
+                class="group relative rounded-3xl border-2 border-gray-100 overflow-hidden cursor-pointer transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl"
+                style="box-shadow: 0 10px 26px rgba(0,0,0,0.16);"
               >
-                <div class="absolute top-0 right-0 w-32 h-32 bg-gray-100/60 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2 group-hover:scale-150 transition-transform duration-500"></div>
-                <div class="relative z-10">
-                  <div class="h-14 w-14 rounded-2xl bg-gradient-to-br from-white to-gray-100 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform ring-1 ring-gray-200/70" style="box-shadow: 0 6px 14px rgba(0,0,0,0.08);">
-                    <i data-lucide="syringe" class="w-7 h-7 text-white"></i>
+                <img src="/uploads/dry needlig.jpg" alt="Dry Needling" class="absolute inset-0 w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700" />
+                <div class="absolute inset-0 bg-gradient-to-b from-black/20 via-black/10 to-white/5"></div>
+                <div class="relative z-10 p-5">
+                  <div class="backdrop-blur-xl bg-white/0 border border-white/20 rounded-2xl p-4 shadow-[inset_0_1px_0_rgba(255,255,255,.50),0_2px_8px_rgba(0,0,0,.05)]">
+                    <div class="h-14 w-14 rounded-2xl bg-gradient-to-br from-white to-gray-100 flex items-center justify-center mb-3 ring-1 ring-gray-200/70" style="box-shadow: 0 6px 14px rgba(0,0,0,0.08);">
+                      <i data-lucide="syringe" class="w-7 h-7 text-white"></i>
+                    </div>
+                    <div class="font-black text-lg text-gray-900 mb-1" data-i18n="landing.cards.needling.title">Dry Needling</div>
+                    <p class="text-sm text-black leading-relaxed" data-i18n="landing.cards.needling.desc">Targeted relief for muscle tension and trigger points.</p>
                   </div>
-                  <div class="font-bold text-lg text-gray-900 mb-2" data-i18n="landing.cards.needling.title">Dry Needling</div>
-                  <p class="text-sm text-gray-600 leading-relaxed" data-i18n="landing.cards.needling.desc">Targeted relief for muscle tension and trigger points.</p>
                 </div>
               </div>
 
-              <!-- Card: Massage Therapy -->
+              <!-- Card: Massage Therapy (Photo Card) -->
               <div
-                class="group relative rounded-3xl bg-white border-2 border-violet-100 p-6 transition-all duration-300 hover:scale-105 hover:-translate-y-2 hover:border-violet-300 cursor-pointer overflow-hidden"
-                style="box-shadow: 0 4px 20px rgba(139,92,246,0.12), 0 0 0 1px rgba(255,255,255,0.8) inset;"
+                class="group relative rounded-3xl border-2 border-violet-100 overflow-hidden cursor-pointer transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl"
+                style="box-shadow: 0 10px 26px rgba(139,92,246,0.18);"
               >
-                <div class="absolute top-0 right-0 w-32 h-32 bg-violet-100/50 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2 group-hover:scale-150 transition-transform duration-500"></div>
-                <div class="relative z-10">
-                  <div class="h-14 w-14 rounded-2xl bg-gradient-to-br from-violet-500 to-purple-600 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform" style="box-shadow: 0 8px 20px rgba(139,92,246,0.35);">
-                    <i data-lucide="hand-heart" class="w-7 h-7 text-white"></i>
+                <img src="/uploads/massage therapy.jpeg" alt="Massage Therapy" class="absolute inset-0 w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700" />
+                <div class="absolute inset-0 bg-gradient-to-b from-black/20 via-black/10 to-white/5"></div>
+                <div class="relative z-10 p-5">
+                  <div class="backdrop-blur-xl bg-white/0 border border-white/20 rounded-2xl p-4 shadow-[inset_0_1px_0_rgba(255,255,255,.50),0_2px_8px_rgba(0,0,0,.05)]">
+                    <div class="h-14 w-14 rounded-2xl bg-gradient-to-br from-violet-500 to-purple-600 flex items-center justify-center mb-3" style="box-shadow: 0 8px 20px rgba(139,92,246,0.35);">
+                      <i data-lucide="hand-heart" class="w-7 h-7 text-white"></i>
+                    </div>
+                    <div class="font-black text-lg text-gray-900 mb-1" data-i18n="landing.cards.massage.title">Massage Therapy</div>
+                    <p class="text-sm text-black leading-relaxed" data-i18n="landing.cards.massage.desc">Relaxation and recovery through therapeutic touch.</p>
                   </div>
-                  <div class="font-bold text-lg text-gray-900 mb-2" data-i18n="landing.cards.massage.title">Massage Therapy</div>
-                  <p class="text-sm text-gray-600 leading-relaxed" data-i18n="landing.cards.massage.desc">Relaxation and recovery through therapeutic touch.</p>
                 </div>
               </div>
             </div>
@@ -533,15 +545,17 @@
         if (window.lucide?.createIcons) {
           window.lucide.createIcons();
         }
-        // Active state is handled inside /mobile-header.js
+        // Active state is handled inside /buttom nav.js
 
         // Manual pin fallback: if some outer environment breaks fixed, cancel movement by translating with scroll
         // Manual pin fallback no longer needed; header script manages placement
       });
     </script>
 
+    <!-- Top header (logo + language) -->
+    <script src="/the top.js"></script>
     <!-- Single shared mobile header script -->
-    <script src="/mobile-header.js"></script>
+    <script src="/buttom nav.js"></script>
 
     <!-- Removed unused modal script to avoid console errors -->
 
@@ -595,7 +609,7 @@
         });
       })();
     </script>
-    <script src="/mobile-header.js"></script>
+    <script src="/buttom nav.js"></script>
     <script src="/icons.js"></script>
     <script src="/i18n.js"></script>
     <script src="/footer.js"></script>

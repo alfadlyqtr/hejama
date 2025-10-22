@@ -3,17 +3,17 @@
   const TOP_PX = 0; // stick to very top
   const MAX_W = 760;
   const LINKS = [
-    { key: 'home', href: '/landing.html#home', label: 'Home', icon: 'home', i18nKey: 'nav.home' },
-    { key: 'services', href: '/services.html', label: 'Services', icon: 'sparkles', i18nKey: 'nav.services' },
     { key: 'about', href: '/about.html', label: 'About', icon: 'info', i18nKey: 'nav.about' },
+    { key: 'services', href: '/services.html', label: 'Services', icon: 'sparkles', i18nKey: 'nav.services' },
+    { key: 'home', href: '/landing.html#home', label: 'Home', icon: 'home', i18nKey: 'nav.home' },
     { key: 'team', href: '/team.html', label: 'Team', icon: 'users', i18nKey: 'nav.team' },
     { key: 'contact', href: '/contact.html', label: 'Contact', icon: 'phone', i18nKey: 'nav.contact' }
   ];
 
   // Create style
   const css = `
-  .mobile-header{position:fixed;left:0;right:0;top:${TOP_PX}px;z-index:2147483647;display:flex;justify-content:center;pointer-events:auto;transform:translateZ(0);will-change:transform}
-  .mobile-header .mh-wrap{width:100%;max-width:${MAX_W}px;display:flex;align-items:center;gap:.75rem;padding:.7rem 1rem;border-radius:9999px;background:linear-gradient(90deg,rgba(139,92,246,.25),rgba(20,184,166,.25)),linear-gradient(135deg,rgba(255,255,255,.98),rgba(255,255,255,.9));border:1px solid rgba(255,255,255,.95);box-shadow:0 22px 46px rgba(0,0,0,.2),0 6px 10px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(0,0,0,.05);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-sizing:border-box;overflow:hidden}
+  .mobile-header{position:fixed;left:0;right:0;top:auto !important;bottom:${TOP_PX}px !important;z-index:2147483647;display:flex;justify-content:center;pointer-events:auto;transform:translateZ(0);will-change:transform}
+  .mobile-header .mh-wrap{width:100%;max-width:${MAX_W}px;display:flex;align-items:center;gap:.75rem;padding:.7rem 1rem;border-radius:9999px;background:linear-gradient(90deg,rgba(139,92,246,.25),rgba(20,184,166,.25)),linear-gradient(135deg,rgba(255,255,255,.98),rgba(255,255,255,.9));border:1px solid rgba(255,255,255,.95);box-shadow:0 -10px 30px rgba(0,0,0,.15),0 -4px 6px rgba(0,0,0,.1),inset 0 1px 0 rgba(255,255,255,.8),inset 0 -1px 0 rgba(0,0,0,.05);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-sizing:border-box;overflow:hidden;margin-bottom:10px;min-height:56px;height:56px}
   .mh-left,.mh-right{flex:0 0 auto;min-width:48px;display:flex;align-items:center;justify-content:center}
   .mh-badge{width:46px;height:46px;border-radius:9999px;background:#000000;border:1px solid rgba(255,255,255,.10);box-shadow:0 10px 22px rgba(0,0,0,.35),0 1px 0 rgba(255,255,255,.08) inset,0 -1px 0 rgba(0,0,0,.25) inset;position:relative;overflow:hidden}
   .mh-badge:before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.25),rgba(255,255,255,0) 55%);mix-blend-mode:screen;pointer-events:none}
@@ -40,7 +40,7 @@
     .mh-nav a .label{display:block; font-size:10px; opacity:.9}
     .mobile-header .mh-wrap{padding:.50rem .66rem}
   }
-  body{padding-top:calc(${TOP_PX}px + 68px)}
+  body{padding-bottom:calc(${TOP_PX}px + 78px); padding-top:0 !important}
   /* Seamless sections: extend backgrounds by 1px to hide hairline seams between stacked sections */
   main > section{ position:relative }
   main > section::before, main > section::after{ content:""; position:absolute; left:0; right:0; height:1px; background:inherit; pointer-events:none }
@@ -69,20 +69,12 @@
   const header = document.createElement('div');
   header.className = 'mobile-header';
   header.setAttribute('role','navigation');
-  header.setAttribute('aria-label','Primary');
+  header.setAttribute('aria-label','buttom nav');
 
   const wrap = document.createElement('div');
   wrap.className = 'mh-wrap';
 
-  const left = document.createElement('div');
-  left.className = 'mh-left';
-  const badge = document.createElement('div');
-  badge.className = 'mh-badge';
-  const img = document.createElement('img');
-  img.src = '/uploads/logo.png';
-  img.alt = 'hejama';
-  badge.appendChild(img);
-  left.appendChild(badge);
+  const left = null;
 
   const ul = document.createElement('ul');
   ul.className = 'mh-nav';
@@ -100,45 +92,8 @@
     li.appendChild(a); ul.appendChild(li);
   });
 
-  const right = document.createElement('div');
-  right.className = 'mh-right';
-  // Language toggle (single button): shows CURRENT language name in its own language
-  const langBtn = document.createElement('button');
-  langBtn.type = 'button';
-  langBtn.className = 'mh-lang';
-  // Fix width to avoid layout shifts when text changes (compact)
-  langBtn.style.minWidth = '34px';
-  langBtn.style.textAlign = 'center';
-  function updateLangBtn(){
-    try{
-      var lang = (window.currentLang || localStorage.getItem('lang') || 'en').toLowerCase();
-      // Show TARGET language indicator as a single letter
-      // If current is AR → show 'E' (switch to English). If current is EN → show 'ع' (switch to Arabic)
-      var isAR = lang.startsWith('ar');
-      langBtn.textContent = isAR ? 'E' : 'ع';
-      langBtn.setAttribute('aria-label', isAR ? 'Switch to English' : 'التبديل إلى العربية');
-      langBtn.setAttribute('title', isAR ? 'Switch to English' : 'التبديل إلى العربية');
-    }catch(e){ langBtn.textContent = 'E'; }
-  }
-  langBtn.addEventListener('click', function(){
-    try{
-      var lang = (window.currentLang || localStorage.getItem('lang') || 'en').toLowerCase();
-      var next = lang.startsWith('ar') ? 'en' : 'ar';
-      if (typeof window.setLang === 'function') {
-        window.setLang(next);
-      } else {
-        // Fallback: set storage and flip dir so UI direction at least updates
-        localStorage.setItem('lang', next);
-        // Do not flip dir to avoid layout shift
-        window.dispatchEvent(new CustomEvent('langchange', { detail: { lang: next } }));
-      }
-      // Button text updates via the 'langchange' event listener
-    }catch(e){}
-  });
-  window.addEventListener('langchange', updateLangBtn);
-  updateLangBtn();
-  right.appendChild(langBtn);
-  wrap.appendChild(left); wrap.appendChild(ul); wrap.appendChild(right);
+  const right = null;
+  wrap.appendChild(ul);
   header.appendChild(wrap);
   document.body.appendChild(header);
 

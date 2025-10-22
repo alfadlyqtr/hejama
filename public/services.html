@@ -65,8 +65,6 @@
 
     <!-- Per-page header styles removed; shared header script provides styles -->
     <style>
-      /* Ensure shared header pins to very top like landing */
-      .mobile-header{ top:0 !important; }
       /* 3D effect for primary links/buttons */
       .cta-3d{ box-shadow: 0 14px 34px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.25); transition: box-shadow .3s ease, transform .3s ease; }
       .cta-3d:hover{ box-shadow: 0 22px 50px rgba(0,0,0,0.26), inset 0 1px 0 rgba(255,255,255,0.3); transform: translateY(-2px); }
@@ -95,7 +93,7 @@
     <!-- PWA manifest and service worker removed -->
   </head>
   <body class="h-full font-sans text-gray-800 antialiased selection:bg-turquoise/10 selection:text-gray-900">
-    <!-- Shared Mobile Header injected by /mobile-header.js -->
+    <!-- Shared Mobile Header injected by /buttom nav.js -->
     <div class="min-h-full w-full flex justify-center">
       <main class="relative w-full max-w-md sm:max-w-lg md:max-w-4xl lg:max-w-5xl bg-white md:rounded-3xl md:my-8 overflow-clip shadow-soft" style="padding-top:var(--safe-top);padding-bottom:var(--safe-bottom)">
         <!-- Header removed -->
@@ -422,8 +420,10 @@
       });
     </script>
     <script src="/i18n.js"></script>
+    <!-- Top header (logo + language) -->
+    <script src="/the top.js"></script>
     <!-- Single shared mobile header script -->
-    <script src="/mobile-header.js"></script>
+    <script src="/buttom nav.js"></script>
     <script>
       (function () {
         function setupDetailsToggles(){
@@ -446,7 +446,8 @@
     </script>
     
     <script src="/footer.js"></script>
-    <script src="/mobile-header.js"></script>
+    <script src="/the top.js"></script>
+    <script src="/buttom nav.js"></script>
     <script src="/icons.js"></script>
   </body>
 </html>
