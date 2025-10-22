@@ -1,7 +1,7 @@
 (function(){
   try{
     const PHONE_CALL = '+97450171707';
-    const MAPS_URL = 'https://maps.app.goo.gl/rPHLmvRjdh7hVLXPA';
+    const MAPS_URL = 'https://maps.app.goo.gl/ftQEnNFSLHgRSkEe9';
     const IG_URL = 'https://www.instagram.com/zeyad_marwa_physiotherapy';
     const FB_URL = 'https://www.facebook.com/share/1Baz17Q4aN/';
     const TT_URL = 'https://www.tiktok.com/@hijama.qa';

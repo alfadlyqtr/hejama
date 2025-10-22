@@ -206,10 +206,9 @@
         <!-- Hero: Full height feel on mobile -->
         <section class="hero relative flex items-center pt-20 md:pt-24">
           <div class="absolute inset-0">
-            <!-- Full-bleed background video (blended) -->
-            <video class="absolute inset-0 w-full h-full object-cover pointer-events-none" autoplay muted loop playsinline preload="auto" aria-hidden="true" style="opacity:.50; mix-blend-mode:overlay; filter:saturate(1.1) contrast(1.05);">
-              <source src="/uploads/logo ani white 2.mp4" type="video/mp4" />
-            </video>
+            <!-- Full-bleed background image (blended) -->
+            <img class="absolute inset-0 w-full h-full object-contain pointer-events-none" src="/uploads/logo.png" alt="hejama logo"
+              style="opacity:.50; mix-blend-mode:overlay; filter:saturate(1.1) contrast(1.05);" />
             
             <div class="absolute -inset-px bg-gradient-to-br from-violet-100/40 via-white to-teal-100/40 rounded-[inherit]" style="border-radius: inherit;"></div>
             <!-- Brand tint overlay (soft) -->
@@ -220,11 +219,9 @@
             <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-b from-transparent via-white/85 to-white"></div>
           </div>
           <div class="relative z-10 w-full px-5 -mt-2 md:-mt-1">
-            <!-- Keep inline animated logo block per request (sits behind text) -->
+            <!-- Inline logo image behind text -->
             <div class="pointer-events-none absolute inset-0 flex items-center justify-end pr-6 md:pr-16" aria-hidden="true" style="z-index:-1;">
-              <video class="w-80 h-80 md:w-96 md:h-96 object-contain opacity-50" autoplay muted loop playsinline preload="none">
-                <source src="/uploads/logo ani white 2.mp4" type="video/mp4" />
-              </video>
+              <img class="w-80 h-80 md:w-96 md:h-96 object-contain opacity-50" src="/uploads/logo.png" alt="hejama logo" />
             </div>
             <div class="max-w-xl">
               <div class="inline-flex items-center gap-2 mb-3 px-4 py-2 rounded-full bg-white/80 backdrop-blur-sm border border-violet-200 shadow-lg">
@@ -311,12 +308,12 @@
 
               <!-- Card: Dry Needling -->
               <div
-                class="group relative rounded-3xl bg-white border-2 border-pink-100 p-6 transition-all duration-300 hover:scale-105 hover:-translate-y-2 hover:border-pink-300 cursor-pointer overflow-hidden"
-                style="box-shadow: 0 4px 20px rgba(236,72,153,0.12), 0 0 0 1px rgba(255,255,255,0.8) inset;"
+                class="group relative rounded-3xl bg-white border-2 border-gray-100 p-6 transition-all duration-300 hover:scale-105 hover:-translate-y-2 hover:border-gray-300 cursor-pointer overflow-hidden"
+                style="box-shadow: 0 4px 20px rgba(0,0,0,0.10), 0 0 0 1px rgba(255,255,255,0.8) inset;"
               >
-                <div class="absolute top-0 right-0 w-32 h-32 bg-pink-100/50 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2 group-hover:scale-150 transition-transform duration-500"></div>
+                <div class="absolute top-0 right-0 w-32 h-32 bg-gray-100/60 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2 group-hover:scale-150 transition-transform duration-500"></div>
                 <div class="relative z-10">
-                  <div class="h-14 w-14 rounded-2xl bg-gradient-to-br from-pink-500 to-rose-600 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform" style="box-shadow: 0 8px 20px rgba(236,72,153,0.35);">
+                  <div class="h-14 w-14 rounded-2xl bg-gradient-to-br from-white to-gray-100 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform ring-1 ring-gray-200/70" style="box-shadow: 0 6px 14px rgba(0,0,0,0.08);">
                     <i data-lucide="syringe" class="w-7 h-7 text-white"></i>
                   </div>
                   <div class="font-bold text-lg text-gray-900 mb-2" data-i18n="landing.cards.needling.title">Dry Needling</div>
@@ -598,6 +595,8 @@
         });
       })();
     </script>
+    <script src="/mobile-header.js"></script>
+    <script src="/icons.js"></script>
     <script src="/i18n.js"></script>
     <script src="/footer.js"></script>
   </body>

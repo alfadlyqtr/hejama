@@ -13,11 +13,12 @@
   // Create style
   const css = `
   .mobile-header{position:fixed;left:0;right:0;top:${TOP_PX}px;z-index:2147483647;display:flex;justify-content:center;pointer-events:auto;transform:translateZ(0);will-change:transform}
-  .mobile-header .mh-wrap{width:100%;max-width:${MAX_W}px;display:flex;align-items:center;gap:.75rem;padding:.7rem 1rem;border-radius:9999px;background:linear-gradient(90deg,rgba(139,92,246,.25),rgba(20,184,166,.25)),linear-gradient(135deg,rgba(255,255,255,.98),rgba(255,255,255,.9));border:1px solid rgba(255,255,255,.95);box-shadow:0 22px 46px rgba(0,0,0,.2),0 6px 10px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(0,0,0,.05);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-sizing:border-box;overflow:visible}
+  .mobile-header .mh-wrap{width:100%;max-width:${MAX_W}px;display:flex;align-items:center;gap:.75rem;padding:.7rem 1rem;border-radius:9999px;background:linear-gradient(90deg,rgba(139,92,246,.25),rgba(20,184,166,.25)),linear-gradient(135deg,rgba(255,255,255,.98),rgba(255,255,255,.9));border:1px solid rgba(255,255,255,.95);box-shadow:0 22px 46px rgba(0,0,0,.2),0 6px 10px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(0,0,0,.05);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-sizing:border-box;overflow:hidden}
   .mh-left,.mh-right{flex:0 0 auto;min-width:48px;display:flex;align-items:center;justify-content:center}
-  .mh-badge{width:46px;height:46px;border-radius:9999px;background:#ffffff;border:1px solid rgba(0,0,0,.06);box-shadow:0 6px 14px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.95);position:relative;overflow:hidden}
-  .mh-badge:after{content:"";position:absolute;inset:-2px;border-radius:9999px;box-shadow:0 0 0 2px rgba(255,255,255,.50),0 0 0 4px rgba(197,160,82,.10) inset;pointer-events:none}
-  .mh-badge img{width:100%;height:100%;object-fit:contain;border-radius:9999px;display:block;margin:0}
+  .mh-badge{width:46px;height:46px;border-radius:9999px;background:#000000;border:1px solid rgba(255,255,255,.10);box-shadow:0 10px 22px rgba(0,0,0,.35),0 1px 0 rgba(255,255,255,.08) inset,0 -1px 0 rgba(0,0,0,.25) inset;position:relative;overflow:hidden}
+  .mh-badge:before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.25),rgba(255,255,255,0) 55%);mix-blend-mode:screen;pointer-events:none}
+  .mh-badge:after{content:"";position:absolute;inset:-2px;border-radius:9999px;box-shadow:0 0 0 2px rgba(255,255,255,.28),0 0 22px rgba(197,160,82,.18),0 0 0 4px rgba(197,160,82,.10) inset;pointer-events:none}
+  .mh-badge img{width:100%;height:100%;object-fit:contain;border-radius:9999px;display:block;margin:0;filter:drop-shadow(0 2px 6px rgba(0,0,0,.45))}
   .mh-right .mh-lang{width:46px;height:46px;padding:0;border-radius:9999px;background:#efe6cf;border:1px solid rgba(0,0,0,.06);box-shadow:0 6px 12px rgba(0,0,0,.08),inset 0 1px 0 rgba(255,255,255,.9);font-weight:800;font-size:1.2rem;color:#2b2b2b;line-height:1;display:flex;align-items:center;justify-content:center}
   .mh-nav{list-style:none;flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:0;margin:0;padding:0}
   .mh-nav li{flex:1 1 0;display:flex;justify-content:center}
@@ -78,7 +79,7 @@
   const badge = document.createElement('div');
   badge.className = 'mh-badge';
   const img = document.createElement('img');
-  img.src = '/uploads/logo white.png';
+  img.src = '/uploads/logo.png';
   img.alt = 'hejama';
   badge.appendChild(img);
   left.appendChild(badge);
