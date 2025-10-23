@@ -262,13 +262,14 @@
       async function postJSON(url, data) {
         const res = await fetch(url, {
           method: 'POST',
-          // Use text/plain to avoid CORS preflight with Apps Script
-          headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+          headers: { 'Content-Type': 'application/json;charset=UTF-8' },
           body: JSON.stringify(data)
         });
-        // Apps Script often returns 200 with text; treat non-network errors as ok
         if (!res.ok) throw new Error('Request failed with ' + res.status);
-        return res.text().catch(()=> 'OK');
+        const ct = res.headers.get('content-type') || '';
+        const out = ct.includes('application/json') ? await res.json() : { ok: true, result: await res.text().catch(()=> 'OK') };
+        if (out && out.ok === false) throw new Error(out.error || 'Upstream error');
+        return out;
       }
 
       function initForms(){

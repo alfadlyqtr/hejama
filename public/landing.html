@@ -737,8 +737,7 @@
       async function postJSON(url, data) {
         const res = await fetch(url, {
           method: 'POST',
-          // Use text/plain to avoid CORS preflight with Apps Script
-          headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+          headers: { 'Content-Type': 'application/json;charset=UTF-8' },
           body: JSON.stringify(data)
         });
         // Apps Script often returns 200 with text; treat non-network errors as ok
@@ -779,8 +778,11 @@
         }
 
         // ============ Testimonial form (modal) ============
-        const tForm = document.getElementById('tform');
-        if (tForm) {
+        function bindTestimonialForm(){
+          const tForm = document.getElementById('tform');
+          if (!tForm || tForm.dataset.bound === '1') return;
+          tForm.dataset.bound = '1';
+
           const tName = document.getElementById('tname');
           const tRating = document.getElementById('trating');
           const tText = document.getElementById('ttext');
@@ -790,39 +792,40 @@
             const payload = {
               formName: 'testimonial',
               name: (tName?.value || '').trim(),
-              rating: (tRating?.value || '').trim(),   // keep as string unless you prefer Number()
+              rating: (tRating?.value || '').trim(),
               testimonial: (tText?.value || '').trim()
             };
-            if (!payload.testimonial) {
-              showToast('Please write your testimonial.', false);
-              return;
-            }
+            if (!payload.testimonial) { showToast('Please write your testimonial.', false); return; }
+            const submitBtn = tForm.querySelector('button[type="submit"]');
+            if (submitBtn) { submitBtn.disabled = true; submitBtn.style.opacity = '.7'; }
             try {
               await postJSON(GAS_URL, payload);
               showToast('Thank you for your review!', true);
-              // clear fields
-              tName && (tName.value = '');
-              tRating && (tRating.value = '5');
-              tText && (tText.value = '');
-              // close modal if available
-              if (typeof window.openTestimonialModal === 'function') {
-                // close via our existing close helper if present
-                const modal = document.getElementById('tmodal');
-                if (modal) {
-                  modal.classList.add('hidden');
-                  modal.classList.remove('flex');
-                  modal.style.display = 'none';
-                  document.body.style.overflow = '';
-                }
-              }
+              if (tName) tName.value = '';
+              if (tRating) tRating.value = '5';
+              if (tText) tText.value = '';
+              const modal = document.getElementById('tmodal');
+              if (modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); modal.style.display = 'none'; document.body.style.overflow = ''; }
             } catch (err) {
               showToast('Sorry, failed to submit review. Please try again.', false);
+            } finally {
+              if (submitBtn) { submitBtn.disabled = false; submitBtn.style.opacity = ''; }
             }
           }
 
-          // Remove any previous listeners to avoid double submits in hot reload
           tForm.addEventListener('submit', submitTestimonial);
+          // Ensure button click triggers submit in all browsers
+          const btn = tForm.querySelector('button[type="submit"]');
+          if (btn && !btn.dataset.bound){
+            btn.dataset.bound = '1';
+            btn.addEventListener('click', (e)=>{ e.preventDefault(); tForm.requestSubmit(); });
+          }
         }
+
+        // Bind immediately and observe for dynamic insertions
+        bindTestimonialForm();
+        const mo = new MutationObserver(() => bindTestimonialForm());
+        mo.observe(document.body, { childList: true, subtree: true });
       }
       if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', initForms);
