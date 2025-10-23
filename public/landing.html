@@ -745,7 +745,7 @@
         return res.text().catch(()=> 'OK');
       }
 
-      document.addEventListener('DOMContentLoaded', function(){
+      function initForms(){
 
         // ============ Contact form ============
         const cForm = document.getElementById('contact-form');
@@ -822,7 +822,12 @@
           // Remove any previous listeners to avoid double submits in hot reload
           tForm.addEventListener('submit', submitTestimonial);
         }
-      });
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initForms);
+      } else {
+        initForms();
+      }
     })();
     </script>
   </body>

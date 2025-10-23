@@ -229,17 +229,6 @@
     <script>
       document.addEventListener('DOMContentLoaded', () => {
         if (window.lucide?.createIcons) window.lucide.createIcons();
-        var form = document.getElementById('contact-form');
-        if (form){
-          var phone = document.getElementById('cf-phone');
-          var thanks = document.getElementById('contact-thanks');
-          form.addEventListener('submit', function(e){
-            e.preventDefault();
-            if (thanks) thanks.classList.remove('hidden');
-            if (phone) phone.value = '';
-            setTimeout(function(){ if (thanks) thanks.classList.add('hidden'); }, 2500);
-          });
-        }
       });
     </script>
 
@@ -281,7 +270,7 @@
         return res.text().catch(()=> 'OK');
       }
 
-      document.addEventListener('DOMContentLoaded', function(){
+      function initForms(){
 
         // ============ Contact form ============
         const cForm = document.getElementById('contact-form');
@@ -301,12 +290,15 @@
             };
             try {
               await postJSON(GAS_URL, payload);
-              if (thanks) { thanks.textContent = 'Thank you! Your message has been sent.'; thanks.classList.remove('hidden'); }
+              if (thanks) {
+                thanks.textContent = 'Thank you! Your message has been sent.';
+                thanks.className = 'inline-block ml-2 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-sm font-semibold ring-1 ring-emerald-300 shadow';
+              }
               showToast('Thank you! Your message has been sent.', true);
-              nameEl && (nameEl.value = '');
-              phoneEl && (phoneEl.value = '');
-              msgEl && (msgEl.value = '');
-              if (thanks) setTimeout(()=> thanks.classList.add('hidden'), 3000);
+              if (nameEl) nameEl.value = '';
+              if (phoneEl) phoneEl.value = '';
+              if (msgEl) msgEl.value = '';
+              if (thanks) setTimeout(()=> { thanks.className = 'text-sm text-green-700 hidden'; }, 2800);
             } catch (err) {
               showToast('Sorry, failed to send. Please try again.', false);
             }
@@ -358,7 +350,12 @@
           // Remove any previous listeners to avoid double submits in hot reload
           tForm.addEventListener('submit', submitTestimonial);
         }
-      });
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initForms);
+      } else {
+        initForms();
+      }
     })();
     </script>
   </body>
