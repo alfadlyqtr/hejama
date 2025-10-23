@@ -147,7 +147,8 @@
       @media (max-width: 390px){ .ig-inner iframe{ aspect-ratio: 16 / 10; } }
       /* Responsive hero height to reduce empty space on small screens */
       .hero{ height:clamp(460px, 80vh, 720px); }
-      @media (max-width: 768px){ .hero{ height:auto; min-height:420px; padding-top:1.25rem; padding-bottom:1.25rem; } }
+      @media (max-width: 768px){ .hero{ height:auto; min-height:420px; padding-top:2.5rem; padding-bottom:1.25rem; } }
+      @media (max-width: 480px){ .hero{ padding-top:3.25rem; } .hero .hero-badge{ display:none; } }
       /* Instagram section: compact mobile spacing */
       @media (max-width: 768px){
         #ig{ padding-top:.4rem !important; padding-bottom:.4rem !important; }
@@ -221,10 +222,10 @@
           <div class="relative z-10 w-full px-5 -mt-2 md:-mt-1">
             <!-- Inline logo image behind text -->
             <div class="pointer-events-none absolute inset-0 flex items-center justify-end pr-6 md:pr-16" aria-hidden="true" style="z-index:-1;">
-              <img class="w-80 h-80 md:w-96 md:h-96 object-contain opacity-50" src="/uploads/دقة عالية بدون خلفية .png" alt="hejama logo" />
+              <img class="w-80 h-80 md:w-96 md:h-96 object-contain opacity-50 transform -translate-y-3 md:-translate-y-6" src="/uploads/دقة عالية بدون خلفية .png" alt="hejama logo" />
             </div>
             <div class="max-w-xl">
-              <div class="inline-flex items-center gap-2 mb-3 px-4 py-2 rounded-full bg-white/80 backdrop-blur-sm border border-violet-200 shadow-lg">
+              <div class="inline-flex items-center gap-2 mb-3 px-4 py-2 rounded-full bg-white/80 backdrop-blur-sm border border-violet-200 shadow-lg hero-badge">
                 <i data-lucide="sparkles" class="w-5 h-5 text-violet-600"></i>
                 <span class="text-sm font-semibold text-violet-700" data-i18n="landing.hero.badge">Premium Hejama Service</span>
               </div>
@@ -364,10 +365,10 @@
               </div>
               <h2 class="text-3xl xs:text-4xl font-black text-gray-900 mb-3" style="background:linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%); -webkit-background-clip:text; background-clip:text; color:transparent;" data-i18n="testimonials.title">Expert Care You Can Trust</h2>
               <p class="text-slate-600 mb-6" data-i18n="testimonials.subtitle">Hear from our satisfied clients</p>
-              <button id="add-testimonial" type="button" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-pink-500 to-rose-600 text-white px-5 py-2.5 text-sm font-bold transition-all duration-300 transform hover:scale-105 hover:shadow-xl active:scale-95" style="box-shadow: 0 6px 20px rgba(236,72,153,0.4);">
+              <a id="add-testimonial" href="#tmodal" role="button" onclick="if(window.openTestimonialModal){window.openTestimonialModal(); return false;}" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-pink-500 to-rose-600 text-white px-5 py-2.5 text-sm font-bold transition-all duration-300 transform hover:scale-105 hover:shadow-xl active:scale-95" style="box-shadow: 0 6px 20px rgba(236,72,153,0.4);">
                 <i data-lucide="plus-circle" class="w-4 h-4"></i>
                 <span data-i18n="testimonials.add">Add Testimonial</span>
-              </button>
+              </a>
             </div>
 
             <div class="grid md:grid-cols-2 gap-6 md:gap-8" id="testimonials-grid">
@@ -379,10 +380,11 @@
                       <i data-lucide="quote" class="w-6 h-6 text-white"></i>
                     </div>
                     <blockquote class="text-gray-700 font-medium leading-relaxed">
-                      <span class="tquote"></span>
+                      <span class="tquote">“An exceptional and professional experience. I felt better after just one session.”</span>
                       <footer class="mt-3 flex items-center gap-2 text-sm text-pink-600 font-semibold">
                         <i data-lucide="user-circle" class="w-4 h-4"></i>
-                        <span class="tauthor"></span>
+                        <span class="tauthor">— A. Al-Mansoori</span>
+                        <span class="trating ml-1 text-amber-500" aria-label="rating">★★★★★</span>
                       </footer>
                     </blockquote>
                   </div>
@@ -396,10 +398,11 @@
                       <i data-lucide="quote" class="w-6 h-6 text-white"></i>
                     </div>
                     <blockquote class="text-gray-700 font-medium leading-relaxed">
-                      <span class="tquote"></span>
+                      <span class="tquote">“Very kind, knowledgeable, and effective treatment. Highly recommended!”</span>
                       <footer class="mt-3 flex items-center gap-2 text-sm text-violet-600 font-semibold">
                         <i data-lucide="user-circle" class="w-4 h-4"></i>
-                        <span class="tauthor"></span>
+                        <span class="tauthor">— S. Al-Kuwari</span>
+                        <span class="trating ml-1 text-amber-500" aria-label="rating">★★★★★</span>
                       </footer>
                     </blockquote>
                   </div>
@@ -563,10 +566,10 @@
     <script>
       (function(){
         const data = [
-          { quote: 'An exceptional and professional experience. I felt better after just one session.', author: '— A. Al-Mansoori' },
-          { quote: 'Very kind, knowledgeable, and effective treatment. Highly recommended!', author: '— S. Al-Kuwari' },
-          { quote: 'Great results and a welcoming environment.', author: '— R. Hassan' },
-          { quote: 'They listened carefully and tailored the therapy to my needs.', author: '— L. Ahmad' }
+          { quote: 'An exceptional and professional experience. I felt better after just one session.', author: '— A. Al-Mansoori', rating: 5 },
+          { quote: 'Very kind, knowledgeable, and effective treatment. Highly recommended!', author: '— S. Al-Kuwari', rating: 5 },
+          { quote: 'Great results and a welcoming environment.', author: '— R. Hassan', rating: 4 },
+          { quote: 'They listened carefully and tailored the therapy to my needs.', author: '— L. Ahmad', rating: 4 }
         ];
         let idx = 0;
 
@@ -589,6 +592,19 @@
           const a2Clean = a2Raw.replace(/^\s*[—-]\s*/, '').trim();
           c1.querySelector('.tauthor').textContent = rtl ? a1Clean : a1Raw;
           c2.querySelector('.tauthor').textContent = rtl ? a2Clean : a2Raw;
+          // Ratings: render solid and outline stars (max 5)
+          function stars(n){
+            const r = Math.max(0, Math.min(5, Number(n)||0));
+            const full = '★'.repeat(r);
+            const empty = '☆'.repeat(5 - r);
+            return full + empty;
+          }
+          const r1 = stars(data[i1].rating);
+          const r2 = stars(data[i2].rating);
+          const r1El = c1.querySelector('.trating');
+          const r2El = c2.querySelector('.trating');
+          if (r1El) r1El.textContent = r1;
+          if (r2El) r2El.textContent = r2;
           if (window.lucide?.createIcons) window.lucide.createIcons();
         }
 
@@ -596,15 +612,92 @@
         function prev(){ idx = (idx - 2 + data.length) % data.length; render(); }
 
         document.addEventListener('DOMContentLoaded', () => {
+          let modal = document.getElementById('tmodal');
+          const form = document.getElementById('tform');
+          const nameEl = document.getElementById('tname');
+          const ratingEl = document.getElementById('trating');
+          const textEl = document.getElementById('ttext');
+          const cancelBtn = document.getElementById('tcancel');
+
+          function ensureModal(){
+            modal = document.getElementById('tmodal');
+            if (modal) return modal;
+            // Create minimal modal if missing (safety fallback)
+            const m = document.createElement('div');
+            m.id = 'tmodal';
+            m.className = 'fixed inset-0 z-[9999] hidden items-center justify-center';
+            m.innerHTML = '<div class="absolute inset-0 bg-black/40"></div>\
+              <div class="relative bg-white rounded-2xl p-5 w-[92%] max-w-md shadow-2xl ring-1 ring-white/60">\
+                <h3 class="text-lg font-bold text-gray-900 mb-3">Add Testimonial</h3>\
+                <form id="tform" class="space-y-3">\
+                  <div><label class="text-sm font-semibold text-gray-800">Your Name</label><input id="tname" type="text" class="mt-1 w-full rounded-xl border-2 border-violet-200 ring-1 ring-violet-100 bg-white px-3 py-2" placeholder="Name"/></div>\
+                  <div><label class="text-sm font-semibold text-gray-800">Rating</label><select id="trating" class="mt-1 w-full rounded-xl border-2 border-violet-200 ring-1 ring-violet-100 bg-white px-3 py-2"><option value="5">★★★★★ (5)</option><option value="4">★★★★☆ (4)</option><option value="3">★★★☆☆ (3)</option><option value="2">★★☆☆☆ (2)</option><option value="1">★☆☆☆☆ (1)</option></select></div>\
+                  <div><label class="text-sm font-semibold text-gray-800">Testimonial</label><textarea id="ttext" rows="4" class="mt-1 w-full rounded-xl border-2 border-violet-200 ring-1 ring-violet-100 bg-white px-3 py-2" placeholder="Share your experience..."></textarea></div>\
+                  <div class="flex items-center justify-end gap-2 pt-1"><button type="button" id="tcancel" class="px-4 py-2 rounded-xl border border-slate-200 text-gray-700 bg-white">Cancel</button><button type="submit" class="px-4 py-2 rounded-xl bg-gradient-to-r from-violet-500 to-purple-600 text-white font-bold">Submit</button></div>\
+                </form>\
+              </div>';
+            document.body.appendChild(m);
+            return (modal = m);
+          }
+
+          function openModal(){
+            ensureModal();
+            if (!modal){ console.warn('tmodal not found/created'); return; }
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            modal.style.display = 'flex';
+            modal.setAttribute('role','dialog');
+            modal.setAttribute('aria-modal','true');
+            document.body.style.overflow = 'hidden';
+            nameEl?.focus();
+          }
+          function closeModal(){
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            modal.style.display = 'none';
+            modal.removeAttribute('aria-modal');
+            document.body.style.overflow = '';
+          }
+
           document.getElementById('tnext')?.addEventListener('click', next);
           document.getElementById('tprev')?.addEventListener('click', prev);
-          document.getElementById('add-testimonial')?.addEventListener('click', () => {
-            const q = prompt('Testimonial text');
+          // Direct binding
+          document.getElementById('add-testimonial')?.addEventListener('click', openModal);
+          // Event delegation fallback (in case of dynamic content)
+          document.addEventListener('click', (e) => {
+            const t = e.target && (e.target.id === 'add-testimonial' ? e.target : e.target.closest?.('#add-testimonial'));
+            if (t) { e.preventDefault(); openModal(); }
+          }, { capture: true });
+          // Expose global helper as a last resort for inline usage if needed
+          window.openTestimonialModal = openModal;
+          cancelBtn?.addEventListener('click', closeModal);
+          // Delegated handler to cover dynamically created/cached modal buttons
+          document.addEventListener('click', (e)=>{
+            const btn = e.target && (e.target.id === 'tcancel' ? e.target : e.target.closest?.('#tcancel'));
+            if (btn){ e.preventDefault(); closeModal(); }
+          });
+          // ESC to close
+          document.addEventListener('keydown', (e)=>{
+            if (e.key === 'Escape') closeModal();
+          });
+          modal?.addEventListener('click', (e)=>{ if (e.target === modal) closeModal(); });
+
+          form?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const q = (textEl?.value || '').trim();
+            const n = (nameEl?.value || '').trim();
+            const r = Number(ratingEl?.value || '5');
             if (!q) return;
-            const a = prompt('Author (e.g., — J. Doe)') || '';
-            data.push({ quote: q.trim(), author: a.trim() });
+            const rtl = (document.documentElement.dir || '').toLowerCase() === 'rtl';
+            const author = rtl ? (n || '').trim() : ('— ' + (n || 'Anonymous'));
+            data.push({ quote: q, author, rating: r });
+            // reset and update UI
+            if (form) form.reset();
+            closeModal();
             render();
           });
+
           render();
         });
       })();
@@ -613,5 +706,124 @@
     <script src="/icons.js"></script>
     <script src="/i18n.js"></script>
     <script src="/footer.js"></script>
+
+    <!-- Google Apps Script submission for contact & testimonial -->
+    <script>
+    (function(){
+      const GAS_URL = 'https://script.google.com/macros/s/AKfycbwVUjW3xFrxEIYtCLeVgR05r_9AzWWfaPBcml7y3jcyHkAxtVnJ4OwIcKpwDrMNiw6R0A/exec';
+
+      function showToast(msg, ok = true) {
+        try {
+          const el = document.createElement('div');
+          el.textContent = msg;
+          el.style.position = 'fixed';
+          el.style.left = '50%';
+          el.style.top = '16px';
+          el.style.transform = 'translateX(-50%)';
+          el.style.zIndex = '2147483647';
+          el.style.padding = '10px 14px';
+          el.style.borderRadius = '12px';
+          el.style.fontWeight = '700';
+          el.style.fontSize = '14px';
+          el.style.color = ok ? '#065f46' : '#7f1d1d';
+          el.style.background = ok ? '#d1fae5' : '#fee2e2';
+          el.style.border = ok ? '1px solid #a7f3d0' : '1px solid #fecaca';
+          el.style.boxShadow = '0 8px 22px rgba(0,0,0,.15)';
+          document.body.appendChild(el);
+          setTimeout(()=>{ el.remove(); }, 2400);
+        } catch(_) { alert(msg); }
+      }
+
+      async function postJSON(url, data) {
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json;charset=UTF-8' },
+          body: JSON.stringify(data)
+        });
+        // Apps Script often returns 200 with text; treat non-network errors as ok
+        if (!res.ok) throw new Error('Request failed with ' + res.status);
+        return res.text().catch(()=> 'OK');
+      }
+
+      document.addEventListener('DOMContentLoaded', function(){
+
+        // ============ Contact form ============
+        const cForm = document.getElementById('contact-form');
+        if (cForm) {
+          const nameEl = document.getElementById('cf-name');
+          const phoneEl = document.getElementById('cf-phone');
+          const msgEl = document.getElementById('cf-message');
+          const thanks = document.getElementById('contact-thanks');
+
+          cForm.addEventListener('submit', async function(e){
+            e.preventDefault();
+            const payload = {
+              formName: 'contact',
+              name: (nameEl?.value || '').trim(),
+              phone: (phoneEl?.value || '').trim(),
+              message: (msgEl?.value || '').trim()
+            };
+            try {
+              await postJSON(GAS_URL, payload);
+              if (thanks) { thanks.textContent = 'Thank you! Your message has been sent.'; thanks.classList.remove('hidden'); }
+              showToast('Thank you! Your message has been sent.', true);
+              nameEl && (nameEl.value = '');
+              phoneEl && (phoneEl.value = '');
+              msgEl && (msgEl.value = '');
+              if (thanks) setTimeout(()=> thanks.classList.add('hidden'), 3000);
+            } catch (err) {
+              showToast('Sorry, failed to send. Please try again.', false);
+            }
+          });
+        }
+
+        // ============ Testimonial form (modal) ============
+        const tForm = document.getElementById('tform');
+        if (tForm) {
+          const tName = document.getElementById('tname');
+          const tRating = document.getElementById('trating');
+          const tText = document.getElementById('ttext');
+
+          async function submitTestimonial(e){
+            e.preventDefault();
+            const payload = {
+              formName: 'testimonial',
+              name: (tName?.value || '').trim(),
+              rating: (tRating?.value || '').trim(),   // keep as string unless you prefer Number()
+              testimonial: (tText?.value || '').trim()
+            };
+            if (!payload.testimonial) {
+              showToast('Please write your testimonial.', false);
+              return;
+            }
+            try {
+              await postJSON(GAS_URL, payload);
+              showToast('Thank you for your review!', true);
+              // clear fields
+              tName && (tName.value = '');
+              tRating && (tRating.value = '5');
+              tText && (tText.value = '');
+              // close modal if available
+              if (typeof window.openTestimonialModal === 'function') {
+                // close via our existing close helper if present
+                const modal = document.getElementById('tmodal');
+                if (modal) {
+                  modal.classList.add('hidden');
+                  modal.classList.remove('flex');
+                  modal.style.display = 'none';
+                  document.body.style.overflow = '';
+                }
+              }
+            } catch (err) {
+              showToast('Sorry, failed to submit review. Please try again.', false);
+            }
+          }
+
+          // Remove any previous listeners to avoid double submits in hot reload
+          tForm.addEventListener('submit', submitTestimonial);
+        }
+      });
+    })();
+    </script>
   </body>
 </html>

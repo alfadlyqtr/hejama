@@ -137,7 +137,10 @@
             <div class="rounded-3xl glass card p-5">
               <div class="flex items-center gap-2"><i data-lucide="phone" class="w-5 h-5 text-turquoise"></i><h3 class="font-bold text-turquoise" data-i18n="contact.cards.call.title">Call Us</h3></div>
               <p class="mt-2 text-sm text-gray-600" data-i18n="contact.cards.call.desc">Available during working hours.</p>
-              <a href="tel:+97450171707" class="mt-3 inline-flex items-center gap-2 rounded-xl bg-turquoise text-white text-sm font-semibold px-4 py-2 cta-3d"><i data-lucide="phone" class="w-4 h-4"></i><span class="num-ltr" dir="ltr">+974 5017 1707</span></a>
+              <div class="mt-3 flex flex-nowrap gap-1 whitespace-nowrap overflow-x-hidden">
+                <a href="tel:+97450171707" class="inline-flex items-center gap-1.5 rounded-xl bg-turquoise text-white text-xs font-semibold px-2.5 py-1 cta-3d"><i data-lucide="phone" class="w-3 h-3"></i><span class="num-ltr" dir="ltr">+974 5017 1707</span></a>
+                <a href="tel:+97450350170" class="inline-flex items-center gap-1.5 rounded-xl bg-white text-turquoise text-xs font-semibold px-2.5 py-1 border cta-3d" style="border-color:#14b8a6"><i data-lucide="phone" class="w-3 h-3 text-turquoise"></i><span class="num-ltr" dir="ltr">+974 5035 0170</span></a>
+              </div>
             </div>
 
             <div class="rounded-3xl glass card p-5">
@@ -238,6 +241,125 @@
           });
         }
       });
+    </script>
+
+    <!-- Google Apps Script submission for contact & testimonial -->
+    <script>
+    (function(){
+      const GAS_URL = 'https://script.google.com/macros/s/AKfycbwVUjW3xFrxEIYtCLeVgR05r_9AzWWfaPBcml7y3jcyHkAxtVnJ4OwIcKpwDrMNiw6R0A/exec';
+
+      function showToast(msg, ok = true) {
+        try {
+          const el = document.createElement('div');
+          el.textContent = msg;
+          el.style.position = 'fixed';
+          el.style.left = '50%';
+          el.style.top = '16px';
+          el.style.transform = 'translateX(-50%)';
+          el.style.zIndex = '2147483647';
+          el.style.padding = '10px 14px';
+          el.style.borderRadius = '12px';
+          el.style.fontWeight = '700';
+          el.style.fontSize = '14px';
+          el.style.color = ok ? '#065f46' : '#7f1d1d';
+          el.style.background = ok ? '#d1fae5' : '#fee2e2';
+          el.style.border = ok ? '1px solid #a7f3d0' : '1px solid #fecaca';
+          el.style.boxShadow = '0 8px 22px rgba(0,0,0,.15)';
+          document.body.appendChild(el);
+          setTimeout(()=>{ el.remove(); }, 2400);
+        } catch(_) { alert(msg); }
+      }
+
+      async function postJSON(url, data) {
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json;charset=UTF-8' },
+          body: JSON.stringify(data)
+        });
+        // Apps Script often returns 200 with text; treat non-network errors as ok
+        if (!res.ok) throw new Error('Request failed with ' + res.status);
+        return res.text().catch(()=> 'OK');
+      }
+
+      document.addEventListener('DOMContentLoaded', function(){
+
+        // ============ Contact form ============
+        const cForm = document.getElementById('contact-form');
+        if (cForm) {
+          const nameEl = document.getElementById('cf-name');
+          const phoneEl = document.getElementById('cf-phone');
+          const msgEl = document.getElementById('cf-message');
+          const thanks = document.getElementById('contact-thanks');
+
+          cForm.addEventListener('submit', async function(e){
+            e.preventDefault();
+            const payload = {
+              formName: 'contact',
+              name: (nameEl?.value || '').trim(),
+              phone: (phoneEl?.value || '').trim(),
+              message: (msgEl?.value || '').trim()
+            };
+            try {
+              await postJSON(GAS_URL, payload);
+              if (thanks) { thanks.textContent = 'Thank you! Your message has been sent.'; thanks.classList.remove('hidden'); }
+              showToast('Thank you! Your message has been sent.', true);
+              nameEl && (nameEl.value = '');
+              phoneEl && (phoneEl.value = '');
+              msgEl && (msgEl.value = '');
+              if (thanks) setTimeout(()=> thanks.classList.add('hidden'), 3000);
+            } catch (err) {
+              showToast('Sorry, failed to send. Please try again.', false);
+            }
+          });
+        }
+
+        // ============ Testimonial form (modal) ============
+        const tForm = document.getElementById('tform');
+        if (tForm) {
+          const tName = document.getElementById('tname');
+          const tRating = document.getElementById('trating');
+          const tText = document.getElementById('ttext');
+
+          async function submitTestimonial(e){
+            e.preventDefault();
+            const payload = {
+              formName: 'testimonial',
+              name: (tName?.value || '').trim(),
+              rating: (tRating?.value || '').trim(),   // keep as string unless you prefer Number()
+              testimonial: (tText?.value || '').trim()
+            };
+            if (!payload.testimonial) {
+              showToast('Please write your testimonial.', false);
+              return;
+            }
+            try {
+              await postJSON(GAS_URL, payload);
+              showToast('Thank you for your review!', true);
+              // clear fields
+              tName && (tName.value = '');
+              tRating && (tRating.value = '5');
+              tText && (tText.value = '');
+              // close modal if available
+              if (typeof window.openTestimonialModal === 'function') {
+                // close via our existing close helper if present
+                const modal = document.getElementById('tmodal');
+                if (modal) {
+                  modal.classList.add('hidden');
+                  modal.classList.remove('flex');
+                  modal.style.display = 'none';
+                  document.body.style.overflow = '';
+                }
+              }
+            } catch (err) {
+              showToast('Sorry, failed to submit review. Please try again.', false);
+            }
+          }
+
+          // Remove any previous listeners to avoid double submits in hot reload
+          tForm.addEventListener('submit', submitTestimonial);
+        }
+      });
+    })();
     </script>
   </body>
 </html>

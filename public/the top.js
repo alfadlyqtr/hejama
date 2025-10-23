@@ -12,15 +12,15 @@
   .mh-badge:before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 55%);mix-blend-mode:screen;pointer-events:none}
   .mh-badge:after{content:"";position:absolute;inset:-2px;border-radius:9999px;box-shadow:0 0 0 2px rgba(255,255,255,.42),0 0 26px rgba(197,160,82,.38),0 0 0 5px rgba(197,160,82,.22) inset;pointer-events:none}
   .mh-badge img{width:100%;height:100%;object-fit:contain;border-radius:9999px;display:block;margin:0;filter:drop-shadow(0 2px 6px rgba(0,0,0,.45))}
-  .mh-right .mh-lang{min-width:124px;height:46px;padding:0 1.1rem;border-radius:9999px;background:linear-gradient(180deg,#fff 0%,#f6e8c8 52%,#e9d39a 78%,#dfc47d 100%);border:2.5px solid #b88d2f;box-shadow:0 18px 36px rgba(0,0,0,.22),0 8px 20px rgba(197,160,82,.35),
+  .mh-right .mh-lang{min-width:100px;height:40px;padding:0 .9rem;border-radius:9999px;background:linear-gradient(180deg,#fff 0%,#f6e8c8 52%,#e9d39a 78%,#dfc47d 100%);border:2.5px solid #b88d2f;box-shadow:0 18px 36px rgba(0,0,0,.22),0 8px 20px rgba(197,160,82,.35),
     inset 0 2px 0 rgba(255,255,255,.98), /* top highlight */
     inset 0 -3px 0 rgba(0,0,0,.20),      /* bottom shadow */
     inset 0 0 0 2px rgba(255,255,255,.85), /* inner light rim */
     inset 0 0 0 4px rgba(184,141,47,.22); /* inner gold rim */
-    font-weight:900;font-size:.98rem;color:#2b2b2b;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;text-shadow:0 1px 0 rgba(255,255,255,.75)}
+    font-weight:900;font-size:.90rem;color:#2b2b2b;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;text-shadow:0 1px 0 rgba(255,255,255,.75)}
   .mh-time{flex:1 1 auto;text-align:center;font-weight:900;color:#ffffff;font-size:1.02rem;letter-spacing:.26px;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums;text-shadow:0 4px 10px rgba(0,0,0,.60),0 3px 8px rgba(0,0,0,.50),0 2px 4px rgba(0,0,0,.45),0 1px 0 rgba(0,0,0,.50),0 -1px 0 rgba(255,255,255,.10)}
   .mh-time .mh-site{font-weight:1000; color:#ffffff; letter-spacing:.3px; text-shadow:inherit}
-  .mh-time .mh-clock{font-weight:900; text-shadow:inherit; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-variant-numeric: tabular-nums; display:inline-block; min-width:8ch; letter-spacing:.02em}
+  .mh-time .mh-clock{font-weight:900; text-shadow:inherit; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-variant-numeric: tabular-nums; display:inline-block; min-width:8ch; letter-spacing:.02em; direction:ltr; unicode-bidi:bidi-override}
   .mh-time .mh-clock .ampm{font-size:.86em; letter-spacing:.02em}
   .mh-time .mh-clock .colon{display:inline-block; width:1ch; text-align:center; animation: mh-blink 1s steps(1, end) infinite}
   @keyframes mh-blink{ 0%,49%{opacity:1} 50%,100%{opacity:.15} }
@@ -62,6 +62,14 @@
   // Center: live date/time
   const mid = document.createElement('div');
   mid.className = 'mh-time';
+  function isArabicLang(){
+    try{ return (window.currentLang || localStorage.getItem('lang') || 'en').toLowerCase().startsWith('ar'); }catch(e){ return false; }
+  }
+  function toArabicDigits(str){
+    try{
+      return String(str).replace(/[0-9]/g, d => String.fromCharCode('٠'.charCodeAt(0) + Number(d)));
+    }catch(e){ return String(str); }
+  }
   function formatNow(){
     // Return parts for 12-hour clock with AM/PM; zero-padded for stable width
     try{
@@ -70,16 +78,30 @@
       const h12 = ((h24 % 12) || 12);
       const hh = String(h12).padStart(2, '0');
       const mm = String(d.getMinutes()).padStart(2, '0');
-      const ampm = h24 >= 12 ? 'PM' : 'AM';
+      const ampm = isArabicLang() ? (h24 >= 12 ? 'م' : 'ص') : (h24 >= 12 ? 'PM' : 'AM');
       return { hh, mm, ampm };
     }catch(e){ return { hh:'12', mm:'00', ampm:'AM' }; }
   }
-  // Static structure to avoid layout jumps
-  mid.innerHTML = '<span class="mh-site">'+SITE_NAME+'</span> — <span class="mh-clock"><span class="hh"></span><span class="colon">:</span><span class="mm"></span> <span class="ampm"></span></span>';
-  const clockSpan = mid.querySelector('.mh-clock');
-  const hhSpan = mid.querySelector('.mh-clock .hh');
-  const mmSpan = mid.querySelector('.mh-clock .mm');
-  const ampmSpan = mid.querySelector('.mh-clock .ampm');
+  // Build layout based on language
+  function renderMid(){
+    const ar = isArabicLang();
+    mid.setAttribute('dir', ar ? 'rtl' : 'ltr');
+    if (ar){
+      // Clock first then site name for natural RTL flow
+      mid.innerHTML = '<span class="mh-clock"><span class="hh"></span><span class="colon">:</span><span class="mm"></span> <span class="ampm"></span></span> — <span class="mh-site">'+SITE_NAME+'</span>';
+    } else {
+      mid.innerHTML = '<span class="mh-site">'+SITE_NAME+'</span> — <span class="mh-clock"><span class="hh"></span><span class="colon">:</span><span class="mm"></span> <span class="ampm"></span></span>';
+    }
+  }
+  renderMid();
+  let clockSpan, hhSpan, mmSpan, ampmSpan;
+  function bindClockRefs(){
+    clockSpan = mid.querySelector('.mh-clock');
+    hhSpan = mid.querySelector('.mh-clock .hh');
+    mmSpan = mid.querySelector('.mh-clock .mm');
+    ampmSpan = mid.querySelector('.mh-clock .ampm');
+  }
+  bindClockRefs();
   function tickTime(){
     const t = formatNow();
     if (!t) return;
@@ -123,6 +145,13 @@
   wrap.appendChild(left); wrap.appendChild(mid); wrap.appendChild(right);
   header.appendChild(wrap);
   document.body.appendChild(header);
+
+  // Re-render middle section on language change so order and digits update
+  window.addEventListener('langchange', function(){
+    renderMid();
+    bindClockRefs();
+    tickTime();
+  });
 
   // No icons list to initialize; language toggle handled above
 })();
