@@ -710,7 +710,7 @@
     <!-- Google Apps Script submission for contact & testimonial -->
     <script>
     (function(){
-      const GAS_URL = 'https://script.google.com/macros/s/AKfycbwVUjW3xFrxEIYtCLeVgR05r_9AzWWfaPBcml7y3jcyHkAxtVnJ4OwIcKpwDrMNiw6R0A/exec';
+      const GAS_URL = '/api/submit';
 
       function showToast(msg, ok = true) {
         try {
@@ -737,7 +737,8 @@
       async function postJSON(url, data) {
         const res = await fetch(url, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json;charset=UTF-8' },
+          // Use text/plain to avoid CORS preflight with Apps Script
+          headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
           body: JSON.stringify(data)
         });
         // Apps Script often returns 200 with text; treat non-network errors as ok
