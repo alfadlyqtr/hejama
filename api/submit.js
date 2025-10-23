@@ -1,9 +1,9 @@
-// Vercel Serverless Function: Proxy form submissions to Google Apps Script
+// Vercel Serverless Function (ESM): Proxy form submissions to Google Apps Script
 // Path: /api/submit
 
 const GAS_URL = 'https://script.google.com/macros/s/AKfycbwVUjW3xFrxEIYtCLeVgR05r_9AzWWfaPBcml7y3jcyHkAxtVnJ4OwIcKpwDrMNiw6R0A/exec';
 
-module.exports = async function handler(req, res) {
+export default async function handler(req, res) {
   if (req.method === 'GET') {
     return res.status(200).json({ ok: true, message: 'submit proxy ready' });
   }
@@ -13,7 +13,7 @@ module.exports = async function handler(req, res) {
     return res.status(405).json({ ok: false, error: 'Method Not Allowed' });
   }
 
-  let payload = {};
+  let payload = {}
   try {
     if (typeof req.body === 'string') {
       payload = JSON.parse(req.body);
