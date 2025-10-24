@@ -633,8 +633,12 @@
                   <div><label class="text-sm font-semibold text-gray-800">Your Name</label><input id="tname" type="text" class="mt-1 w-full rounded-xl border-2 border-violet-200 ring-1 ring-violet-100 bg-white px-3 py-2" placeholder="Name"/></div>\
                   <div><label class="text-sm font-semibold text-gray-800">Rating</label><select id="trating" class="mt-1 w-full rounded-xl border-2 border-violet-200 ring-1 ring-violet-100 bg-white px-3 py-2"><option value="5">★★★★★ (5)</option><option value="4">★★★★☆ (4)</option><option value="3">★★★☆☆ (3)</option><option value="2">★★☆☆☆ (2)</option><option value="1">★☆☆☆☆ (1)</option></select></div>\
                   <div><label class="text-sm font-semibold text-gray-800">Testimonial</label><textarea id="ttext" rows="4" class="mt-1 w-full rounded-xl border-2 border-violet-200 ring-1 ring-violet-100 bg-white px-3 py-2" placeholder="Share your experience..."></textarea></div>\
-                  <div class="flex items-center justify-end gap-2 pt-1"><button type="button" id="tcancel" class="px-4 py-2 rounded-xl border border-slate-200 text-gray-700 bg-white">Cancel</button><button type="submit" class="px-4 py-2 rounded-xl bg-gradient-to-r from-violet-500 to-purple-600 text-white font-bold">Submit</button></div>\
-                </form>\
+                  <div class="flex items-center justify-end gap-2 pt-1">\
+               <span id="tstatus" class="mr-auto text-sm text-slate-600 hidden"></span>\
+               <button type="button" id="tcancel" class="px-4 py-2 rounded-xl border border-slate-200 text-gray-700 bg-white hover:bg-slate-50">Cancel</button>\
+               <button type="submit" class="px-4 py-2 rounded-xl bg-gradient-to-r from-violet-500 to-purple-600 text-white font-bold hover:from-violet-600 hover:to-purple-700">Submit</button>\
+             </div>\
+   </form>\
               </div>';
             document.body.appendChild(m);
             return (modal = m);

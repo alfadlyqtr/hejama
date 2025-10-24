@@ -46,8 +46,27 @@ export default async function handler(req, res) {
       return res.status(upstream.status).json({ ok: false, error: 'Upstream error', detail: text });
     }
 
-    // Normalize success to JSON
-    return res.status(200).json({ ok: true, result: text });
+    const ct = upstream.headers.get('content-type') || '';
+    let parsed = null;
+    if (ct.includes('application/json')) {
+      try { parsed = JSON.parse(text); } catch(_) { /* ignore parse error */ }
+    }
+
+    // Determine success based on upstream payload
+    let isOK = true;
+    let msg = '';
+    if (parsed && typeof parsed === 'object') {
+      if (parsed.ok === false) { isOK = false; msg = parsed.error || parsed.message || 'Upstream error'; }
+      if (Object.prototype.hasOwnProperty.call(parsed, 'status') && parsed.status !== 'success') {
+        isOK = false; msg = parsed.message || 'Upstream error';
+      }
+    }
+
+    if (!isOK) {
+      return res.status(502).json({ ok: false, error: 'Upstream error', detail: msg, result: parsed ?? text });
+    }
+
+    return res.status(200).json({ ok: true, result: parsed ?? text });
   } catch (e) {
     return res.status(502).json({ ok: false, error: 'Proxy request failed', detail: String(e && e.message || e) });
   }
