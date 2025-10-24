@@ -365,13 +365,25 @@
               </div>
               <h2 class="text-3xl xs:text-4xl font-black text-gray-900 mb-3" style="background:linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%); -webkit-background-clip:text; background-clip:text; color:transparent;" data-i18n="testimonials.title">Expert Care You Can Trust</h2>
               <p class="text-slate-600 mb-6" data-i18n="testimonials.subtitle">Hear from our satisfied clients</p>
-              <a id="add-testimonial" href="#tmodal" role="button" onclick="if(window.openTestimonialModal){window.openTestimonialModal(); return false;}" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-pink-500 to-rose-600 text-white px-5 py-2.5 text-sm font-bold transition-all duration-300 transform hover:scale-105 hover:shadow-xl active:scale-95" style="box-shadow: 0 6px 20px rgba(236,72,153,0.4);">
+              <a id="add-testimonial" href="https://search.google.com/local/writereview?placeid=ChIJ0bx8KSnbRT4RMz0fQxUo0jc" role="button" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-pink-500 to-rose-600 text-white px-5 py-2.5 text-sm font-bold transition-all duration-300 transform hover:scale-105 hover:shadow-2xl active:scale-95" style="box-shadow: 0 6px 20px rgba(236,72,153,0.4);">
                 <i data-lucide="plus-circle" class="w-4 h-4"></i>
-                <span data-i18n="testimonials.add">Add Testimonial</span>
+                <span>Leave a Google Review</span>
               </a>
+              <div class="mt-6 rounded-3xl bg-white/80 border-2 border-pink-100 ring-1 ring-white/60 p-2"
+                   style="box-shadow: 0 18px 48px rgba(236,72,153,0.25), 0 1px 0 rgba(255,255,255,0.25) inset;">
+                <script src="https://elfsightcdn.com/platform.js" async></script>
+                <div class="elfsight-app-20321a7e-a6ed-4d0e-bc86-60de2d5b94e6" data-elfsight-app-lazy></div>
+                <style>
+                  /* Hide Elfsight branding badge inside this widget */
+                  .elfsight-app-20321a7e-a6ed-4d0e-bc86-60de2d5b94e6 a[href*="elfsight.com"] {
+                    display: none !important;
+                    visibility: hidden !important;
+                  }
+                </style>
+              </div>
             </div>
 
-            <div class="grid md:grid-cols-2 gap-6 md:gap-8" id="testimonials-grid">
+            <div class="grid md:grid-cols-2 gap-6 md:gap-8" id="testimonials-grid" style="display:none">
               <div class="relative rounded-3xl bg-white border-2 border-pink-100 p-6 transition-all duration-300 hover:scale-105 hover:shadow-2xl" id="tcard-1" style="box-shadow: 0 8px 30px rgba(236,72,153,0.15);">
                 <div class="absolute top-0 right-0 w-32 h-32 bg-pink-100/40 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2"></div>
                 <div class="relative z-10">
@@ -612,96 +624,8 @@
         function prev(){ idx = (idx - 2 + data.length) % data.length; render(); }
 
         document.addEventListener('DOMContentLoaded', () => {
-          let modal = document.getElementById('tmodal');
-          const form = document.getElementById('tform');
-          const nameEl = document.getElementById('tname');
-          const ratingEl = document.getElementById('trating');
-          const textEl = document.getElementById('ttext');
-          const cancelBtn = document.getElementById('tcancel');
-
-          function ensureModal(){
-            modal = document.getElementById('tmodal');
-            if (modal) return modal;
-            // Create minimal modal if missing (safety fallback)
-            const m = document.createElement('div');
-            m.id = 'tmodal';
-            m.className = 'fixed inset-0 z-[9999] hidden items-center justify-center';
-            m.innerHTML = '<div class="absolute inset-0 bg-black/40"></div>\
-              <div class="relative bg-white rounded-2xl p-5 w-[92%] max-w-md shadow-2xl ring-1 ring-white/60">\
-                <h3 class="text-lg font-bold text-gray-900 mb-3">Add Testimonial</h3>\
-                <form id="tform" class="space-y-3">\
-                  <div><label class="text-sm font-semibold text-gray-800">Your Name</label><input id="tname" type="text" class="mt-1 w-full rounded-xl border-2 border-violet-200 ring-1 ring-violet-100 bg-white px-3 py-2" placeholder="Name"/></div>\
-                  <div><label class="text-sm font-semibold text-gray-800">Rating</label><select id="trating" class="mt-1 w-full rounded-xl border-2 border-violet-200 ring-1 ring-violet-100 bg-white px-3 py-2"><option value="5">★★★★★ (5)</option><option value="4">★★★★☆ (4)</option><option value="3">★★★☆☆ (3)</option><option value="2">★★☆☆☆ (2)</option><option value="1">★☆☆☆☆ (1)</option></select></div>\
-                  <div><label class="text-sm font-semibold text-gray-800">Testimonial</label><textarea id="ttext" rows="4" class="mt-1 w-full rounded-xl border-2 border-violet-200 ring-1 ring-violet-100 bg-white px-3 py-2" placeholder="Share your experience..."></textarea></div>\
-                  <div class="flex items-center justify-end gap-2 pt-1">\
-               <span id="tstatus" class="mr-auto text-sm text-slate-600 hidden"></span>\
-               <button type="button" id="tcancel" class="px-4 py-2 rounded-xl border border-slate-200 text-gray-700 bg-white hover:bg-slate-50">Cancel</button>\
-               <button type="submit" class="px-4 py-2 rounded-xl bg-gradient-to-r from-violet-500 to-purple-600 text-white font-bold hover:from-violet-600 hover:to-purple-700">Submit</button>\
-             </div>\
-   </form>\
-              </div>';
-            document.body.appendChild(m);
-            return (modal = m);
-          }
-
-          function openModal(){
-            ensureModal();
-            if (!modal){ console.warn('tmodal not found/created'); return; }
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            modal.style.display = 'flex';
-            modal.setAttribute('role','dialog');
-            modal.setAttribute('aria-modal','true');
-            document.body.style.overflow = 'hidden';
-            nameEl?.focus();
-          }
-          function closeModal(){
-            if (!modal) return;
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-            modal.style.display = 'none';
-            modal.removeAttribute('aria-modal');
-            document.body.style.overflow = '';
-          }
-
           document.getElementById('tnext')?.addEventListener('click', next);
           document.getElementById('tprev')?.addEventListener('click', prev);
-          // Direct binding
-          document.getElementById('add-testimonial')?.addEventListener('click', openModal);
-          // Event delegation fallback (in case of dynamic content)
-          document.addEventListener('click', (e) => {
-            const t = e.target && (e.target.id === 'add-testimonial' ? e.target : e.target.closest?.('#add-testimonial'));
-            if (t) { e.preventDefault(); openModal(); }
-          }, { capture: true });
-          // Expose global helper as a last resort for inline usage if needed
-          window.openTestimonialModal = openModal;
-          cancelBtn?.addEventListener('click', closeModal);
-          // Delegated handler to cover dynamically created/cached modal buttons
-          document.addEventListener('click', (e)=>{
-            const btn = e.target && (e.target.id === 'tcancel' ? e.target : e.target.closest?.('#tcancel'));
-            if (btn){ e.preventDefault(); closeModal(); }
-          });
-          // ESC to close
-          document.addEventListener('keydown', (e)=>{
-            if (e.key === 'Escape') closeModal();
-          });
-          modal?.addEventListener('click', (e)=>{ if (e.target === modal) closeModal(); });
-
-          form?.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const q = (textEl?.value || '').trim();
-            const n = (nameEl?.value || '').trim();
-            const r = Number(ratingEl?.value || '5');
-            if (!q) return;
-            const rtl = (document.documentElement.dir || '').toLowerCase() === 'rtl';
-            const author = rtl ? (n || '').trim() : ('— ' + (n || 'Anonymous'));
-            data.push({ quote: q, author, rating: r });
-            // reset and update UI
-            if (form) form.reset();
-            closeModal();
-            render();
-          });
-
           render();
         });
       })();
@@ -781,55 +705,7 @@
           });
         }
 
-        // ============ Testimonial form (modal) ============
-        function bindTestimonialForm(){
-          const tForm = document.getElementById('tform');
-          if (!tForm || tForm.dataset.bound === '1') return;
-          tForm.dataset.bound = '1';
-
-          const tName = document.getElementById('tname');
-          const tRating = document.getElementById('trating');
-          const tText = document.getElementById('ttext');
-
-          async function submitTestimonial(e){
-            e.preventDefault();
-            const payload = {
-              formName: 'testimonial',
-              name: (tName?.value || '').trim(),
-              rating: (tRating?.value || '').trim(),
-              testimonial: (tText?.value || '').trim()
-            };
-            if (!payload.testimonial) { showToast('Please write your testimonial.', false); return; }
-            const submitBtn = tForm.querySelector('button[type="submit"]');
-            if (submitBtn) { submitBtn.disabled = true; submitBtn.style.opacity = '.7'; }
-            try {
-              await postJSON(GAS_URL, payload);
-              showToast('Thank you for your review!', true);
-              if (tName) tName.value = '';
-              if (tRating) tRating.value = '5';
-              if (tText) tText.value = '';
-              const modal = document.getElementById('tmodal');
-              if (modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); modal.style.display = 'none'; document.body.style.overflow = ''; }
-            } catch (err) {
-              showToast('Sorry, failed to submit review. Please try again.', false);
-            } finally {
-              if (submitBtn) { submitBtn.disabled = false; submitBtn.style.opacity = ''; }
-            }
-          }
-
-          tForm.addEventListener('submit', submitTestimonial);
-          // Ensure button click triggers submit in all browsers
-          const btn = tForm.querySelector('button[type="submit"]');
-          if (btn && !btn.dataset.bound){
-            btn.dataset.bound = '1';
-            btn.addEventListener('click', (e)=>{ e.preventDefault(); tForm.requestSubmit(); });
-          }
-        }
-
-        // Bind immediately and observe for dynamic insertions
-        bindTestimonialForm();
-        const mo = new MutationObserver(() => bindTestimonialForm());
-        mo.observe(document.body, { childList: true, subtree: true });
+        // Testimonials modal fully removed; no modal/form bindings remain
       }
       if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', initForms);
