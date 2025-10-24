@@ -34,13 +34,15 @@ export default async function handler(req, res) {
   }
 
   try {
+    console.log('submit: form=%s size=%d', payload?.formName ?? '', (()=>{ try { return JSON.stringify(payload).length } catch { return 0 } })());
     const upstream = await fetch(GAS_URL, {
       method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+      headers: { 'Content-Type': 'application/json;charset=UTF-8' },
       body: JSON.stringify(payload)
     });
 
     const text = await upstream.text().catch(() => '');
+    try { console.log('submit: upstream status=%d ct=%s body=%s', upstream.status, upstream.headers.get('content-type') || '', String(text).slice(0,200)); } catch {}
 
     if (!upstream.ok) {
       return res.status(upstream.status).json({ ok: false, error: 'Upstream error', detail: text });
