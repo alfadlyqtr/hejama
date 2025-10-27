@@ -3,11 +3,11 @@
   const TOP_PX = 0; // stick to very top
   const MAX_W = 760;
   const LINKS = [
-    { key: 'about', href: '/about', label: 'About', icon: 'info', i18nKey: 'nav.about' },
-    { key: 'services', href: '/services', label: 'Services', icon: 'sparkles', i18nKey: 'nav.services' },
+    { key: 'about', href: '/about.html', label: 'About', icon: 'info', i18nKey: 'nav.about' },
+    { key: 'services', href: '/services.html', label: 'Services', icon: 'sparkles', i18nKey: 'nav.services' },
     { key: 'home', href: '/', label: 'Home', icon: 'home', i18nKey: 'nav.home' },
-    { key: 'team', href: '/team', label: 'Team', icon: 'users', i18nKey: 'nav.team' },
-    { key: 'contact', href: '/contact', label: 'Contact', icon: 'phone', i18nKey: 'nav.contact' }
+    { key: 'team', href: '/team.html', label: 'Team', icon: 'users', i18nKey: 'nav.team' },
+    { key: 'contact', href: '/contact.html', label: 'Contact', icon: 'phone', i18nKey: 'nav.contact' }
   ];
 
   // Create style
@@ -78,11 +78,10 @@
 
   const ul = document.createElement('ul');
   ul.className = 'mh-nav';
-  const isDev = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
   LINKS.forEach(l => {
     const li = document.createElement('li');
     const a = document.createElement('a');
-    a.href = (isDev && l.href !== '/' ? l.href + '/index.html' : l.href);
+    a.href = l.href;
     a.dataset.key = l.key;
     const i = document.createElement('i');
     i.setAttribute('data-lucide', l.icon);
