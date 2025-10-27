@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full" translate="no">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="google" content="notranslate" />
+    <link rel="icon" type="image/png" href="/uploads/logo.png" />
+    <title>hejama — Contact</title>
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: { sans: ['Inter','system-ui','ui-sans-serif','Segoe UI','Roboto','Helvetica Neue','Arial','Noto Sans'] },
+            colors: { gold: { DEFAULT: '#c5a052' }, turquoise: { DEFAULT: '#14b8a6' } },
+            boxShadow: {
+              soft: '0 8px 24px rgba(0,0,0,0.08)',
+              lift: '0 16px 32px rgba(0,0,0,0.14)',
+              card: '0 20px 40px rgba(20, 184, 166, 0.18)',
+              glass: 'inset 0 1px 0 rgba(255,255,255,0.35), 0 10px 25px rgba(0,0,0,0.08)'
+            }
+          }
+        },
+        darkMode: 'media'
+      }
+    </script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+    <style>
+      html, body { height:100%; overflow-x:hidden; }
+      :root { --safe-top: env(safe-area-inset-top); --safe-bottom: env(safe-area-inset-bottom); }
+      body{
+        background:
+          radial-gradient(circle at 20% 10%, rgba(139,92,246,0.15) 0%, transparent 50%),
+          radial-gradient(circle at 80% 80%, rgba(236,72,153,0.12) 0%, transparent 50%),
+          radial-gradient(circle at 40% 60%, rgba(20,184,166,0.1) 0%, transparent 50%),
+          linear-gradient(135deg, #fafafa 0%, #f0f9ff 100%);
+        -webkit-tap-highlight-color: transparent;
+        padding-top: 6.5rem;
+      }
+      .glass{background:rgba(255,255,255,0.65);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.6)}
+      .cta-3d{ box-shadow: 0 14px 34px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.25); transition: box-shadow .3s ease, transform .3s ease; }
+      .cta-3d:hover{ box-shadow: 0 22px 50px rgba(0,0,0,0.26), inset 0 1px 0 rgba(255,255,255,0.3); transform: translateY(-2px); }
+      .card{ box-shadow: 0 14px 34px rgba(0,0,0,0.16); transition: box-shadow .3s ease, transform .3s ease; }
+      .card:hover{ box-shadow: 0 22px 50px rgba(0,0,0,0.24); transform: translateY(-2px); }
+      /* Force LTR rendering for phone numbers only; does not affect page dir */
+      .num-ltr{ direction:ltr; unicode-bidi:bidi-override; }
+      /* Social Connect styles */
+      .social-icon{ display:flex; flex-direction:column; align-items:center; text-decoration:none; transition: all .3s ease; position:relative; z-index:1 }
+      .icon-container{ display:inline-flex; width:80px; height:80px; border-radius:9999px; transition: all .3s ease; position:relative; justify-content:center; align-items:center; background: rgba(255,255,255,0.05); box-shadow: 0 8px 32px rgba(0,0,0,0.3); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); border:1px solid rgba(255,255,255,0.1) }
+      .social-icon:hover .icon-container{ transform: translateY(-10px) scale(1.1) }
+      .icon-label{ margin-top:12px; color:#fff; font-weight:600; opacity:.8; transition: all .3s ease }
+      .social-icon:hover .icon-label{ opacity:1; transform: translateY(5px) }
+      .icon-container::before{ content:""; position:absolute; inset:0; border-radius:inherit; background: radial-gradient(circle at center, rgba(255,255,255,0.4) 0%, transparent 70%); opacity:0; transition: opacity .3s ease; z-index:-1 }
+      .social-icon:hover .icon-container::before{ opacity:1 }
+      /* Platform hovers */
+      .social-icon.instagram:hover .icon-container{ background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); box-shadow: 0 0 20px rgba(225,48,108,0.6) }
+      .social-icon.facebook:hover .icon-container{ background:#1877f2; box-shadow: 0 0 20px rgba(24,119,242,0.6) }
+      .social-icon.tiktok:hover .icon-container{ background:#000; box-shadow: 0 0 20px rgba(0,0,0,0.6) }
+      .social-icon.whatsapp:hover .icon-container{ background:#25D366; box-shadow: 0 0 20px rgba(37,211,102,0.6) }
+      
+    </style>
+    
+  </head>
+  <body class="h-full font-sans text-gray-800 antialiased selection:bg-turquoise/10 selection:text-gray-900">
+    <!-- Shared Mobile Header injected by /buttom nav.js -->
+    <div class="min-h-full w-full flex justify-center">
+      <main class="relative w-full max-w-md sm:max-w-lg md:max-w-4xl lg:max-w-5xl bg-white md:rounded-3xl md:my-8 overflow-clip shadow-soft" style="padding-top:var(--safe-top);padding-bottom:var(--safe-bottom)">
+
+        
+
+        <!-- Hero -->
+        <section class="relative">
+          <div class="absolute inset-0 bg-gradient-to-b from-white via-white to-slate-50/60"></div>
+          <div class="relative z-10 px-5 pt-6 pb-5 text-center" data-lang="en">
+            <div class="inline-flex items-center gap-2 mb-3 px-4 py-2 rounded-full bg-violet-100 border border-violet-200">
+              <i data-lucide="phone" class="w-4 h-4 text-violet-600"></i>
+              <span class="text-sm font-semibold text-violet-700" data-i18n="contact.hero.badge">Get in Touch</span>
+            </div>
+            <h1 class="text-3xl xs:text-4xl md:text-5xl font-black tracking-tight" style="background:linear-gradient(135deg,#8b5cf6 0%, #14b8a6 100%); -webkit-background-clip:text; background-clip:text; color:transparent;" data-i18n="contact.hero.title">Contact Us</h1>
+            <p class="mt-3 text-slate-700 max-w-2xl mx-auto" data-i18n="contact.hero.subtitle">We'd love to hear from you. Book, ask a question, or say hello — we reply quickly.</p>
+            <div class="mt-5 max-w-3xl mx-auto text-center">
+              <h2 class="text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-400 to-red-400 mb-4" data-i18n="footer.follow">Follow us</h2>
+              <div class="relative w-full max-w-2xl mx-auto">
+                <div class="rounded-3xl bg-gradient-to-br from-white/90 via-violet-100/70 to-teal-100/70 border-2 border-white/70 ring-1 ring-white/60 shadow-soft overflow-hidden p-6 md:p-8 transition-all duration-500">
+                  <div class="flex flex-wrap justify-center gap-6 md:gap-8">
+                    <a href="https://www.instagram.com/zeyad_marwa_physiotherapy" target="_blank" rel="noopener" class="social-icon instagram" aria-label="Instagram">
+                      <div class="icon-container" style="border-color: rgba(225,48,108,0.25)"><i data-lucide="instagram" class="w-8 h-8" style="color:#E1306C"></i></div>
+                      <span class="icon-label" style="color:#E1306C" data-i18n="social.instagram">Instagram</span>
+                    </a>
+                    <a href="https://www.facebook.com/share/1Baz17Q4aN/" target="_blank" rel="noopener" class="social-icon facebook" aria-label="Facebook">
+                      <div class="icon-container" style="border-color: rgba(24,119,242,0.25)"><i data-lucide="facebook" class="w-8 h-8" style="color:#1877F2"></i></div>
+                      <span class="icon-label" style="color:#1877F2" data-i18n="social.facebook">Facebook</span>
+                    </a>
+                    <a href="https://www.tiktok.com/@hijama.qa" target="_blank" rel="noopener" class="social-icon tiktok" aria-label="TikTok">
+                      <div class="icon-container" style="border-color: rgba(0,0,0,0.25)"><i data-lucide="music" class="w-8 h-8" style="color:#000"></i></div>
+                      <span class="icon-label" style="color:#111" data-i18n="social.tiktok">TikTok</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+        </section>
+
+        <!-- Working Hours -->
+        <section class="px-5 pb-10 bg-white">
+          <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="rounded-3xl glass card p-5">
+              <div class="flex items-center gap-2 mb-2"><i data-lucide="clock" class="w-5 h-5 text-violet-600"></i><h3 class="font-bold" data-i18n="contact.hours.title">Working Hours</h3></div>
+              <p class="text-sm text-gray-700" data-i18n="contact.hours.weekdays">Sunday to Thursday</p>
+              <ul class="mt-2 text-sm text-gray-700 space-y-1">
+                <li><span data-i18n="contact.hours.morning">9:00 AM – 1:00 PM</span></li>
+                <li><span data-i18n="contact.hours.evening">5:00 PM – 8:00 PM</span></li>
+              </ul>
+            </div>
+            <div class="rounded-3xl glass card p-5">
+              <div class="flex items-center gap-2 mb-2"><i data-lucide="calendar" class="w-5 h-5 text-amber-600"></i><h3 class="font-bold" data-i18n="contact.hours.notes.title">Special Timings</h3></div>
+              <ul class="text-sm text-gray-700 space-y-1">
+                <li data-i18n="contact.hours.note.ramadan">Ramadan timings: To be announced</li>
+                <li data-i18n="contact.hours.note.eid">Eid holidays: To be announced</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        
+
+        <!-- Contact grid -->
+        <section class="px-5 pb-8 bg-white">
+          <div class="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5" data-lang="en">
+
+            <div class="rounded-3xl glass card p-5">
+              <div class="flex items-center gap-2"><i data-lucide="phone" class="w-5 h-5 text-turquoise"></i><h3 class="font-bold text-turquoise" data-i18n="contact.cards.call.title">Call Us</h3></div>
+              <p class="mt-2 text-sm text-gray-600" data-i18n="contact.cards.call.desc">Available during working hours.</p>
+              <div class="mt-3 flex flex-nowrap gap-1 whitespace-nowrap overflow-x-hidden">
+                <a href="tel:+97450171707" class="inline-flex items-center gap-1.5 rounded-xl bg-turquoise text-white text-xs font-semibold px-2.5 py-1 cta-3d"><i data-lucide="phone" class="w-3 h-3"></i><span class="num-ltr" dir="ltr">+974 5017 1707</span></a>
+                <a href="tel:+97450350170" class="inline-flex items-center gap-1.5 rounded-xl bg-white text-turquoise text-xs font-semibold px-2.5 py-1 border cta-3d" style="border-color:#14b8a6"><i data-lucide="phone" class="w-3 h-3 text-turquoise"></i><span class="num-ltr" dir="ltr">+974 5035 0170</span></a>
+              </div>
+            </div>
+
+            <div class="rounded-3xl glass card p-5">
+              <div class="flex items-center gap-2"><i data-lucide="message-circle" class="w-5 h-5 text-[#25D366]"></i><h3 class="font-bold" style="color:#25D366" data-i18n="contact.cards.whatsapp.title">WhatsApp</h3></div>
+              <p class="mt-2 text-sm text-gray-600" data-i18n="contact.cards.whatsapp.desc">Fastest way to reach us.</p>
+              <a href="https://wa.me/97450350170" target="_blank" rel="noopener" class="mt-3 inline-flex items-center gap-2 rounded-xl text-white text-sm font-semibold px-4 py-2 cta-3d" style="background:#25D366"><i data-lucide="message-circle" class="w-4 h-4"></i><span data-i18n="contact.cards.whatsapp.btn">Chat on WhatsApp</span></a>
+            </div>
+
+            <div class="rounded-3xl glass card p-5">
+              <div class="flex items-center gap-2"><i data-lucide="mail" class="w-5 h-5 text-gold"></i><h3 class="font-bold text-gold" data-i18n="contact.cards.email.title">Email</h3></div>
+              <p class="mt-2 text-sm text-gray-600" data-i18n="contact.cards.email.desc">We respond within 24 hours.</p>
+              <a href="mailto:ptmohamadzeyad@gmail.com" class="mt-3 inline-flex items-center gap-2 rounded-xl bg-gradient-to-br from-amber-400 via-amber-500 to-amber-600 text-white text-sm font-semibold px-4 py-2 cta-3d"><i data-lucide="send" class="w-4 h-4"></i>ptmohamadzeyad@gmail.com</a>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- Map + Form section -->
+        <section class="px-5 pb-10 bg-white">
+          <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
+
+            <!-- Map card -->
+            <div class="rounded-3xl glass card overflow-hidden">
+              <div class="p-4 flex items-center gap-2"><i data-lucide="map-pin" class="w-5 h-5 text-gold"></i><h3 class="font-bold text-gold" data-i18n="contact.cards.location.title">Our Location</h3></div>
+              <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3606.725514514139!2d51.466590800000006!3d25.313424599999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e45db29297cbcd1%3A0x37d22815431f3d33!2z2LfYqCDYp9mE2K3YrNin2YXYqSDZhNmE2YbYs9in2KHZiNin2YTYsdis2KfZhCBaZXlhZCAmIE1hcndhIHBoeXNpb3RoZXJhcHkgJiBIaWphbWEg2YXYsdmD2LIg2YXZitmE2YrZhtmK2YjZhSDYp9mE2LfYqNmK!5e0!3m2!1sen!2sqa!4v1761113258531!5m2!1sen!2sqa" width="100%" height="320" style="border:0; display:block" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+              <div class="p-4 pt-2"><a href="https://maps.app.goo.gl/ftQEnNFSLHgRSkEe9" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-violet-600 text-white font-semibold shadow-soft hover:bg-violet-700 transition"><i data-lucide="map-pin" class="w-4 h-4"></i><span data-i18n="contact.maps.open">Open in Google Maps</span></a></div>
+            </div>
+
+            <!-- Message form card -->
+            <form id="contact-form" class="rounded-3xl card p-5 bg-gradient-to-br from-white/90 via-violet-50/70 to-teal-50/70 border-2 border-white/70 ring-1 ring-white/60 shadow-lift">
+              <div class="flex items-center gap-2 mb-3"><i data-lucide="inbox" class="w-5 h-5 text-turquoise"></i><h3 class="font-bold text-turquoise" data-i18n="contact.form.title">Contact form</h3></div>
+              <div class="grid grid-cols-1 gap-3">
+                <input id="cf-name" type="text" class="w-full rounded-2xl border-2 border-violet-200 ring-1 ring-violet-100 bg-white px-4 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.95)] focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-violet-400 placeholder:text-gray-400 transition" data-i18n-attr="placeholder" data-i18n-key="contact.form.name.ph" placeholder="Your name" />
+                <input id="cf-phone" type="tel" class="w-full rounded-2xl border-2 border-violet-200 ring-1 ring-violet-100 bg-white px-4 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.95)] focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-violet-400 placeholder:text-gray-400 transition num-ltr" data-i18n-attr="placeholder" data-i18n-key="contact.form.phone.ph" placeholder="(+974)" />
+                <textarea id="cf-message" rows="4" class="w-full rounded-2xl border-2 border-violet-200 ring-1 ring-violet-100 bg-white px-4 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.95)] focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-violet-400 placeholder:text-gray-400 transition" data-i18n-attr="placeholder" data-i18n-key="contact.form.message.ph" placeholder="How can we help?"></textarea>
+                <div class="flex items-center gap-3 mt-2">
+                  <button type="submit" class="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-br from-violet-600 via-purple-600 to-violet-700 text-white font-bold px-6 py-3 transition-all duration-300 transform hover:scale-105 hover:-translate-y-1 active:scale-100 overflow-hidden cta-3d">
+                    <i data-lucide="send" class="w-5 h-5"></i>
+                    <span data-i18n="contact.form.submit">Send Message</span>
+                  </button>
+                  <span id="contact-thanks" class="text-sm text-green-700 hidden">Thank you for your submission.</span>
+                </div>
+              </div>
+            </form>
+
+          </div>
+        </section>
+
+        
+
+        <!-- Footer (mirrors landing) -->
+        <footer class="relative px-5 pt-6 pb-8 bg-white border-t border-slate-200">
+          <div class="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-violet-400/70 via-teal-400/70 to-violet-400/70 pointer-events-none"></div>
+          <div class="max-w-5xl mx-auto flex flex-col items-center justify-center text-center gap-4">
+            <div class="flex flex-col items-center">
+              <div class="text-xs font-semibold text-slate-600 opacity-80 text-center mb-2" data-i18n="footer.follow">Follow us</div>
+              <div class="flex items-center gap-3">
+                <a href="https://www.instagram.com/zeyad_marwa_physiotherapy" target="_blank" rel="noopener" aria-label="Instagram" class="group p-3 rounded-2xl transition-all duration-300 transform hover:scale-110 hover:shadow-lg" style="background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af,#515bd4);">
+                  <i data-lucide="instagram" class="w-5 h-5 text-white"></i>
+                </a>
+                <a href="https://www.facebook.com/share/1Baz17Q4aN/" target="_blank" rel="noopener" aria-label="Facebook" class="group p-3 rounded-2xl bg-[#1877f2] transition-all duration-300 transform hover:scale-110 hover:shadow-lg" style="box-shadow: 0 4px 12px rgba(24,119,242,0.3);">
+                  <i data-lucide="facebook" class="w-5 h-5 text-white"></i>
+                </a>
+                <a href="https://www.tiktok.com/@hijama.qa" target="_blank" rel="noopener" aria-label="TikTok" class="group p-3 rounded-2xl bg-black transition-all duration-300 transform hover:scale-110 hover:shadow-lg" style="box-shadow: 0 4px 12px rgba(0,0,0,0.3);">
+                  <i data-lucide="music" class="w-5 h-5 text-white"></i>
+                </a>
+                <a href="https://wa.me/97450350170" target="_blank" rel="noopener" aria-label="WhatsApp" class="group p-3 rounded-2xl bg-[#25D366] transition-all duration-300 transform hover:scale-110 hover:shadow-lg" style="box-shadow: 0 4px 12px rgba(37,211,102,0.35);">
+                  <i data-lucide="message-circle" class="w-5 h-5 text-white"></i>
+                </a>
+              </div>
+            </div>
+            <div class="text-sm text-gray-500 text-center">
+              <span data-i18n="footer.copy">© 2025 Zeyad & Marwa Physiotherapy · Made by</span>
+              <a href="https://tmw.qa" target="_blank" rel="noopener" class="font-semibold text-violet-600 hover:text-violet-700 transition">TMW</a>
+            </div>
+          </div>
+        </footer>
+
+      </main>
+    </div>
+
+    <script src="/i18n.js"></script>
+    <script src="/the top.js"></script>
+    <script src="/buttom nav.js"></script>
+    <script src="/footer.js"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        if (window.lucide?.createIcons) window.lucide.createIcons();
+      });
+    </script>
+
+    <!-- Google Apps Script submission for contact & testimonial -->
+    <script>
+    (function(){
+      const GAS_URL = '/api/submit';
+
+      function showToast(msg, ok = true) {
+        try {
+          const el = document.createElement('div');
+          el.textContent = msg;
+          el.style.position = 'fixed';
+          el.style.left = '50%';
+          el.style.top = '16px';
+          el.style.transform = 'translateX(-50%)';
+          el.style.zIndex = '2147483647';
+          el.style.padding = '10px 14px';
+          el.style.borderRadius = '12px';
+          el.style.fontWeight = '700';
+          el.style.fontSize = '14px';
+          el.style.color = ok ? '#065f46' : '#7f1d1d';
+          el.style.background = ok ? '#d1fae5' : '#fee2e2';
+          el.style.border = ok ? '1px solid #a7f3d0' : '1px solid #fecaca';
+          el.style.boxShadow = '0 8px 22px rgba(0,0,0,.15)';
+          document.body.appendChild(el);
+          setTimeout(()=>{ el.remove(); }, 2400);
+        } catch(_) { alert(msg); }
+      }
+
+      async function postJSON(url, data) {
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json;charset=UTF-8' },
+          body: JSON.stringify(data)
+        });
+        if (!res.ok) throw new Error('Request failed with ' + res.status);
+        const ct = res.headers.get('content-type') || '';
+        const out = ct.includes('application/json') ? await res.json() : { ok: true, result: await res.text().catch(()=> 'OK') };
+        if (out && out.ok === false) throw new Error(out.error || 'Upstream error');
+        return out;
+      }
+
+      function initForms(){
+
+        // ============ Contact form ============
+        const cForm = document.getElementById('contact-form');
+        if (cForm) {
+          const nameEl = document.getElementById('cf-name');
+          const phoneEl = document.getElementById('cf-phone');
+          const msgEl = document.getElementById('cf-message');
+          const thanks = document.getElementById('contact-thanks');
+
+          cForm.addEventListener('submit', async function(e){
+            e.preventDefault();
+            const payload = {
+              formName: 'contact',
+              name: (nameEl?.value || '').trim(),
+              phone: (phoneEl?.value || '').trim(),
+              message: (msgEl?.value || '').trim()
+            };
+            try {
+              await postJSON(GAS_URL, payload);
+              if (thanks) {
+                thanks.textContent = 'Thank you! Your message has been sent.';
+                thanks.className = 'inline-block ml-2 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-sm font-semibold ring-1 ring-emerald-300 shadow';
+              }
+              showToast('Thank you! Your message has been sent.', true);
+              if (nameEl) nameEl.value = '';
+              if (phoneEl) phoneEl.value = '';
+              if (msgEl) msgEl.value = '';
+              if (thanks) setTimeout(()=> { thanks.className = 'text-sm text-green-700 hidden'; }, 2800);
+            } catch (err) {
+              showToast('Sorry, failed to send. Please try again.', false);
+            }
+          });
+        }
+
+        // ============ Testimonial form (modal) ============
+        const tForm = document.getElementById('tform');
+        if (tForm) {
+          const tName = document.getElementById('tname');
+          const tRating = document.getElementById('trating');
+          const tText = document.getElementById('ttext');
+
+          async function submitTestimonial(e){
+            e.preventDefault();
+            const payload = {
+              formName: 'testimonial',
+              name: (tName?.value || '').trim(),
+              rating: (tRating?.value || '').trim(),   // keep as string unless you prefer Number()
+              testimonial: (tText?.value || '').trim()
+            };
+            if (!payload.testimonial) {
+              showToast('Please write your testimonial.', false);
+              return;
+            }
+            try {
+              await postJSON(GAS_URL, payload);
+              showToast('Thank you for your review!', true);
+              // clear fields
+              tName && (tName.value = '');
+              tRating && (tRating.value = '5');
+              tText && (tText.value = '');
+              // close modal if available
+              if (typeof window.openTestimonialModal === 'function') {
+                // close via our existing close helper if present
+                const modal = document.getElementById('tmodal');
+                if (modal) {
+                  modal.classList.add('hidden');
+                  modal.classList.remove('flex');
+                  modal.style.display = 'none';
+                  document.body.style.overflow = '';
+                }
+              }
+            } catch (err) {
+              showToast('Sorry, failed to submit review. Please try again.', false);
+            }
+          }
+
+          // Remove any previous listeners to avoid double submits in hot reload
+          tForm.addEventListener('submit', submitTestimonial);
+        }
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initForms);
+      } else {
+        initForms();
+      }
+    })();
+    </script>
+  </body>
+</html>
