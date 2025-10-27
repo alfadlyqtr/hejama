@@ -6,5 +6,11 @@
     { "source": "/team/index.html", "destination": "/team", "permanent": false },
     { "source": "/about/index.html", "destination": "/about", "permanent": false },
     { "source": "/contact/index.html", "destination": "/contact", "permanent": false }
+  ],
+  "rewrites": [
+    { "source": "/services", "destination": "/services/index.html" },
+    { "source": "/team", "destination": "/team/index.html" },
+    { "source": "/about", "destination": "/about/index.html" },
+    { "source": "/contact", "destination": "/contact/index.html" }
   ]
 }
