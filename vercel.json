@@ -1,0 +1,10 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/services/index.html", "destination": "/services", "permanent": false },
+    { "source": "/team/index.html", "destination": "/team", "permanent": false },
+    { "source": "/about/index.html", "destination": "/about", "permanent": false },
+    { "source": "/contact/index.html", "destination": "/contact", "permanent": false }
+  ]
+}
