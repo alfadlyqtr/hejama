@@ -64,9 +64,12 @@
     try {
       const isRTL = state.lang.startsWith('ar');
       document.documentElement.dir = isRTL ? 'rtl' : 'ltr';
+      // Also reflect current language on <html lang="..."> for a11y/SEO
+      document.documentElement.lang = state.lang.startsWith('ar') ? 'ar' : 'en';
       document.documentElement.classList.toggle('rtl', isRTL);
     } catch (e) {
       document.documentElement.dir = 'ltr';
+      document.documentElement.lang = 'en';
       document.documentElement.classList.remove('rtl');
     }
   }

@@ -5,7 +5,7 @@
   const LINKS = [
     { key: 'about', href: '/about.html', label: 'About', icon: 'info', i18nKey: 'nav.about' },
     { key: 'services', href: '/services.html', label: 'Services', icon: 'sparkles', i18nKey: 'nav.services' },
-    { key: 'home', href: '/landing.html#home', label: 'Home', icon: 'home', i18nKey: 'nav.home' },
+    { key: 'home', href: '/', label: 'Home', icon: 'home', i18nKey: 'nav.home' },
     { key: 'team', href: '/team.html', label: 'Team', icon: 'users', i18nKey: 'nav.team' },
     { key: 'contact', href: '/contact.html', label: 'Contact', icon: 'phone', i18nKey: 'nav.contact' }
   ];
@@ -81,7 +81,8 @@
   LINKS.forEach(l => {
     const li = document.createElement('li');
     const a = document.createElement('a');
-    a.href = l.href; a.dataset.key = l.key;
+    a.href = l.href;
+    a.dataset.key = l.key;
     const i = document.createElement('i');
     i.setAttribute('data-lucide', l.icon);
     const span = document.createElement('span');
