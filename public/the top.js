@@ -1,7 +1,7 @@
 (function(){
   const TOP_PX = 0; // stick to very top
   const MAX_W = 760;
-  const SITE_NAME = 'welcome to hejama.qa';
+  const SITE_NAME = 'welcome to hijama.qa';
   // No nav links for the top component — logo + language button only
 
   const css = `
@@ -54,7 +54,7 @@
   badge.className = 'mh-badge';
   const img = document.createElement('img');
   img.src = '/uploads/logo.png';
-  img.alt = 'hejama';
+  img.alt = 'hijama';
   badge.appendChild(img);
   logoLink.appendChild(badge);
   left.appendChild(logoLink);

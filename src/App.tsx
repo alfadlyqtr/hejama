@@ -42,7 +42,7 @@ function App() {
       </main>
       <footer className="footer">
         <div className="container">
-          <span> {new Date().getFullYear()} hejama</span>
+          <span> {new Date().getFullYear()} hijama</span>
           <div className="links">
             <a href="#privacy">Privacy</a>
             <a href="#terms">Terms</a>
