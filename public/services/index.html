@@ -98,7 +98,7 @@
   <body class="h-full font-sans text-gray-800 antialiased selection:bg-turquoise/10 selection:text-gray-900">
     <!-- Shared Mobile Header injected by /buttom nav.js -->
     <div class="min-h-full w-full flex justify-center">
-      <main class="relative w-full max-w-md sm:max-w-lg md:max-w-4xl lg:max-w-5xl bg-white md:rounded-3xl md:my-8 overflow-clip shadow-soft" style="padding-top:var(--safe-top);padding-bottom:var(--safe-bottom)">
+      <main class="relative w-full max-w-md sm:max-w-lg md:max-w-4xl lg:max-w-5xl bg-white md:rounded-3xl md:my-8 overflow-clip shadow-soft" style="padding-top:var(--safe-top);padding-bottom:calc(var(--safe-bottom) + 6rem)">
         <!-- Header removed -->
 
         <!-- Hijama Intro & Benefits -->
@@ -141,7 +141,7 @@
           <div class="absolute inset-0 bg-gradient-to-b from-white via-white to-slate-50/60"></div>
           <div class="relative z-10 px-5 pt-6 pb-3">
             <div class="inline-flex items-center gap-2 mb-3 px-4 py-2 rounded-full bg-violet-100 border border-violet-200 cta-3d">
-              <i data-lucide="zap" class="w-4 h-4 text-violet-600" aria-hidden="true"></i>
+              <i data-lucide="zap" class="w-4 h-4 text-violet-600"></i>
               <span class="text-sm font-semibold text-violet-700" data-i18n="landing.overview.badge">What We Offer</span>
             </div>
             <h1 class="text-3xl xs:text-4xl md:text-5xl font-black tracking-tight" style="background:linear-gradient(135deg,#8b5cf6 0%, #14b8a6 100%); -webkit-background-clip:text; background-clip:text; color:transparent;" data-i18n="landing.overview.title">Our Core Services</h1>
@@ -255,14 +255,20 @@
               </div>
             </div>
           </div>
+        </section>
+
+        <!-- Services: Therapies -->
+        <section id="therapies" class="relative px-5 py-6 bg-white overflow-hidden">
+          <div class="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-teal-100/40 via-white to-violet-100/40"></div>
+          <div class="max-w-5xl mx-auto">
+            <h2 class="text-xl xs:text-2xl font-bold text-gray-900 mb-4 flex items-center gap-2"><i data-lucide="heart-pulse" class="w-5 h-5 text-turquoise"></i><span data-i18n="services.section.therapies">Therapies</span></h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-3 2xl:grid-cols-3 auto-rows-auto gap-x-5 gap-y-6 tgrid">
               <div class="group rounded-2xl glass card-gold p-5 shadow-glass hover:shadow-card transition card-tilt">
                 <div class="relative mb-3 rounded-xl overflow-hidden ring-1 ring-white/70">
                   <img src="/uploads/massage therapy.jpeg" alt="Massage Therapy" class="w-full h-40 object-cover" loading="lazy">
                   <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/20 via-black/0 to-transparent"></div>
                 </div>
-                <div class="flex items-center justify-between">
-                  <div class="flex items-center gap-2"><i data-lucide="hand-heart" class="w-5 h-5 text-gold" aria-hidden="true"></i><h3 class="font-semibold text-gold" data-i18n="services.therapies.massage.title">Massage Therapy</h3></div>
-                </div>
+                <div class="flex items-center gap-2 rounded-md px-2 py-1"><i data-lucide="hand-heart" class="w-5 h-5 text-gold" aria-hidden="true"></i><h3 class="font-semibold text-gold" data-i18n="services.therapies.massage.title">Massage Therapy</h3></div>
                 <p class="mt-2 text-sm text-gray-600" data-i18n="services.therapies.massage.desc">This is more than a massage; it's a specialized treatment from our expert therapists. We use advanced techniques to target and resolve chronic muscle tightness and pain, delivering profound relaxation and restoring your body's natural balance for peak well-being.</p>
                 
                 <div class="details mt-3 text-sm text-gray-700"><ul class="list-disc pl-5 space-y-1"><li>Relaxation, deep‑tissue, and sports options</li><li>Often paired with sliding cupping</li></ul></div>
@@ -273,9 +279,7 @@
                   <img src="/uploads/dry needlig.jpg" alt="Dry Needling" class="w-full h-40 object-cover" loading="lazy">
                   <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/20 via-black/0 to-transparent"></div>
                 </div>
-                <div class="flex items-center justify-between">
-                  <div class="flex items-center gap-2"><i data-lucide="syringe" class="w-5 h-5 text-turquoise" aria-hidden="true"></i><h3 class="font-semibold text-turquoise" data-i18n="services.therapies.needling.title">Dry Needling</h3></div>
-                </div>
+                <div class="flex items-center gap-2 rounded-md px-2 py-1"><i data-lucide="syringe" class="w-5 h-5 text-turquoise" aria-hidden="true"></i><h3 class="font-semibold text-turquoise" data-i18n="services.therapies.needling.title">Dry Needling</h3></div>
                 <p class="mt-2 text-sm text-gray-600" data-i18n="services.therapies.needling.desc">Our expert therapists deliver rapid, targeted relief from persistent pain. Using advanced techniques, we precisely target and release muscular trigger points to resolve chronic tightness, sports injuries, and sciatica, expertly restoring your freedom of movement.</p>
                 <div class="details mt-3 text-sm text-gray-700"><ul class="list-disc pl-5 space-y-1"><li>Targets trigger points for pain relief</li><li>May be combined with rehab exercises</li></ul></div>
               </div>
@@ -285,9 +289,7 @@
                   <img src="/uploads/flash cupping.jpg" alt="Lymphatic Drainage" class="w-full h-40 object-cover" loading="lazy">
                   <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/20 via-black/0 to-transparent"></div>
                 </div>
-                <div class="flex items-center justify-between">
-                  <div class="flex items-center gap-2"><i data-lucide="droplet" class="w-5 h-5 text-gold" aria-hidden="true"></i><h3 class="font-semibold text-gold" data-i18n="services.therapies.lymph.title">Lymphatic Drainage Massage</h3></div>
-                </div>
+                <div class="flex items-center gap-2 rounded-md px-2 py-1"><i data-lucide="droplet" class="w-5 h-5 text-gold" aria-hidden="true"></i><h3 class="font-semibold text-gold" data-i18n="services.therapies.lymph.title">Lymphatic Drainage Massage</h3></div>
                 <p class="mt-2 text-sm text-gray-600" data-i18n="services.therapies.lymph.desc">Detoxify and rejuvenate your body with our expert lymphatic massage. Our qualified therapists use gentle, precise techniques to stimulate your lymphatic system, effectively reducing fluid retention, boosting immunity, and enhancing your overall vitality and wellness.</p>
                 <div class="details mt-3 text-sm text-gray-700"><ul class="list-disc pl-5 space-y-1"><li>Very gentle, calming technique</li><li>Supports post‑procedure swelling reduction</li></ul></div>
               </div>
@@ -297,9 +299,7 @@
                   <img src="/uploads/massage-foot.jpg" alt="Foot Reflexology" class="w-full h-40 object-cover" loading="lazy">
                   <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/20 via-black/0 to-transparent"></div>
                 </div>
-                <div class="flex items-center justify-between">
-                  <div class="flex items-center gap-2"><i data-lucide="footprints" class="w-5 h-5 text-turquoise" aria-hidden="true"></i><h3 class="font-semibold text-turquoise" data-i18n="services.therapies.reflex.title">Foot Reflexology</h3></div>
-                </div>
+                <div class="flex items-center gap-2 rounded-md px-2 py-1"><i data-lucide="footprints" class="w-5 h-5 text-turquoise" aria-hidden="true"></i><h3 class="font-semibold text-turquoise" data-i18n="services.therapies.reflex.title">Foot Reflexology</h3></div>
                 <p class="mt-2 text-sm text-gray-600" data-i18n="services.therapies.reflex.desc">Unlock your body's healing potential through our expert reflexology sessions. Our skilled practitioners apply precise pressure to key points on your feet, aiming to relieve tension, improve circulation, and restore holistic balance for profound relaxation and full-body wellness.</p>
                 <div class="details mt-3 text-sm text-gray-700"><ul class="list-disc pl-5 space-y-1"><li>Focus on reflex points mapped to the body</li><li>Deep relaxation benefit</li></ul></div>
               </div>
