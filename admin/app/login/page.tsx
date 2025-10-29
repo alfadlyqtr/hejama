@@ -2,10 +2,12 @@
 
 import { useState } from 'react';
 import { signIn } from 'next-auth/react';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 
 export default function LoginPage() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const callbackUrl = searchParams.get('callbackUrl') || '/Z%26M';
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -19,14 +21,14 @@ export default function LoginPage() {
       redirect: false,
       email,
       password,
-      callbackUrl: '/Z&M',
+      callbackUrl,
     });
     setLoading(false);
     if (res?.error) {
       setError('Invalid credentials');
       return;
     }
-    router.push('/Z&M');
+    router.push(res?.url || callbackUrl);
   };
 
   return (
