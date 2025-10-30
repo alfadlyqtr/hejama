@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth';
-import { sql } from '@vercel/postgres';
+import { getSupabaseService } from '@/lib/supabase';
 
 export async function PUT(req: NextRequest) {
   const session = await getServerSession(authOptions);
@@ -14,7 +14,12 @@ export async function PUT(req: NextRequest) {
     return NextResponse.json({ error: 'Invalid id' }, { status: 400 });
   }
   try {
-    await sql`UPDATE testimonials SET is_approved = true WHERE id = ${id};`;
+    const supabase = getSupabaseService();
+    const { error } = await supabase
+      .from('testimonials')
+      .update({ approved: true })
+      .eq('id', id);
+    if (error) throw error;
     return NextResponse.json({ success: true });
   } catch (err: any) {
     return NextResponse.json({ error: 'Database error', details: err?.message }, { status: 500 });

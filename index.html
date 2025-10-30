@@ -618,10 +618,13 @@
     <script src="/i18n.js"></script>
     <script src="/footer.js"></script>
 
-    <!-- Submission to Admin public API for contact & testimonial -->
-    <script>
+    <!-- Submission using Supabase (anon) for contact & testimonial, and fetch approved testimonials -->
+    <script type="module">
+    import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.4';
     (function(){
-      const ADMIN_API_BASE = (window.ADMIN_API_BASE || 'http://localhost:3000').replace(/\/$/, '');
+      const SUPABASE_URL = 'https://tpcjpbbfctlybywekhfq.supabase.co';
+      const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRwY2pwYmJmY3RseWJ5d2VraGZxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjE4NTE5MzUsImV4cCI6MjA3NzQyNzkzNX0.axXQ6aSmSV3PyoCnme0JaG4t2prDB8Lc00MYROAHn1o';
+      const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
       function showToast(msg, ok = true) {
         try {
@@ -645,13 +648,26 @@
         } catch(_) { try { alert(msg); } catch(_){} }
       }
 
-      async function postJSON(url, data){
-        const res = await fetch(url, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data) });
-        if (!res.ok) throw new Error('Request failed with ' + res.status);
-        const ct = res.headers.get('content-type') || '';
-        const out = ct.includes('application/json') ? await res.json() : { ok: true };
-        if (out && out.ok === false) throw new Error(out.error || 'Upstream error');
-        return out;
+      async function addContact(payload){
+        const { error } = await supabase.from('contact_forms').insert([{ name: payload.name, phone: payload.phone, message: payload.message }]);
+        if (error) throw error;
+      }
+
+      async function addTestimonial(payload){
+        const ratingNum = Number(payload.rating);
+        const { error } = await supabase.from('testimonials').insert([{ name: payload.name, rating: ratingNum, text: payload.text, approved: false }]);
+        if (error) throw error;
+      }
+
+      async function fetchApprovedTestimonials(limit = 24){
+        const { data, error } = await supabase
+          .from('testimonials')
+          .select('id,name,rating,text,created_at')
+          .eq('approved', true)
+          .order('created_at', { ascending: false })
+          .limit(limit);
+        if (error) throw error;
+        return data || [];
       }
 
       function initForms(){
@@ -671,8 +687,11 @@
               message: (msgEl?.value || '').trim()
             };
             try {
-              await postJSON(ADMIN_API_BASE + '/api/public/contact-forms', payload);
-              if (thanks) { thanks.textContent = 'Thank you! Your message has been sent.'; thanks.classList.remove('hidden'); }
+              await addContact(payload);
+              if (thanks) {
+                thanks.textContent = 'Thank you! Your message has been sent.';
+                thanks.className = 'inline-block ml-2 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-sm font-semibold ring-1 ring-emerald-300 shadow';
+              }
               showToast('Thank you! Your message has been sent.', true);
               if (nameEl) nameEl.value = '';
               if (phoneEl) phoneEl.value = '';
@@ -715,14 +734,15 @@
             };
             if (!payload.text) { showToast('Please write your testimonial.', false); return; }
             try {
-              await postJSON(ADMIN_API_BASE + '/api/public/testimonials', payload);
-              showToast('Thank you! Submitted for approval.', true);
-              if (tName) tName.value = '';
-              if (tRating) tRating.value = '5';
-              if (tText) tText.value = '';
+              await addTestimonial(payload);
+              showToast('Thank you for your review!', true);
+              // clear fields
+              tName && (tName.value = '');
+              tRating && (tRating.value = '5');
+              tText && (tText.value = '');
               if (tThanks) { tThanks.classList.remove('hidden'); setTimeout(()=> tThanks.classList.add('hidden'), 3000); }
             } catch (err) {
-              showToast('Sorry, failed to submit. Please try again.', false);
+              showToast('Sorry, failed to submit review. Please try again.', false);
             }
           });
         }
@@ -730,7 +750,6 @@
         // ============ Load approved testimonials ============
         (async function(){
           try {
-            const res = await fetch(ADMIN_API_BASE + '/api/public/testimonials', { cache: 'no-store' });
             if (!res.ok) throw new Error('Failed to load testimonials');
             const data = await res.json().catch(()=>({ ok:false }));
             const list = Array.isArray(data?.testimonials) ? data.testimonials : [];
@@ -775,6 +794,29 @@
             // fail silently
           }
         })();
+        // ============ Load approved testimonials ==========
+        async function renderTestimonials(){
+          const grid = document.getElementById('testimonials-grid');
+          if (!grid) return;
+          try{
+            grid.innerHTML = '';
+            const items = await fetchApprovedTestimonials(24);
+            for (const t of items){
+              const card = document.createElement('div');
+              card.className = 'rounded-3xl border-2 border-pink-100 bg-white p-5 shadow';
+              card.innerHTML = `
+                <div class="flex items-center justify-between mb-2">
+                  <div class="font-semibold text-gray-900">${(t.name||'Anonymous')}</div>
+                  <div class="text-amber-500 text-sm">${'★'.repeat(t.rating||5)}${'☆'.repeat(Math.max(0,5-(t.rating||5)))}</div>
+                </div>
+                <p class="text-gray-700">${(t.text||'')}</p>
+              `;
+              grid.appendChild(card);
+            }
+          } catch(e){ /* ignore */ }
+        }
+
+        renderTestimonials();
       }
       if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', initForms);
