@@ -1,64 +1,13 @@
-'use client';
-import React, { useState, useEffect } from 'react';
+'use server';
+import AdminDashboard from './AdminDashboard';
+import LoginForm from './login-form';
+import { auth } from '@/lib/auth';
 
-const Mail = ({ size = 20, strokeWidth = 2, className = "" }) => (
-  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" className={className}><rect width="20" height="16" x="2" y="4" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg>
-);
-const MessageSquare = ({ size = 20, strokeWidth = 2, className = "" }) => (
-  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" className={className}><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>
-);
-const Check = ({ size = 16, strokeWidth = 2, className = "" }) => (
-  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" className={className}><polyline points="20 6 9 17 4 12" /></svg>
-);
-const Trash2 = ({ size = 16, strokeWidth = 2, className = "" }) => (
-  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" className={className}><path d="M3 6h18" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /><line x1="10" x2="10" y1="11" y2="17" /><line x1="14" x2="14" y1="11" y2="17" /></svg>
-);
-const Clock = ({ size = 16, strokeWidth = 2, className = "" }) => (
-  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" className={className}><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg>
-);
-const Star = ({ size = 16, strokeWidth = 2, className = "", filled = false }) => (
-  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill={filled ? "currentColor" : "none"} stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" className={className}><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
-);
-
-const RenderStars = ({ rating } : { rating: number }) => {
-  return (
-    <div className="flex items-center space-x-1 text-yellow-500">
-      {[...Array(5)].map((_, i) => (
-        <Star key={i} size={16} filled={i < rating} />
-      ))}
-      <span className="text-gray-600 text-sm ml-2">({rating}/5)</span>
-    </div>
-  );
-};
-
-export default function AdminDashboard() {
-  const [activeTab, setActiveTab] = useState("testimonials");
-  const [contacts, setContacts] = useState([] as any[]);
-  const [testimonials, setTestimonials] = useState([] as any[]);
-  const [isLoading, setIsLoading] = useState(true);
-
-  const fetchData = async () => {
-    setIsLoading(true);
-    try {
-      const res = await fetch('/api/admin/data');
-      if (!res.ok) throw new Error('Failed to fetch data');
-      const data = await res.json();
-      setContacts(data.contacts || []);
-      setTestimonials(data.testimonials || []);
-    } catch (error) {
-      console.error(error);
-    }
-    setIsLoading(false);
-  };
-
-  useEffect(() => {
-    fetchData();
-  }, []);
-
-  const handleApprove = async (id: number) => {
-    await fetch(`/api/admin/testimonials/approve`, {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
+export default async function Page() {
+  const session = await auth();
+  return session ? <AdminDashboard /> : <LoginForm />;
+}
+/*
       body: JSON.stringify({ id })
     });
     fetchData();
@@ -255,3 +204,4 @@ export default function AdminDashboard() {
     </div>
   );
 }
+*/
