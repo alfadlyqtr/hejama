@@ -233,10 +233,10 @@
       });
     </script>
 
-    <!-- Google Apps Script submission for contact & testimonial -->
+    <!-- Submission to Admin public API for contact & testimonial -->
     <script>
     (function(){
-      const GAS_URL = '/api/submit';
+      const ADMIN_API_BASE = (window.ADMIN_API_BASE || 'http://localhost:3000').replace(/\/$/, '');
 
       function showToast(msg, ok = true) {
         try {
@@ -286,13 +286,12 @@
           cForm.addEventListener('submit', async function(e){
             e.preventDefault();
             const payload = {
-              formName: 'contact',
               name: (nameEl?.value || '').trim(),
               phone: (phoneEl?.value || '').trim(),
               message: (msgEl?.value || '').trim()
             };
             try {
-              await postJSON(GAS_URL, payload);
+              await postJSON(ADMIN_API_BASE + '/api/public/contact-forms', payload);
               if (thanks) {
                 thanks.textContent = 'Thank you! Your message has been sent.';
                 thanks.className = 'inline-block ml-2 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-sm font-semibold ring-1 ring-emerald-300 shadow';
@@ -318,17 +317,16 @@
           async function submitTestimonial(e){
             e.preventDefault();
             const payload = {
-              formName: 'testimonial',
               name: (tName?.value || '').trim(),
-              rating: (tRating?.value || '').trim(),   // keep as string unless you prefer Number()
-              testimonial: (tText?.value || '').trim()
+              rating: (tRating?.value || '').trim(),
+              text: (tText?.value || '').trim()
             };
-            if (!payload.testimonial) {
+            if (!payload.text) {
               showToast('Please write your testimonial.', false);
               return;
             }
             try {
-              await postJSON(GAS_URL, payload);
+              await postJSON(ADMIN_API_BASE + '/api/public/testimonials', payload);
               showToast('Thank you for your review!', true);
               // clear fields
               tName && (tName.value = '');

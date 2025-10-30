@@ -1,1 +1,9 @@
-// Legacy layout for /Z&M removed. This route is deprecated in favor of /dashboard.
+import React from 'react';
+
+export default function Layout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return <>{children}</>;
+}

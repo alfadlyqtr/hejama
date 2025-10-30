@@ -1,5 +1,6 @@
 import type { NextAuthOptions } from "next-auth";
 import Credentials from "next-auth/providers/credentials";
+import { getServerSession } from "next-auth";
 
 export const authOptions: NextAuthOptions = {
   session: { strategy: "jwt" },
@@ -30,3 +31,7 @@ export const authOptions: NextAuthOptions = {
     signIn: "/login",
   },
 };
+
+export function auth() {
+  return getServerSession(authOptions);
+}
