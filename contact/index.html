@@ -233,10 +233,13 @@
       });
     </script>
 
-    <!-- Google Apps Script submission for contact & testimonial -->
-    <script>
+    <!-- Supabase submission for contact & testimonial -->
+    <script type="module">
     (function(){
-      const GAS_URL = '/api/submit';
+      const SUPABASE_URL = 'https://tpcjpbbfctlybywekhfq.supabase.co';
+      const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRwY2pwYmJmY3RseWJ5d2VraGZxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjE4NTE5MzUsImV4cCI6MjA3NzQyNzkzNX0.axXQ6aSmSV3PyoCnme0JaG4t2prDB8Lc00MYROAHn1o';
+      import('https://esm.sh/@supabase/supabase-js@2').then(({ createClient }) => {
+        const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
       function showToast(msg, ok = true) {
         try {
@@ -260,18 +263,23 @@
         } catch(_) { alert(msg); }
       }
 
-      async function postJSON(url, data) {
-        const res = await fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json;charset=UTF-8' },
-          body: JSON.stringify(data)
-        });
-        if (!res.ok) throw new Error('Request failed with ' + res.status);
-        const ct = res.headers.get('content-type') || '';
-        const out = ct.includes('application/json') ? await res.json() : { ok: true, result: await res.text().catch(()=> 'OK') };
-        if (out && out.ok === false) throw new Error(out.error || 'Upstream error');
-        return out;
-      }
+        async function postJSON(_url, data) {
+          if (data.formName === 'contact') {
+            const { error } = await supabase
+              .from('contact_forms')
+              .insert({ name: data.name || '', phone: data.phone || '', message: data.message || '' });
+            if (error) throw error;
+            return { ok: true };
+          }
+          if (data.formName === 'testimonial') {
+            const { error } = await supabase
+              .from('testimonials')
+              .insert({ name: data.name || '', message: data.testimonial || '', approved: false });
+            if (error) throw error;
+            return { ok: true };
+          }
+          throw new Error('Unsupported form');
+        }
 
       function initForms(){
 
@@ -292,7 +300,7 @@
               message: (msgEl?.value || '').trim()
             };
             try {
-              await postJSON(GAS_URL, payload);
+              await postJSON('', payload);
               if (thanks) {
                 thanks.textContent = 'Thank you! Your message has been sent.';
                 thanks.className = 'inline-block ml-2 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-sm font-semibold ring-1 ring-emerald-300 shadow';
@@ -328,7 +336,7 @@
               return;
             }
             try {
-              await postJSON(GAS_URL, payload);
+              await postJSON('', payload);
               showToast('Thank you for your review!', true);
               // clear fields
               tName && (tName.value = '');
@@ -359,6 +367,7 @@
       } else {
         initForms();
       }
+      });
     })();
     </script>
   </body>

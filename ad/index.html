@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Login</title>
+    <style>
+      body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;margin:0;background:#f6f7fb}
+      .wrap{min-height:100vh;display:flex;align-items:center;justify-content:center}
+      .card{width:100%;max-width:420px;background:#fff;border:1px solid #e5e7eb;border-radius:12px;box-shadow:0 10px 20px rgba(0,0,0,.04);padding:24px}
+      h1{font-size:18px;margin:0 0 16px}
+      label{display:block;font-size:12px;color:#374151;margin-bottom:6px}
+      input{width:100%;padding:10px 12px;border:1px solid #d1d5db;border-radius:8px;margin-bottom:12px;font-size:14px}
+      button{width:100%;padding:10px 12px;background:#2563eb;color:#fff;border:0;border-radius:8px;font-weight:600;cursor:pointer}
+      button:disabled{opacity:.6;cursor:not-allowed}
+      .error{color:#dc2626;font-size:12px;margin:6px 0 8px;min-height:16px}
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="card">
+        <h1>Admin Login</h1>
+        <form id="login-form">
+          <label>Email</label>
+          <input id="email" type="email" required />
+          <label>Password</label>
+          <input id="password" type="password" required />
+          <div id="error" class="error"></div>
+          <button id="submit" type="submit">Sign In</button>
+        </form>
+      </div>
+    </div>
+
+    <script type="module">
+      import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+      // Supabase project config (public anon key is safe in client)
+      const SUPABASE_URL = 'https://tpcjpbbfctlybywekhfq.supabase.co';
+      const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRwY2pwYmJmY3RseWJ5d2VraGZxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjE4NTE5MzUsImV4cCI6MjA3NzQyNzkzNX0.axXQ6aSmSV3PyoCnme0JaG4t2prDB8Lc00MYROAHn1o';
+
+      const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+      // If already signed in, go to dashboard
+      const { data: { user } } = await supabase.auth.getUser();
+      if (user) {
+        window.location.href = '/ad/dash.html';
+      }
+
+      const form = document.getElementById('login-form');
+      const emailEl = document.getElementById('email');
+      const passEl = document.getElementById('password');
+      const submitBtn = document.getElementById('submit');
+      const errorEl = document.getElementById('error');
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        errorEl.textContent = '';
+        submitBtn.disabled = true;
+        try {
+          const { error } = await supabase.auth.signInWithPassword({
+            email: emailEl.value.trim(),
+            password: passEl.value
+          });
+          if (error) {
+            errorEl.textContent = error.message || 'Login failed';
+            submitBtn.disabled = false;
+            return;
+          }
+          window.location.href = '/ad/dash.html';
+        } catch (err) {
+          errorEl.textContent = err?.message || 'Login failed';
+          submitBtn.disabled = false;
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -662,12 +662,16 @@
       async function fetchApprovedTestimonials(limit = 24){
         const { data, error } = await supabase
           .from('testimonials')
-          .select('id,name,rating,text,created_at')
+          .select('*')
           .eq('approved', true)
           .order('created_at', { ascending: false })
           .limit(limit);
         if (error) throw error;
-        return data || [];
+        // Normalize to ensure we always have .text populated
+        return (data || []).map(r => ({
+          ...r,
+          text: r.text ?? r.message ?? ''
+        }));
       }
 
       function initForms(){
@@ -747,53 +751,6 @@
           });
         }
 
-        // ============ Load approved testimonials ============
-        (async function(){
-          try {
-            if (!res.ok) throw new Error('Failed to load testimonials');
-            const data = await res.json().catch(()=>({ ok:false }));
-            const list = Array.isArray(data?.testimonials) ? data.testimonials : [];
-            const grid = document.getElementById('testimonials-grid');
-            if (!grid) return;
-            grid.innerHTML = '';
-            const mkStars = (n)=> '★★★★★'.slice(0, Math.max(1, Math.min(5, n|0))) + '☆☆☆☆☆'.slice(Math.max(1, Math.min(5, n|0)) ,5);
-            list.forEach((t)=>{
-              const card = document.createElement('div');
-              card.className = 'relative rounded-3xl bg-white border-2 border-pink-100 p-6 transition-all duration-300 hover:scale-105 hover:shadow-2xl';
-              card.style.boxShadow = '0 8px 30px rgba(236,72,153,0.15)';
-              card.innerHTML = `
-                <div class="absolute top-0 right-0 w-32 h-32 bg-pink-100/40 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2"></div>
-                <div class="relative z-10">
-                  <div class="flex items-start gap-4">
-                    <div class="h-12 w-12 rounded-2xl bg-gradient-to-br from-pink-500 to-rose-600 flex items-center justify-center shrink-0" style="box-shadow: 0 6px 16px rgba(236,72,153,0.3);">
-                      <i data-lucide="quote" class="w-6 h-6 text-white"></i>
-                    </div>
-                    <blockquote class="text-gray-700 font-medium leading-relaxed">
-                      <span class="tquote"></span>
-                      <footer class="mt-3 flex items-center gap-2 text-sm text-pink-600 font-semibold">
-                        <i data-lucide="user-circle" class="w-4 h-4"></i>
-                        <span class="tauthor"></span>
-                        <span class="trating ml-1 text-amber-500" aria-label="rating"></span>
-                      </footer>
-                    </blockquote>
-                  </div>
-                </div>`;
-              card.querySelector('.tquote').textContent = t.text || '';
-              card.querySelector('.tauthor').textContent = t.name ? '— ' + t.name : '— Anonymous';
-              card.querySelector('.trating').textContent = mkStars(Number(t.rating)||5);
-              grid.appendChild(card);
-            });
-            if (window.lucide?.createIcons) window.lucide.createIcons();
-            const prev = document.getElementById('tprev');
-            const next = document.getElementById('tnext');
-            if (!list.length || list.length < 2) {
-              prev?.classList.add('hidden');
-              next?.classList.add('hidden');
-            }
-          } catch(_) {
-            // fail silently
-          }
-        })();
         // ============ Load approved testimonials ==========
         async function renderTestimonials(){
           const grid = document.getElementById('testimonials-grid');
@@ -809,7 +766,7 @@
                   <div class="font-semibold text-gray-900">${(t.name||'Anonymous')}</div>
                   <div class="text-amber-500 text-sm">${'★'.repeat(t.rating||5)}${'☆'.repeat(Math.max(0,5-(t.rating||5)))}</div>
                 </div>
-                <p class="text-gray-700">${(t.text||'')}</p>
+                <p class="text-gray-700">${(t.text||t.message||'')}</p>
               `;
               grid.appendChild(card);
             }
