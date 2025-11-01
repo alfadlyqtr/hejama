@@ -1,3 +1,43 @@
+      // Show current date/time near logo
+      function updateNow(){
+        const el = document.getElementById('now');
+        if (!el) return;
+        const d = new Date();
+        el.textContent = d.toLocaleString();
+      }
+      updateNow();
+      setInterval(updateNow, 1000 * 30);
+
+      // Collapsible filters (mobile)
+      function setupFilters(toggleId, panelId){
+        const btn = document.getElementById(toggleId);
+        const panel = document.getElementById(panelId);
+        if (!btn || !panel) return;
+        const setState = (open)=>{
+          if (open) {
+            panel.classList.remove('collapsed');
+            btn.textContent = 'Hide filters';
+            btn.setAttribute('aria-expanded','true');
+            panel.setAttribute('aria-hidden','false');
+          } else {
+            panel.classList.add('collapsed');
+            btn.textContent = 'Show filters';
+            btn.setAttribute('aria-expanded','false');
+            panel.setAttribute('aria-hidden','true');
+          }
+        };
+        // Default collapsed; auto-open on desktop
+        const mq = window.matchMedia('(max-width: 640px)');
+        const syncToViewport = ()=> setState(!mq.matches);
+        syncToViewport();
+        mq.addEventListener('change', syncToViewport);
+        btn.addEventListener('click', ()=>{
+          const open = panel.classList.contains('collapsed');
+          setState(open);
+        });
+      }
+      setupFilters('c-filters-toggle','c-filters');
+      setupFilters('t-filters-toggle','t-filters');
 <!doctype html>
 <html lang="en">
   <head>
@@ -6,14 +46,46 @@
     <title>Admin Dashboard</title>
     <style>
       body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;margin:0;background:#f6f7fb}
-      header{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:#111827;color:#fff}
+      header{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:#0f172a;color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.08)}
       .wrap{padding:20px}
-      .card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;box-shadow:0 10px 20px rgba(0,0,0,.04);padding:16px;margin-bottom:16px}
+      .card{background:#fff;border:1px solid #edf1f5;border-radius:14px;box-shadow:0 12px 24px rgba(2,6,23,.05);padding:16px;margin-bottom:16px}
       h1{font-size:18px;margin:0}
       button{padding:8px 10px;background:#ef4444;color:#fff;border:0;border-radius:8px;font-weight:600;cursor:pointer}
       table{width:100%;border-collapse:collapse}
       th,td{padding:8px;border-bottom:1px solid #e5e7eb;text-align:left;font-size:14px}
       .muted{color:#6b7280;font-size:13px}
+      .stars{color:#f59e0b;letter-spacing:1px;font-size:14px}
+      .filters{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+      .filters > *{flex:0 1 auto}
+      .table-wrap{overflow-x:auto}
+      .filters-toggle{display:none;padding:8px 10px;background:#111827;color:#fff;border:0;border-radius:8px;font-weight:600;cursor:pointer}
+      .cards{display:none;grid-template-columns:1fr;gap:12px}
+      .mrow{border:1px solid #edf1f5;border-radius:12px;padding:12px;background:#fff;box-shadow:0 6px 14px rgba(2,6,23,.05);transition:transform .12s ease, box-shadow .12s ease}
+      .mrow:hover{transform:translateY(-1px);box-shadow:0 10px 20px rgba(2,6,23,.08)}
+      .mrow:active{transform:scale(.995)}
+      .mrow .top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+      .mrow .meta{display:flex;flex-wrap:wrap;gap:10px;color:#6b7280;font-size:12px}
+      .stars svg{width:16px;height:16px;margin-right:2px}
+      @media (max-width: 640px){
+        header{flex-direction:column;align-items:flex-start;gap:8px}
+        .wrap{padding:12px}
+        .card{padding:12px}
+        h1{font-size:16px}
+        th,td{padding:10px 8px;font-size:13px}
+        .filters > *{flex:1 1 100%}
+        .filters button,.filters select,.filters input{width:100%}
+        #tab-contacts,#tab-testimonials{flex:1 1 50%}
+        #tab-contacts,#tab-testimonials{width:100%}
+        td:last-child button{display:block;width:100%;margin:4px 0 0}
+        .filters-toggle{display:block}
+        .filters.collapsed{display:none}
+        /* Hide table on mobile in favor of cards */
+        #testi-table{display:none !important}
+        #testi-cards{display:grid}
+        #contact-table{display:none !important}
+        #contact-cards{display:grid}
+        button{min-height:44px}
+      }
     </style>
   </head>
   <body>
@@ -21,6 +93,7 @@
       <div style="display:flex;align-items:center;gap:10px">
         <img src="/uploads/logo.png" alt="logo" style="width:32px;height:32px;border-radius:6px;object-fit:cover" />
         <h1 style="margin:0">Admin Dashboard</h1>
+        <span id="now" class="muted" style="margin-left:8px"></span>
       </div>
       <div>
         <span id="who" class="muted"></span>
@@ -30,14 +103,15 @@
     <div class="wrap">
       <div class="card" style="margin-bottom:12px">
         <div style="display:flex;gap:8px">
-          <button id="tab-contacts" class="tab-btn" style="padding:8px 10px;border-radius:8px;border:1px solid #e5e7eb;background:#111827;color:#fff">Contacts</button>
-          <button id="tab-testimonials" class="tab-btn" style="padding:8px 10px;border-radius:8px;border:1px solid #e5e7eb;background:#fff;color:#111827">Testimonials</button>
+          <button id="tab-contacts" class="tab-btn" style="padding:10px 12px;border-radius:999px;border:1px solid #e5e7eb;background:#111827;color:#fff">Contacts</button>
+          <button id="tab-testimonials" class="tab-btn" style="padding:10px 12px;border-radius:999px;border:1px solid #e5e7eb;background:#fff;color:#111827">Testimonials</button>
         </div>
       </div>
 
       <div id="panel-contacts" class="card">
         <h2 style="margin:0 0 12px;font-size:16px">Contact Forms</h2>
-        <div style="display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px">
+        <button id="c-filters-toggle" class="filters-toggle" aria-expanded="false">Show filters</button>
+        <div id="c-filters" class="filters collapsed" aria-hidden="true">
           <input id="c-q" type="search" placeholder="Search name/phone/message" style="padding:6px 8px;border:1px solid #e5e7eb;border-radius:6px;min-width:200px" />
           <input id="c-from" type="date" style="padding:6px 8px;border:1px solid #e5e7eb;border-radius:6px" />
           <input id="c-to" type="date" style="padding:6px 8px;border:1px solid #e5e7eb;border-radius:6px" />
@@ -49,16 +123,20 @@
           <button id="c-reset" style="padding:6px 10px;border-radius:6px;border:1px solid #e5e7eb;background:#fff;color:#111827">Reset</button>
         </div>
         <div id="contact-empty" class="muted">Loading…</div>
+        <div class="table-wrap">
         <table id="contact-table" style="display:none">
           <thead>
             <tr><th>ID</th><th>Name</th><th>Phone</th><th>Message</th><th>Created</th><th>Actions</th></tr>
           </thead>
           <tbody id="contact-body"></tbody>
         </table>
+        </div>
+        <div id="contact-cards" class="cards"></div>
       </div>
       <div id="panel-testimonials" class="card" style="display:none">
         <h2 style="margin:0 0 12px;font-size:16px">Testimonials</h2>
-        <div style="display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px">
+        <button id="t-filters-toggle" class="filters-toggle" aria-expanded="false">Show filters</button>
+        <div id="t-filters" class="filters collapsed" aria-hidden="true">
           <input id="t-q" type="search" placeholder="Search name/message" style="padding:6px 8px;border:1px solid #e5e7eb;border-radius:6px;min-width:200px" />
           <select id="t-approved" style="padding:6px 8px;border:1px solid #e5e7eb;border-radius:6px">
             <option value="all">All</option>
@@ -84,12 +162,15 @@
           <button id="t-reset" style="padding:6px 10px;border-radius:6px;border:1px solid #e5e7eb;background:#fff;color:#111827">Reset</button>
         </div>
         <div id="testi-empty" class="muted">Loading…</div>
+        <div class="table-wrap">
         <table id="testi-table" style="display:none">
           <thead>
-            <tr><th>ID</th><th>Name</th><th>Message</th><th>Approved</th><th>Created</th><th>Actions</th></tr>
+            <tr><th>ID</th><th>Name</th><th>Message</th><th>Rating</th><th>Approved</th><th>Created</th><th>Actions</th></tr>
           </thead>
           <tbody id="testi-body"></tbody>
         </table>
+        </div>
+        <div id="testi-cards" class="cards"></div>
       </div>
     </div>
 
@@ -144,6 +225,17 @@
         return d.toISOString();
       }
 
+      // Render stars for rating (0-5)
+      function starify(n){
+        const v = Math.max(0, Math.min(5, Number(n)||0));
+        return '★★★★★☆☆☆☆☆'.slice(5 - v, 10 - v);
+      }
+      function starIcons(n){
+        const v = Math.max(0, Math.min(5, Number(n)||0));
+        const star = (filled)=>`<svg viewBox="0 0 20 20" fill="${filled?'#f59e0b':'#e5e7eb'}" xmlns="http://www.w3.org/2000/svg"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.802 2.036a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.802-2.036a1 1 0 00-1.175 0l-2.802 2.036c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>`;
+        return `<span class="stars">${Array.from({length:5},(_,i)=>star(i<v)).join('')}</span>`;
+      }
+
       // Load contact_forms with filters
       async function loadContacts(){
         try {
@@ -188,9 +280,40 @@
                 if (!Number.isFinite(id)) return;
                 if (!confirm('Delete this contact form?')) return;
                 const { error } = await supabase.from('contact_forms').delete().eq('id', id);
-                if (!error) await loadContacts();
+                if (error) { alert('Delete failed: ' + (error.message || 'Unknown error')); return; }
+                await loadContacts();
               });
             });
+            // Also render mobile cards
+            const ccards = document.getElementById('contact-cards');
+            if (ccards) {
+              ccards.innerHTML = contacts.map(c => `
+                <div class="mrow">
+                  <div class="top">
+                    <strong>${c.name||''}</strong>
+                    <div>
+                      <button data-act="del-contact" data-id="${c.id}" style="padding:6px 8px;border-radius:8px;border:1px solid #ef4444;background:#fff;color:#ef4444">Delete</button>
+                    </div>
+                  </div>
+                  <div>${(c.message||'').toString()}</div>
+                  <div class="meta">
+                    <span>${c.phone||''}</span>
+                    <span>${new Date(c.created_at).toLocaleString()}</span>
+                    <span>#${c.id}</span>
+                  </div>
+                </div>
+              `).join('');
+              ccards.querySelectorAll('button[data-act="del-contact"]')?.forEach(btn => {
+                btn.addEventListener('click', async (e) => {
+                  const id = Number(e.currentTarget.getAttribute('data-id'));
+                  if (!Number.isFinite(id)) return;
+                  if (!confirm('Delete this contact form?')) return;
+                  const { error } = await supabase.from('contact_forms').delete().eq('id', id);
+                  if (error) { alert('Delete failed: ' + (error.message || 'Unknown error')); return; }
+                  await loadContacts();
+                });
+              });
+            }
           }
         } catch (e) {
           document.getElementById('contact-empty').textContent = 'Failed to load contacts';
@@ -237,6 +360,7 @@
                 <td>${r.id}</td>
                 <td>${r.name||''}</td>
                 <td>${msg.slice(0,120)}</td>
+                <td>${starIcons(r.rating ?? r.stars ?? r.rate)}</td>
                 <td>${approved ? 'Yes' : 'No'}</td>
                 <td>${new Date(r.created_at).toLocaleString()}</td>
                 <td>
@@ -248,6 +372,34 @@
               </tr>
             `}).join('');
 
+            // Also render mobile cards
+            const cards = document.getElementById('testi-cards');
+            if (cards) {
+              cards.innerHTML = rows.map(r => {
+                const msg = (r.message ?? r.text ?? '').toString();
+                const approved = (typeof r.approved === 'boolean') ? r.approved : false;
+                return `
+                <div class="mrow">
+                  <div class="top">
+                    <strong>${r.name||''}</strong>
+                    <div>
+                      ${approved
+                        ? `<button data-act="unapprove" data-id="${r.id}" style="padding:6px 8px;border-radius:8px;border:1px solid #e5e7eb;background:#fff">Unapprove</button>`
+                        : `<button data-act="approve" data-id="${r.id}" style="padding:6px 8px;border-radius:8px;background:#10b981;color:#fff;border:0">Approve</button>`}
+                      <button data-act="delete" data-id="${r.id}" style="padding:6px 8px;border-radius:8px;border:1px solid #ef4444;background:#fff;color:#ef4444;margin-left:6px">Delete</button>
+                    </div>
+                  </div>
+                  <div>${msg}</div>
+                  <div class="meta">
+                    ${starIcons(r.rating ?? r.stars ?? r.rate)}
+                    <span>${approved ? 'Approved' : 'Unapproved'}</span>
+                    <span>${new Date(r.created_at).toLocaleString()}</span>
+                    <span>#${r.id}</span>
+                  </div>
+                </div>`;
+              }).join('');
+            }
+
             // Attach actions
             tbody.querySelectorAll('button[data-act]')?.forEach(btn => {
               btn.addEventListener('click', async (e) => {
@@ -256,7 +408,26 @@
                 if (act === 'delete') {
                   if (!confirm('Delete this testimonial?')) return;
                   const { error } = await supabase.from('testimonials').delete().eq('id', id);
-                  if (!error) await loadTestimonials();
+                  if (error) { alert('Delete failed: ' + (error.message || 'Unknown error')); return; }
+                  await loadTestimonials();
+                  return;
+                }
+                const approved = act === 'approve';
+                const { error } = await supabase.from('testimonials').update({ approved }).eq('id', id);
+                if (!error) await loadTestimonials();
+              });
+            });
+
+            // Attach actions for cards
+            document.getElementById('testi-cards')?.querySelectorAll('button[data-act]')?.forEach(btn => {
+              btn.addEventListener('click', async (e) => {
+                const id = Number(e.currentTarget.getAttribute('data-id'));
+                const act = e.currentTarget.getAttribute('data-act');
+                if (act === 'delete') {
+                  if (!confirm('Delete this testimonial?')) return;
+                  const { error } = await supabase.from('testimonials').delete().eq('id', id);
+                  if (error) { alert('Delete failed: ' + (error.message || 'Unknown error')); return; }
+                  await loadTestimonials();
                   return;
                 }
                 const approved = act === 'approve';

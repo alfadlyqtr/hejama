@@ -11,7 +11,7 @@ export default defineConfig({
       name: 'ad-rewrite',
       configureServer(server) {
         server.middlewares.use((req, _res, next) => {
-          if (req.url === '/ad') req.url = '/ad/';
+          if (req.url === '/ad' || req.url === '/ad/') req.url = '/ad/index.html';
           next();
         });
       },
