@@ -51,7 +51,7 @@
         <div id="contact-empty" class="muted">Loading…</div>
         <table id="contact-table" style="display:none">
           <thead>
-            <tr><th>ID</th><th>Name</th><th>Phone</th><th>Message</th><th>Created</th></tr>
+            <tr><th>ID</th><th>Name</th><th>Phone</th><th>Message</th><th>Created</th><th>Actions</th></tr>
           </thead>
           <tbody id="contact-body"></tbody>
         </table>
@@ -177,8 +177,20 @@
                 <td>${c.phone||''}</td>
                 <td>${(c.message||'').toString().slice(0,120)}</td>
                 <td>${new Date(c.created_at).toLocaleString()}</td>
+                <td>
+                  <button data-act="del-contact" data-id="${c.id}" style="padding:6px 8px;border-radius:6px;border:1px solid #ef4444;background:#fff;color:#ef4444">Delete</button>
+                </td>
               </tr>
             `).join('');
+            tbody.querySelectorAll('button[data-act="del-contact"]')?.forEach(btn => {
+              btn.addEventListener('click', async (e) => {
+                const id = Number(e.currentTarget.getAttribute('data-id'));
+                if (!Number.isFinite(id)) return;
+                if (!confirm('Delete this contact form?')) return;
+                const { error } = await supabase.from('contact_forms').delete().eq('id', id);
+                if (!error) await loadContacts();
+              });
+            });
           }
         } catch (e) {
           document.getElementById('contact-empty').textContent = 'Failed to load contacts';
@@ -231,6 +243,7 @@
                   ${approved
                     ? `<button data-act="unapprove" data-id="${r.id}" style="padding:6px 8px;border-radius:6px;border:1px solid #e5e7eb">Unapprove</button>`
                     : `<button data-act="approve" data-id="${r.id}" style="padding:6px 8px;border-radius:6px;background:#10b981;color:#fff;border:0">Approve</button>`}
+                  <button data-act="delete" data-id="${r.id}" style="margin-left:6px;padding:6px 8px;border-radius:6px;border:1px solid #ef4444;background:#fff;color:#ef4444">Delete</button>
                 </td>
               </tr>
             `}).join('');
@@ -240,6 +253,12 @@
               btn.addEventListener('click', async (e) => {
                 const id = Number(e.currentTarget.getAttribute('data-id'));
                 const act = e.currentTarget.getAttribute('data-act');
+                if (act === 'delete') {
+                  if (!confirm('Delete this testimonial?')) return;
+                  const { error } = await supabase.from('testimonials').delete().eq('id', id);
+                  if (!error) await loadTestimonials();
+                  return;
+                }
                 const approved = act === 'approve';
                 const { error } = await supabase.from('testimonials').update({ approved }).eq('id', id);
                 if (!error) await loadTestimonials();
