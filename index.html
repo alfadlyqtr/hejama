@@ -72,11 +72,78 @@
       })();
     </script>
 
+    <!-- Lightweight Arabic localization for Testimonials UI -->
+    <script>
+      (function(){
+        function isArabic(){
+          const qs = new URLSearchParams(location.search);
+          if (qs.get('lang') === 'ar') return true;
+          const html = document.documentElement;
+          return html.lang === 'ar' || html.dir === 'rtl';
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+          if (!isArabic()) return;
+          // force page dir/lang for better shaping
+          document.documentElement.lang = 'ar';
+          document.documentElement.dir = 'rtl';
+
+          // Section heading & badge
+          const badge = document.querySelector('#testimonials-section [data-i18n="testimonials.badge"]');
+          if (badge) badge.textContent = 'آراء العملاء';
+          const title = document.querySelector('#testimonials-section [data-i18n="testimonials.title"]');
+          if (title) title.textContent = 'رعاية خبيرة يمكنك الوثوق بها';
+          const subtitle = document.querySelector('#testimonials-section [data-i18n="testimonials.subtitle"]');
+          if (subtitle) subtitle.textContent = 'استمع إلى تجارب عملائنا المميزين';
+
+          // Open modal button
+          const openBtn = document.getElementById('open-testimonial');
+          if (openBtn){
+            const span = openBtn.querySelector('span');
+            if (span) span.textContent = 'شارك تجربتك';
+          }
+
+          // Modal content
+          const twrap = document.getElementById('tform-wrap');
+          if (twrap) twrap.dir = 'rtl';
+          const mtitle = document.querySelector('#tform-wrap h3');
+          if (mtitle) mtitle.textContent = 'شارك تجربتك';
+          const nameInput = document.getElementById('tname');
+          if (nameInput) nameInput.placeholder = 'اسمك';
+          const textInput = document.getElementById('ttext');
+          if (textInput) textInput.placeholder = 'اكتب تجربتك';
+          const submitBtn = document.querySelector('#tform button[type="submit"] span');
+          if (submitBtn) submitBtn.textContent = 'إرسال التقييم';
+          const thanks = document.getElementById('tthanks');
+          if (thanks) thanks.textContent = 'شكراً لك! تم إرسال التقييم للمراجعة.';
+
+          // Prev/Next
+          const prev = document.querySelector('[data-i18n="testimonials.prev"]');
+          if (prev) prev.textContent = 'السابق';
+          const next = document.querySelector('[data-i18n="testimonials.next"]');
+          if (next) next.textContent = 'التالي';
+
+          // Rating options stay with stars; optionally add Arabic label prefix
+          const ratingSel = document.getElementById('trating');
+          if (ratingSel){
+            Array.from(ratingSel.options).forEach(opt => {
+              const n = Number(opt.value||'');
+              if (n>=1 && n<=5){
+                const stars = '★★★★★☆☆☆☆☆'.slice(5-n,10-n);
+                opt.textContent = `${stars} (${n})`;
+              }
+            });
+          }
+        });
+      })();
+    </script>
+
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
 
     <!-- Base Styles: App background and safe-area handling -->
     <style>
+      /* Always hide the overlay stars; use the dropdown stars only */
+      #trating-stars{ display:none !important; }
       :root {
         color-scheme: light;
         --safe-top: env(safe-area-inset-top);
@@ -380,13 +447,17 @@
                   <form id="tform" class="grid grid-cols-1 gap-3">
                     <div class="grid grid-cols-1 gap-2 sm:grid-cols-3">
                       <input id="tname" type="text" placeholder="Your name" class="w-full rounded-xl border-2 border-pink-200 ring-1 ring-pink-100 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-pink-400 placeholder:text-gray-400 transition" />
-                      <select id="trating" class="w-full rounded-xl border-2 border-pink-200 ring-1 ring-pink-100 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-pink-400 transition">
-                        <option value="5">★★★★★ (5)</option>
-                        <option value="4">★★★★☆ (4)</option>
-                        <option value="3">★★★☆☆ (3)</option>
-                        <option value="2">★★☆☆☆ (2)</option>
-                        <option value="1">★☆☆☆☆ (1)</option>
-                      </select>
+                      <div class="relative">
+                        <select id="trating" class="w-full rounded-xl border-2 border-pink-200 ring-1 ring-pink-100 bg-white pr-20 pl-3 py-2 focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-pink-400 transition" style="color:#d97706;padding-right:5rem">
+                        <option value="5">(5) ★★★★★</option>
+                        <option value="4">(4) ★★★★☆</option>
+                        <option value="3">(3) ★★★☆☆</option>
+                        <option value="2">(2) ★★☆☆☆</option>
+                        <option value="1">(1) ★☆☆☆☆</option>
+                        </select>
+                        <span id="trating-stars" class="pointer-events-none absolute inset-y-0 right-3 flex items-center"></span>
+                      </div>
+                      <input id="tname" type="text" placeholder="Your name" class="hidden" aria-hidden="true" />
                     </div>
                     <textarea id="ttext" rows="3" placeholder="Share your experience" class="w-full rounded-xl border-2 border-pink-200 ring-1 ring-pink-100 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-pink-400 placeholder:text-gray-400 transition"></textarea>
                     <div class="flex items-center gap-3">
@@ -713,6 +784,20 @@
           const tName = document.getElementById('tname');
           const tRating = document.getElementById('trating');
           const tText = document.getElementById('ttext');
+          const tStars = document.getElementById('trating-stars');
+
+          function starIcons(n){
+            const v = Math.max(0, Math.min(5, Number(n)||0));
+            const star = (filled)=>`<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="${filled?'#ffd700':'none'}" stroke="${filled?'#ffd700':'#e5e7eb'}" stroke-width="1.5" stroke-linejoin="round" style="width:18px;height:18px;margin-left:6px"> <path d="M11.48 3.499c.26-.79 1.41-.79 1.67 0l1.6 4.86c.1.29.36.5.67.53l5.1.38c.86.06 1.2 1.14.55 1.67l-3.94 3.18c-.25.2-.36.52-.29.83l1.18 4.93c.19.82-.7 1.47-1.42 1.02l-4.34-2.72a.9.9 0 0 0-.95 0l-4.34 2.72c-.72.45-1.6-.2-1.42-1.02l1.18-4.93a.9.9 0 0 0-.29-.83L2.98 10.94c-.65-.53-.31-1.61.55-1.67l5.1-.38c.31-.03.57-.24.67-.53l1.6-4.86z"/></svg>`;
+            return Array.from({length:5},(_,i)=>star(i<v)).join('');
+          }
+
+          function renderRatingOverlay(){
+            if (!tStars || !tRating) return;
+            tStars.innerHTML = starIcons(tRating.value || 5);
+          }
+          renderRatingOverlay();
+          tRating?.addEventListener('change', renderRatingOverlay);
           const tThanks = document.getElementById('tthanks');
           const openBtn = document.getElementById('open-testimonial');
           const wrap = document.getElementById('tform-wrap');
@@ -729,24 +814,34 @@
             wrap.addEventListener('click', function(e){ if (e.target === wrap) closeModal(); });
             document.addEventListener('keydown', function onEsc(e){ if (e.key === 'Escape') closeModal(); });
           }
-          tForm.addEventListener('submit', async function(e){
+          tForm.addEventListener('submit', async function submitTestimonial(e){
             e.preventDefault();
             const payload = {
+              formName: 'testimonial',
               name: (tName?.value || '').trim(),
               rating: (tRating?.value || '').trim(),
               text: (tText?.value || '').trim()
             };
-            if (!payload.text) { showToast('Please write your testimonial.', false); return; }
+            if (!payload.text) {
+              showToast((document.documentElement.lang === 'ar' || document.documentElement.dir === 'rtl') ? 'من فضلك اكتب تقييمك.' : 'Please write your testimonial.', false);
+              return;
+            }
             try {
               await addTestimonial(payload);
-              showToast('Thank you for your review!', true);
+              showToast((document.documentElement.lang === 'ar' || document.documentElement.dir === 'rtl') ? 'شكراً لك على تقييمك!' : 'Thank you for your review!', true);
               // clear fields
               tName && (tName.value = '');
               tRating && (tRating.value = '5');
               tText && (tText.value = '');
-              if (tThanks) { tThanks.classList.remove('hidden'); setTimeout(()=> tThanks.classList.add('hidden'), 3000); }
+              renderRatingOverlay();
+              // close modal if available
+              if (typeof window.openTestimonialModal === 'function') {
+                // close via our existing close helper if present
+                const modal = document.getElementById('tmodal');
+                if (modal) modal.classList.add('hidden');
+              }
             } catch (err) {
-              showToast('Sorry, failed to submit review. Please try again.', false);
+              showToast((document.documentElement.lang === 'ar' || document.documentElement.dir === 'rtl') ? 'Sorry, failed to submit review. Please try again.' : 'Sorry, failed to submit review. Please try again.', false);
             }
           });
         }

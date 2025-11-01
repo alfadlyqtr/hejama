@@ -174,8 +174,8 @@
             <form id="contact-form" class="rounded-3xl card p-5 bg-gradient-to-br from-white/90 via-violet-50/70 to-teal-50/70 border-2 border-white/70 ring-1 ring-white/60 shadow-lift">
               <div class="flex items-center gap-2 mb-3"><i data-lucide="inbox" class="w-5 h-5 text-turquoise"></i><h3 class="font-bold text-turquoise" data-i18n="contact.form.title">Contact form</h3></div>
               <div class="grid grid-cols-1 gap-3">
-                <input id="cf-name" type="text" class="w-full rounded-2xl border-2 border-violet-200 ring-1 ring-violet-100 bg-white px-4 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.95)] focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-violet-400 placeholder:text-gray-400 transition" data-i18n-attr="placeholder" data-i18n-key="contact.form.name.ph" placeholder="Your name" />
-                <input id="cf-phone" type="tel" class="w-full rounded-2xl border-2 border-violet-200 ring-1 ring-violet-100 bg-white px-4 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.95)] focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-violet-400 placeholder:text-gray-400 transition num-ltr" data-i18n-attr="placeholder" data-i18n-key="contact.form.phone.ph" placeholder="(+974)" />
+                <input id="cf-name" type="text" required class="w-full rounded-2xl border-2 border-violet-200 ring-1 ring-violet-100 bg-white px-4 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.95)] focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-violet-400 placeholder:text-gray-400 transition" data-i18n-attr="placeholder" data-i18n-key="contact.form.name.ph" placeholder="Your name" />
+                <input id="cf-phone" type="tel" required inputmode="tel" class="w-full rounded-2xl border-2 border-violet-200 ring-1 ring-violet-100 bg-white px-4 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.95)] focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-violet-400 placeholder:text-gray-400 transition num-ltr" data-i18n-attr="placeholder" data-i18n-key="contact.form.phone.ph" placeholder="(+974)" />
                 <textarea id="cf-message" rows="4" class="w-full rounded-2xl border-2 border-violet-200 ring-1 ring-violet-100 bg-white px-4 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.95)] focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-violet-400 placeholder:text-gray-400 transition" data-i18n-attr="placeholder" data-i18n-key="contact.form.message.ph" placeholder="How can we help?"></textarea>
                 <div class="flex items-center gap-3 mt-2">
                   <button type="submit" class="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-br from-violet-600 via-purple-600 to-violet-700 text-white font-bold px-6 py-3 transition-all duration-300 transform hover:scale-105 hover:-translate-y-1 active:scale-100 overflow-hidden cta-3d">
@@ -299,6 +299,8 @@
               phone: (phoneEl?.value || '').trim(),
               message: (msgEl?.value || '').trim()
             };
+            if (!payload.name) { showToast('Name is required.', false); nameEl?.focus(); return; }
+            if (!payload.phone) { showToast('Phone is required.', false); phoneEl?.focus(); return; }
             try {
               await postJSON('', payload);
               if (thanks) {

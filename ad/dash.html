@@ -65,7 +65,8 @@
       .mrow:active{transform:scale(.995)}
       .mrow .top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
       .mrow .meta{display:flex;flex-wrap:wrap;gap:10px;color:#6b7280;font-size:12px}
-      .stars svg{width:16px;height:16px;margin-right:2px}
+      .stars{color:#b45309}
+      .stars svg{width:18px;height:18px;margin-right:2px;vertical-align:-3px}
       @media (max-width: 640px){
         header{flex-direction:column;align-items:flex-start;gap:8px}
         .wrap{padding:12px}
@@ -232,7 +233,10 @@
       }
       function starIcons(n){
         const v = Math.max(0, Math.min(5, Number(n)||0));
-        const star = (filled)=>`<svg viewBox="0 0 20 20" fill="${filled?'#f59e0b':'#e5e7eb'}" xmlns="http://www.w3.org/2000/svg"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.802 2.036a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.802-2.036a1 1 0 00-1.175 0l-2.802 2.036c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>`;
+        const star = (filled)=>`
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="${filled?'currentColor':'none'}" stroke="${filled?'currentColor':'#e5e7eb'}" stroke-width="1.5" stroke-linejoin="round">
+            <path d="M11.48 3.499c.26-.79 1.41-.79 1.67 0l1.6 4.86c.1.29.36.5.67.53l5.1.38c.86.06 1.2 1.14.55 1.67l-3.94 3.18c-.25.2-.36.52-.29.83l1.18 4.93c.19.82-.7 1.47-1.42 1.02l-4.34-2.72a.9.9 0 0 0-.95 0l-4.34 2.72c-.72.45-1.6-.2-1.42-1.02l1.18-4.93a.9.9 0 0 0-.29-.83L2.98 10.94c-.65-.53-.31-1.61.55-1.67l5.1-.38c.31-.03.57-.24.67-.53l1.6-4.86z"/>
+          </svg>`;
         return `<span class="stars">${Array.from({length:5},(_,i)=>star(i<v)).join('')}</span>`;
       }
 
