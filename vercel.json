@@ -2,12 +2,15 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
+    { "source": "/ad/index.html", "destination": "/ad", "permanent": false },
     { "source": "/services/index.html", "destination": "/services", "permanent": false },
     { "source": "/team/index.html", "destination": "/team", "permanent": false },
     { "source": "/about/index.html", "destination": "/about", "permanent": false },
     { "source": "/contact/index.html", "destination": "/contact", "permanent": false }
   ],
   "rewrites": [
+    { "source": "/ad", "destination": "/ad/index.html" },
+    { "source": "/ad/", "destination": "/ad/index.html" },
     { "source": "/services", "destination": "/services/index.html" },
     { "source": "/team", "destination": "/team/index.html" },
     { "source": "/about", "destination": "/about/index.html" },
