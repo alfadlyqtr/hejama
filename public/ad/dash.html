@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard</title>
+    <style>
+      body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;margin:0;background:#f6f7fb}
+      header{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:#111827;color:#fff}
+      .wrap{padding:20px}
+      .card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;box-shadow:0 10px 20px rgba(0,0,0,.04);padding:16px;margin-bottom:16px}
+      h1{font-size:18px;margin:0}
+      button{padding:8px 10px;background:#ef4444;color:#fff;border:0;border-radius:8px;font-weight:600;cursor:pointer}
+      table{width:100%;border-collapse:collapse}
+      th,td{padding:8px;border-bottom:1px solid #e5e7eb;text-align:left;font-size:14px}
+      .muted{color:#6b7280;font-size:13px}
+    </style>
+  </head>
+  <body>
+    <header>
+      <div style="display:flex;align-items:center;gap:10px">
+        <img src="/uploads/logo.png" alt="logo" style="width:32px;height:32px;border-radius:6px;object-fit:cover" />
+        <h1 style="margin:0">Admin Dashboard</h1>
+      </div>
+      <div>
+        <span id="who" class="muted"></span>
+        <button id="logout">Sign out</button>
+      </div>
+    </header>
+    <div class="wrap">
+      <div class="card" style="margin-bottom:12px">
+        <div style="display:flex;gap:8px">
+          <button id="tab-contacts" class="tab-btn" style="padding:8px 10px;border-radius:8px;border:1px solid #e5e7eb;background:#111827;color:#fff">Contacts</button>
+          <button id="tab-testimonials" class="tab-btn" style="padding:8px 10px;border-radius:8px;border:1px solid #e5e7eb;background:#fff;color:#111827">Testimonials</button>
+        </div>
+      </div>
+
+      <div id="panel-contacts" class="card">
+        <h2 style="margin:0 0 12px;font-size:16px">Contact Forms</h2>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px">
+          <input id="c-q" type="search" placeholder="Search name/phone/message" style="padding:6px 8px;border:1px solid #e5e7eb;border-radius:6px;min-width:200px" />
+          <input id="c-from" type="date" style="padding:6px 8px;border:1px solid #e5e7eb;border-radius:6px" />
+          <input id="c-to" type="date" style="padding:6px 8px;border:1px solid #e5e7eb;border-radius:6px" />
+          <select id="c-sort" style="padding:6px 8px;border:1px solid #e5e7eb;border-radius:6px">
+            <option value="latest">Latest first</option>
+            <option value="oldest">Oldest first</option>
+          </select>
+          <button id="c-apply" style="padding:6px 10px;border-radius:6px;border:1px solid #e5e7eb;background:#fff;color:#111827">Apply</button>
+          <button id="c-reset" style="padding:6px 10px;border-radius:6px;border:1px solid #e5e7eb;background:#fff;color:#111827">Reset</button>
+        </div>
+        <div id="contact-empty" class="muted">Loading…</div>
+        <table id="contact-table" style="display:none">
+          <thead>
+            <tr><th>ID</th><th>Name</th><th>Phone</th><th>Message</th><th>Created</th></tr>
+          </thead>
+          <tbody id="contact-body"></tbody>
+        </table>
+      </div>
+      <div id="panel-testimonials" class="card" style="display:none">
+        <h2 style="margin:0 0 12px;font-size:16px">Testimonials</h2>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px">
+          <input id="t-q" type="search" placeholder="Search name/message" style="padding:6px 8px;border:1px solid #e5e7eb;border-radius:6px;min-width:200px" />
+          <select id="t-approved" style="padding:6px 8px;border:1px solid #e5e7eb;border-radius:6px">
+            <option value="all">All</option>
+            <option value="yes">Approved</option>
+            <option value="no">Unapproved</option>
+          </select>
+          <select id="t-minrating" style="padding:6px 8px;border:1px solid #e5e7eb;border-radius:6px">
+            <option value="">Min rating</option>
+            <option>1</option>
+            <option>2</option>
+            <option>3</option>
+            <option>4</option>
+            <option>5</option>
+          </select>
+          <input id="t-from" type="date" style="padding:6px 8px;border:1px solid #e5e7eb;border-radius:6px" />
+          <input id="t-to" type="date" style="padding:6px 8px;border:1px solid #e5e7eb;border-radius:6px" />
+          <select id="t-sort" style="padding:6px 8px;border:1px solid #e5e7eb;border-radius:6px">
+            <option value="latest">Latest first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="rating">Highest rating</option>
+          </select>
+          <button id="t-apply" style="padding:6px 10px;border-radius:6px;border:1px solid #e5e7eb;background:#fff;color:#111827">Apply</button>
+          <button id="t-reset" style="padding:6px 10px;border-radius:6px;border:1px solid #e5e7eb;background:#fff;color:#111827">Reset</button>
+        </div>
+        <div id="testi-empty" class="muted">Loading…</div>
+        <table id="testi-table" style="display:none">
+          <thead>
+            <tr><th>ID</th><th>Name</th><th>Message</th><th>Approved</th><th>Created</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="testi-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <script type="module">
+      import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+      const SUPABASE_URL = 'https://tpcjpbbfctlybywekhfq.supabase.co';
+      const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRwY2pwYmJmY3RseWJ5d2VraGZxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjE4NTE5MzUsImV4cCI6MjA3NzQyNzkzNX0.axXQ6aSmSV3PyoCnme0JaG4t2prDB8Lc00MYROAHn1o';
+
+      const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+      // Guard: redirect to /ad if not logged in
+      const { data: { user }, error } = await supabase.auth.getUser();
+      if (error || !user) {
+        window.location.href = '/ad/';
+      }
+
+      // Show who is logged in
+      document.getElementById('who').textContent = user?.email || '';
+
+      // Logout
+      document.getElementById('logout').addEventListener('click', async () => {
+        await supabase.auth.signOut();
+        window.location.href = '/ad/';
+      });
+
+      // Tab switching
+      const tabContacts = document.getElementById('tab-contacts');
+      const tabTestimonials = document.getElementById('tab-testimonials');
+      const panelContacts = document.getElementById('panel-contacts');
+      const panelTestimonials = document.getElementById('panel-testimonials');
+      function selectTab(which){
+        const active = which === 'contacts';
+        panelContacts.style.display = active ? '' : 'none';
+        panelTestimonials.style.display = active ? 'none' : '';
+        tabContacts.style.background = active ? '#111827' : '#fff';
+        tabContacts.style.color = active ? '#fff' : '#111827';
+        tabTestimonials.style.background = active ? '#fff' : '#111827';
+        tabTestimonials.style.color = active ? '#111827' : '#fff';
+        try { localStorage.setItem('ad_active_tab', which); } catch(_) {}
+      }
+      tabContacts.addEventListener('click', ()=> selectTab('contacts'));
+      tabTestimonials.addEventListener('click', ()=> selectTab('testimonials'));
+      const savedTab = (function(){ try { return localStorage.getItem('ad_active_tab') || 'contacts'; } catch(_) { return 'contacts'; } })();
+      selectTab(savedTab === 'testimonials' ? 'testimonials' : 'contacts');
+
+      // Helpers
+      function toEndOfDayISO(dateStr){
+        if (!dateStr) return undefined;
+        const d = new Date(dateStr);
+        d.setHours(23,59,59,999);
+        return d.toISOString();
+      }
+
+      // Load contact_forms with filters
+      async function loadContacts(){
+        try {
+          const q = (document.getElementById('c-q')?.value || '').trim();
+          const from = (document.getElementById('c-from')?.value || '').trim();
+          const to = (document.getElementById('c-to')?.value || '').trim();
+          const sort = (document.getElementById('c-sort')?.value || 'latest');
+
+          let req = supabase.from('contact_forms').select('id,name,phone,message,created_at');
+          if (from) req = req.gte('created_at', new Date(from).toISOString());
+          if (to) req = req.lte('created_at', toEndOfDayISO(to));
+          if (q) req = req.or(`name.ilike.%${q}%,phone.ilike.%${q}%,message.ilike.%${q}%`);
+          req = req.order('created_at', { ascending: sort === 'oldest' });
+
+          const { data: contacts, error: cErr } = await req;
+          if (cErr) throw cErr;
+          const empty = document.getElementById('contact-empty');
+          const table = document.getElementById('contact-table');
+          const tbody = document.getElementById('contact-body');
+          if (!contacts || contacts.length === 0) {
+            empty.textContent = 'No contact forms';
+            table.style.display = 'none';
+            tbody.innerHTML = '';
+          } else {
+            empty.style.display = 'none';
+            table.style.display = '';
+            tbody.innerHTML = contacts.map(c => `
+              <tr>
+                <td>${c.id}</td>
+                <td>${c.name||''}</td>
+                <td>${c.phone||''}</td>
+                <td>${(c.message||'').toString().slice(0,120)}</td>
+                <td>${new Date(c.created_at).toLocaleString()}</td>
+              </tr>
+            `).join('');
+          }
+        } catch (e) {
+          document.getElementById('contact-empty').textContent = 'Failed to load contacts';
+        }
+      }
+
+      // Load testimonials (function so we can refresh in-place)
+      async function loadTestimonials(){
+        try {
+          const q = (document.getElementById('t-q')?.value || '').trim();
+          const appr = (document.getElementById('t-approved')?.value || 'all');
+          const minRating = (document.getElementById('t-minrating')?.value || '').trim();
+          const from = (document.getElementById('t-from')?.value || '').trim();
+          const to = (document.getElementById('t-to')?.value || '').trim();
+          const sort = (document.getElementById('t-sort')?.value || 'latest');
+
+          let req = supabase.from('testimonials').select('*');
+          if (appr === 'yes') req = req.eq('approved', true);
+          if (appr === 'no') req = req.eq('approved', false);
+          if (from) req = req.gte('created_at', new Date(from).toISOString());
+          if (to) req = req.lte('created_at', toEndOfDayISO(to));
+          if (q) req = req.or(`name.ilike.%${q}%,message.ilike.%${q}%,text.ilike.%${q}%`);
+          if (minRating) req = req.gte('rating', Number(minRating));
+          if (sort === 'rating') req = req.order('rating', { ascending: false, nullsFirst: false });
+          else req = req.order('created_at', { ascending: sort === 'oldest' });
+
+          const { data: rows, error: tErr } = await req;
+          if (tErr) throw tErr;
+          const empty = document.getElementById('testi-empty');
+          const table = document.getElementById('testi-table');
+          const tbody = document.getElementById('testi-body');
+          if (!rows || rows.length === 0) {
+            empty.textContent = 'No testimonials';
+            table.style.display = 'none';
+            tbody.innerHTML = '';
+          } else {
+            empty.style.display = 'none';
+            table.style.display = '';
+            tbody.innerHTML = rows.map(r => {
+              const msg = (r.message ?? r.text ?? '').toString();
+              const approved = (typeof r.approved === 'boolean') ? r.approved : false;
+              return `
+              <tr>
+                <td>${r.id}</td>
+                <td>${r.name||''}</td>
+                <td>${msg.slice(0,120)}</td>
+                <td>${approved ? 'Yes' : 'No'}</td>
+                <td>${new Date(r.created_at).toLocaleString()}</td>
+                <td>
+                  ${approved
+                    ? `<button data-act="unapprove" data-id="${r.id}" style="padding:6px 8px;border-radius:6px;border:1px solid #e5e7eb">Unapprove</button>`
+                    : `<button data-act="approve" data-id="${r.id}" style="padding:6px 8px;border-radius:6px;background:#10b981;color:#fff;border:0">Approve</button>`}
+                </td>
+              </tr>
+            `}).join('');
+
+            // Attach actions
+            tbody.querySelectorAll('button[data-act]')?.forEach(btn => {
+              btn.addEventListener('click', async (e) => {
+                const id = Number(e.currentTarget.getAttribute('data-id'));
+                const act = e.currentTarget.getAttribute('data-act');
+                const approved = act === 'approve';
+                const { error } = await supabase.from('testimonials').update({ approved }).eq('id', id);
+                if (!error) await loadTestimonials();
+              });
+            });
+          }
+        } catch (e) {
+          document.getElementById('testi-empty').textContent = 'Failed to load testimonials';
+        }
+      }
+
+      // Filter handlers
+      function debounce(fn, ms=300){ let t; return (...args)=>{ clearTimeout(t); t=setTimeout(()=>fn(...args), ms); }; }
+      document.getElementById('c-apply')?.addEventListener('click', loadContacts);
+      document.getElementById('c-reset')?.addEventListener('click', ()=>{
+        ['c-q','c-from','c-to'].forEach(id=>{ const el=document.getElementById(id); if(el) el.value=''; });
+        const s=document.getElementById('c-sort'); if(s) s.value='latest';
+        loadContacts();
+      });
+      // Auto-apply on change/input
+      ['c-q','c-from','c-to','c-sort'].forEach(id=>{
+        const el = document.getElementById(id);
+        if (!el) return;
+        const handler = id==='c-q' ? debounce(loadContacts, 350) : loadContacts;
+        el.addEventListener(id==='c-q' ? 'input' : 'change', handler);
+      });
+      document.getElementById('t-apply')?.addEventListener('click', loadTestimonials);
+      document.getElementById('t-reset')?.addEventListener('click', ()=>{
+        ['t-q','t-from','t-to','t-minrating'].forEach(id=>{ const el=document.getElementById(id); if(el) el.value=''; });
+        const a=document.getElementById('t-approved'); if(a) a.value='all';
+        const s=document.getElementById('t-sort'); if(s) s.value='latest';
+        loadTestimonials();
+      });
+      // Auto-apply on change/input
+      ['t-q','t-from','t-to','t-minrating','t-approved','t-sort'].forEach(id=>{
+        const el = document.getElementById(id);
+        if (!el) return;
+        const handler = id==='t-q' ? debounce(loadTestimonials, 350) : loadTestimonials;
+        el.addEventListener(id==='t-q' ? 'input' : 'change', handler);
+      });
+
+      await loadContacts();
+      await loadTestimonials();
+    </script>
+  </body>
+</html>
