@@ -471,7 +471,8 @@
                       </div>
                       <input id="tname" type="text" placeholder="Your name" class="hidden" aria-hidden="true" />
                     </div>
-                    <textarea id="ttext" rows="3" placeholder="Share your experience" class="w-full rounded-xl border-2 border-pink-200 ring-1 ring-pink-100 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-pink-400 placeholder:text-gray-400 transition"></textarea>
+                    <textarea id="ttext" rows="3" placeholder="Share your experience" maxlength="500" class="w-full rounded-xl border-2 border-pink-200 ring-1 ring-pink-100 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-pink-400 placeholder:text-gray-400 transition"></textarea>
+                    <div class="mt-1 text-xs text-gray-500"><span id="tcount">0</span>/500</div>
                     <div class="flex items-center gap-3">
                       <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-pink-500 to-rose-600 text-white px-5 py-2.5 text-sm font-bold transition-all duration-300 transform hover:scale-105 hover:shadow-2xl active:scale-95" style="box-shadow: 0 6px 20px rgba(236,72,153,0.4);">
                         <i data-lucide="send" class="w-4 h-4"></i>
@@ -863,20 +864,80 @@
           const grid = document.getElementById('testimonials-grid');
           if (!grid) return;
           try{
-            grid.innerHTML = '';
-            const items = await fetchApprovedTestimonials(24);
-            for (const t of items){
-              const card = document.createElement('div');
-              card.className = 'rounded-3xl border-2 border-pink-100 bg-white p-5 shadow';
-              card.innerHTML = `
-                <div class="flex items-center justify-between mb-2">
-                  <div class="font-semibold text-gray-900">${(t.name||'Anonymous')}</div>
-                  <div class="text-amber-500 text-sm">${'★'.repeat(t.rating||5)}${'☆'.repeat(Math.max(0,5-(t.rating||5)))}</div>
-                </div>
-                <p class="text-gray-700">${(t.text||t.message||'')}</p>
-              `;
-              grid.appendChild(card);
+            const items = await fetchApprovedTestimonials(48);
+            // Save to state for paging
+            window.__t_items = Array.isArray(items) ? items : [];
+            if (!Number.isFinite(window.__t_idx)) window.__t_idx = 0;
+            function perPage(){ return window.matchMedia('(min-width: 768px)').matches ? 2 : 1; }
+            function renderPage(){
+              const pp = perPage();
+              const arr = window.__t_items || [];
+              if (arr.length === 0){ grid.innerHTML = ''; return; }
+              // Clamp index to range
+              if (!Number.isFinite(window.__t_idx)) window.__t_idx = 0;
+              if (window.__t_idx >= arr.length) window.__t_idx = 0;
+              if (window.__t_idx < 0) window.__t_idx = Math.max(0, arr.length - pp);
+              grid.innerHTML = '';
+              for (let i = 0; i < pp; i++){
+                const t = arr[(window.__t_idx + i) % arr.length];
+                if (!t) break;
+                const card = document.createElement('div');
+                card.className = 'rounded-3xl border-2 border-pink-100 bg-white p-5 shadow';
+                const rtl = (document.documentElement.dir||'').toLowerCase()==='rtl';
+                const msg = (t.text||t.message||'');
+                const moreLbl = rtl ? 'عرض المزيد' : 'Show more';
+                const lessLbl = rtl ? 'عرض أقل' : 'Show less';
+                const needsToggle = (msg || '').toString().length > 160;
+                card.innerHTML = `
+                  <div class="flex items-center justify-between mb-2">
+                    <div class="font-semibold text-gray-900">${(t.name||'Anonymous')}</div>
+                    <div class="text-amber-500 text-sm">${'★'.repeat(t.rating||5)}${'☆'.repeat(Math.max(0,5-(t.rating||5)))}</div>
+                  </div>
+                  <p class="tmsg text-gray-700" data-expanded="0" style="overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;">${msg}</p>
+                  ${needsToggle ? `<button type="button" class="tmore mt-2 text-xs font-semibold text-violet-700 hover:text-violet-800">${moreLbl}</button>` : ''}
+                `;
+                grid.appendChild(card);
+                // Toggle logic
+                const btn = card.querySelector('.tmore');
+                const msgEl = card.querySelector('.tmsg');
+                if (btn && msgEl){
+                  btn.addEventListener('click', function(){
+                    const expanded = msgEl.getAttribute('data-expanded') === '1';
+                    if (expanded){
+                      msgEl.style.overflow = 'hidden';
+                      msgEl.style.display = '-webkit-box';
+                      msgEl.style.webkitBoxOrient = 'vertical';
+                      msgEl.style.webkitLineClamp = '3';
+                      msgEl.setAttribute('data-expanded','0');
+                      btn.textContent = moreLbl;
+                    } else {
+                      msgEl.style.overflow = 'visible';
+                      msgEl.style.display = 'block';
+                      msgEl.style.webkitLineClamp = 'unset';
+                      msgEl.setAttribute('data-expanded','1');
+                      btn.textContent = lessLbl;
+                    }
+                  });
+                }
+              }
             }
+            // Bind controls (override any previous handlers safely)
+            const prevBtn = document.getElementById('tprev');
+            const nextBtn = document.getElementById('tnext');
+            prevBtn?.addEventListener('click', function(){
+              const pp = window.matchMedia('(min-width: 768px)').matches ? 2 : 1;
+              window.__t_idx = (window.__t_idx - pp + (window.__t_items?.length||0)) % (window.__t_items?.length||1);
+              renderPage();
+            });
+            nextBtn?.addEventListener('click', function(){
+              const pp = window.matchMedia('(min-width: 768px)').matches ? 2 : 1;
+              window.__t_idx = ((window.__t_idx + pp) % (window.__t_items?.length||1));
+              renderPage();
+            });
+            // Re-render on resize or language change (to localize labels)
+            window.addEventListener('resize', renderPage);
+            window.addEventListener('langchange', renderPage);
+            renderPage();
           } catch(e){ /* ignore */ }
         }
 

@@ -50,7 +50,8 @@
                 </div>
                 <input id="tname" type="text" placeholder="Your name" class="hidden" aria-hidden="true" />
               </div>
-              <textarea id="ttext" rows="3" placeholder="Share your experience" class="w-full rounded-xl border-2 border-pink-200 ring-1 ring-pink-100 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-pink-400 placeholder:text-gray-400 transition"></textarea>
+              <textarea id="ttext" rows="3" placeholder="Share your experience" maxlength="500" class="w-full rounded-xl border-2 border-pink-200 ring-1 ring-pink-100 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-pink-400 placeholder:text-gray-400 transition"></textarea>
+              <div class="mt-1 text-xs text-gray-500"><span id="tcount">0</span>/500</div>
               <div class="flex items-center gap-3">
                 <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-pink-500 to-rose-600 text-white px-5 py-2.5 text-sm font-bold transition-all duration-300 transform hover:scale-105 hover:shadow-2xl active:scale-95" style="box-shadow: 0 6px 20px rgba(236,72,153,0.4);">
                   <i data-lucide="send" class="w-4 h-4"></i>
