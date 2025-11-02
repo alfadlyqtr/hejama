@@ -109,7 +109,7 @@
   "contact.hero.title": "اتصل بنا",
   "contact.hero.subtitle": "يسعدنا تواصلكم. للحجز أو الاستفسار نرد بسرعة.",
   "contact.cards.call.title": "اتصل بنا",
-  "contact.cards.call.desc": "متاحون خلال ساعات العمل.",
+  "contact.cards.call.desc": "متاحون من 9 صباحاً حتى 9 مساء",
   "contact.cards.whatsapp.title": "واتساب",
   "contact.cards.whatsapp.desc": "أسرع وسيلة للتواصل.",
   "contact.cards.whatsapp.btn": "تواصل عبر واتساب",
@@ -126,7 +126,7 @@
   "contact.form.submit": "أرسل الرسالة"
   ,
   "contact.hours.title": "ساعات العمل",
-  "contact.hours.weekdays": "الأحد إلى الخميس",
+  "contact.hours.weekdays": "من السبت إلى الخميس",
   "contact.hours.morning": "9:00 ص – 1:00 م",
   "contact.hours.evening": "5:00 م – 8:00 م",
   "contact.hours.notes.title": "مواعيد خاصة",
