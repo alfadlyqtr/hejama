@@ -75,6 +75,9 @@
     <script src="/the top.js"></script>
     <!-- Bottom nav -->
     <script src="/buttom nav.js"></script>
+    <!-- Site-wide i18n helpers (updates bottom nav, etc.) -->
+    <script src="/icons.js"></script>
+    <script src="/i18n.js"></script>
 
     <!-- Lightweight Arabic localization for the form/page -->
     <script>
@@ -92,6 +95,8 @@
           // Force dir/lang when Arabic
           document.documentElement.lang = 'ar';
           document.documentElement.dir = 'rtl';
+          const pageTitle = document.querySelector('main h1'); if (pageTitle) pageTitle.textContent = 'شارك تجربتك';
+          const sub = document.querySelector('main h1 + p'); if (sub) sub.textContent = 'نقدّر رأيك. تساعدنا تجربتك في مساعدة الآخرين.';
           const h3 = document.querySelector('#tform-wrap h3'); if (h3) h3.textContent = 'شارك تجربتك';
           const name = document.getElementById('tname'); if (name) name.placeholder = 'اسمك';
           const text = document.getElementById('ttext'); if (text) text.placeholder = 'اكتب تجربتك';
@@ -104,6 +109,8 @@
         function applyEN(){
           document.documentElement.lang = 'en';
           document.documentElement.dir = 'ltr';
+          const pageTitle = document.querySelector('main h1'); if (pageTitle) pageTitle.textContent = 'Share your experience';
+          const sub = document.querySelector('main h1 + p'); if (sub) sub.textContent = 'We value your feedback. Your testimonial helps others.';
           const h3 = document.querySelector('#tform-wrap h3'); if (h3) h3.textContent = 'Share your experience';
           const name = document.getElementById('tname'); if (name) name.placeholder = 'Your name';
           const text = document.getElementById('ttext'); if (text) text.placeholder = 'Share your experience';
