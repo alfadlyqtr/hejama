@@ -78,6 +78,10 @@
         function isArabic(){
           const qs = new URLSearchParams(location.search);
           if (qs.get('lang') === 'ar') return true;
+          try {
+            const pref = (window.currentLang || localStorage.getItem('lang') || '').toLowerCase();
+            if (pref.startsWith('ar')) return true;
+          } catch(_) {}
           const html = document.documentElement;
           return html.lang === 'ar' || html.dir === 'rtl';
         }
@@ -129,9 +133,17 @@
               const n = Number(opt.value||'');
               if (n>=1 && n<=5){
                 const stars = '★★★★★☆☆☆☆☆'.slice(5-n,10-n);
-                opt.textContent = `${stars} (${n})`;
+                opt.textContent = `(${n}) ${stars}`;
               }
             });
+          }
+        });
+        // Keep button synced on runtime language changes
+        window.addEventListener('langchange', () => {
+          const openBtn = document.getElementById('open-testimonial');
+          if (openBtn){
+            const span = openBtn.querySelector('span');
+            if (span) span.textContent = isArabic() ? 'شارك تجربتك' : 'Share your experience';
           }
         });
       })();
@@ -435,7 +447,7 @@
               <p class="text-slate-600 mb-6" data-i18n="testimonials.subtitle">Hear from our satisfied clients</p>
               <button id="open-testimonial" type="button" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-pink-500 to-rose-600 text-white px-5 py-2.5 text-sm font-bold transition-all duration-300 transform hover:scale-105 hover:shadow-2xl active:scale-95" style="box-shadow: 0 6px 20px rgba(236,72,153,0.4);">
                 <i data-lucide="message-square-plus" class="w-4 h-4"></i>
-                <span>Share your experience</span>
+                <span>شارك تجربتك</span>
               </button>
               <!-- Modal overlay -->
               <div id="tform-wrap" class="hidden fixed inset-0 z-[9999] bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
@@ -448,7 +460,7 @@
                     <div class="grid grid-cols-1 gap-2 sm:grid-cols-3">
                       <input id="tname" type="text" placeholder="Your name" class="w-full rounded-xl border-2 border-pink-200 ring-1 ring-pink-100 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-pink-400 placeholder:text-gray-400 transition" />
                       <div class="relative">
-                        <select id="trating" class="w-full rounded-xl border-2 border-pink-200 ring-1 ring-pink-100 bg-white pr-20 pl-3 py-2 focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-pink-400 transition" style="color:#d97706;padding-right:5rem">
+                        <select id="trating" class="w-full rounded-xl border-2 border-pink-200 ring-1 ring-pink-100 bg-white pr-6 pl-3 py-2 focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-pink-400 transition" style="color:#d97706;padding-right:.75rem">
                         <option value="5">(5) ★★★★★</option>
                         <option value="4">(4) ★★★★☆</option>
                         <option value="3">(3) ★★★☆☆</option>

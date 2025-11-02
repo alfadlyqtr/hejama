@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full" translate="no">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Leave a Testimonial</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter','system-ui','ui-sans-serif','Segoe UI','Roboto','Helvetica Neue','Arial','Noto Sans'] } } } };
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+    <style>
+      html, body { height:100%; overflow-x:hidden; }
+      body{ background: linear-gradient(135deg, #fafafa 0%, #f0f9ff 100%); -webkit-tap-highlight-color: transparent; padding-top: 6.5rem; padding-bottom: 5.5rem; }
+      /* Hide overlay stars (we render stars inside select text) */
+      #trating-stars{ display:none !important; }
+    </style>
+  </head>
+  <body class="h-full font-sans text-gray-800 antialiased selection:bg-teal-100 selection:text-gray-900">
+    <!-- App frame -->
+    <div class="min-h-full w-full flex justify-center">
+      <main class="relative w-full max-w-md sm:max-w-lg md:max-w-4xl lg:max-w-5xl bg-white shadow md:rounded-3xl md:my-8 overflow-clip" style="padding-top:var(--safe-top);padding-bottom:var(--safe-bottom)">
+
+        <!-- Simple section title (optional) -->
+        <section class="px-5 py-10">
+          <div class="max-w-2xl mx-auto text-center">
+            <h1 class="text-2xl font-extrabold">Share your experience</h1>
+            <p class="text-slate-600 mt-1">We value your feedback. Your testimonial helps others.</p>
+          </div>
+        </section>
+
+        <!-- Modal overlay (same structure as homepage) -->
+        <div id="tform-wrap" class="fixed inset-0 z-[9999] bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
+          <div class="w-full max-w-xl rounded-2xl bg-white border-2 border-pink-100 ring-1 ring-white/60 p-4 shadow-2xl">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-bold text-gray-900">Share your experience</h3>
+              <button id="tclose" type="button" class="rounded-lg p-1.5 hover:bg-gray-100"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <form id="tform" class="grid grid-cols-1 gap-3">
+              <div class="grid grid-cols-1 gap-2 sm:grid-cols-3">
+                <input id="tname" type="text" placeholder="Your name" class="w-full rounded-xl border-2 border-pink-200 ring-1 ring-pink-100 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-pink-400 placeholder:text-gray-400 transition" />
+                <div class="relative">
+                  <select id="trating" class="w-full rounded-xl border-2 border-pink-200 ring-1 ring-pink-100 bg-white pr-6 pl-3 py-2 focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-pink-400 transition" style="color:#d97706;padding-right:.75rem">
+                    <option value="5">(5) ★★★★★</option>
+                    <option value="4">(4) ★★★★☆</option>
+                    <option value="3">(3) ★★★☆☆</option>
+                    <option value="2">(2) ★★☆☆☆</option>
+                    <option value="1">(1) ★☆☆☆☆</option>
+                  </select>
+                  <span id="trating-stars" class="pointer-events-none absolute inset-y-0 right-3 flex items-center"></span>
+                </div>
+                <input id="tname" type="text" placeholder="Your name" class="hidden" aria-hidden="true" />
+              </div>
+              <textarea id="ttext" rows="3" placeholder="Share your experience" class="w-full rounded-xl border-2 border-pink-200 ring-1 ring-pink-100 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-pink-400 placeholder:text-gray-400 transition"></textarea>
+              <div class="flex items-center gap-3">
+                <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-pink-500 to-rose-600 text-white px-5 py-2.5 text-sm font-bold transition-all duration-300 transform hover:scale-105 hover:shadow-2xl active:scale-95" style="box-shadow: 0 6px 20px rgba(236,72,153,0.4);">
+                  <i data-lucide="send" class="w-4 h-4"></i>
+                  <span>Submit Testimonial</span>
+                </button>
+                <span id="tthanks" class="text-sm text-green-700 hidden">Thank you! Submitted for approval.</span>
+              </div>
+            </form>
+          </div>
+        </div>
+
+      </main>
+    </div>
+
+    <!-- Top header (logo + language) -->
+    <script src="/the top.js"></script>
+    <!-- Bottom nav -->
+    <script src="/buttom nav.js"></script>
+
+    <!-- Lightweight Arabic localization for the form/page -->
+    <script>
+      (function(){
+        function isArabic(){
+          try {
+            const pref = (window.currentLang || localStorage.getItem('lang') || '').toLowerCase();
+            if (pref.startsWith('ar')) return true;
+          } catch(_) {}
+          const qs = new URLSearchParams(location.search);
+          if (qs.get('lang') === 'ar') return true;
+          const html = document.documentElement; return html.lang === 'ar' || html.dir === 'rtl';
+        }
+        function applyAR(){
+          // Force dir/lang when Arabic
+          document.documentElement.lang = 'ar';
+          document.documentElement.dir = 'rtl';
+          const h3 = document.querySelector('#tform-wrap h3'); if (h3) h3.textContent = 'شارك تجربتك';
+          const name = document.getElementById('tname'); if (name) name.placeholder = 'اسمك';
+          const text = document.getElementById('ttext'); if (text) text.placeholder = 'اكتب تجربتك';
+          const submit = document.querySelector('#tform button[type="submit"] span'); if (submit) submit.textContent = 'إرسال التقييم';
+          const thanks = document.getElementById('tthanks'); if (thanks) thanks.textContent = 'شكراً لك! تم إرسال التقييم للمراجعة.';
+          const sel = document.getElementById('trating'); if (sel){
+            Array.from(sel.options).forEach(opt=>{ const n=Number(opt.value||''); if(n>=1&&n<=5){ const stars='★★★★★☆☆☆☆☆'.slice(5-n,10-n); opt.textContent = `(${n}) ${stars}`; } });
+          }
+        }
+        function applyEN(){
+          document.documentElement.lang = 'en';
+          document.documentElement.dir = 'ltr';
+          const h3 = document.querySelector('#tform-wrap h3'); if (h3) h3.textContent = 'Share your experience';
+          const name = document.getElementById('tname'); if (name) name.placeholder = 'Your name';
+          const text = document.getElementById('ttext'); if (text) text.placeholder = 'Share your experience';
+          const submit = document.querySelector('#tform button[type="submit"] span'); if (submit) submit.textContent = 'Submit Testimonial';
+          const thanks = document.getElementById('tthanks'); if (thanks) thanks.textContent = 'Thank you! Submitted for approval.';
+          const sel = document.getElementById('trating'); if (sel){
+            Array.from(sel.options).forEach(opt=>{ const n=Number(opt.value||''); if(n>=1&&n<=5){ const stars='★★★★★☆☆☆☆☆'.slice(5-n,10-n); opt.textContent = `(${n}) ${stars}`; } });
+          }
+        }
+        function syncLang(){ isArabic() ? applyAR() : applyEN(); }
+        document.addEventListener('DOMContentLoaded', syncLang);
+        window.addEventListener('langchange', syncLang);
+      })();
+    </script>
+
+    <!-- Submit logic: Supabase (same as homepage testimonial) -->
+    <script type="module">
+      import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.4';
+      const SUPABASE_URL = 'https://tpcjpbbfctlybywekhfq.supabase.co';
+      const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRwY2pwYmJmY3RseWJ5d2VraGZxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjE4NTE5MzUsImV4cCI6MjA3NzQyNzkzNX0.axXQ6aSmSV3PyoCnme0JaG4t2prDB8Lc00MYROAHn1o';
+      const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+      function showToast(msg, ok = true) {
+        try {
+          const el = document.createElement('div');
+          el.textContent = msg;
+          el.style.position = 'fixed'; el.style.left = '50%'; el.style.top = '16px'; el.style.transform = 'translateX(-50%)'; el.style.zIndex = '2147483647';
+          el.style.padding = '10px 14px'; el.style.borderRadius = '12px'; el.style.fontWeight = '700'; el.style.fontSize = '14px';
+          el.style.color = ok ? '#065f46' : '#7f1d1d'; el.style.background = ok ? '#d1fae5' : '#fee2e2'; el.style.border = ok ? '1px solid #a7f3d0' : '1px solid #fecaca';
+          el.style.boxShadow = '0 8px 22px rgba(0,0,0,.15)'; document.body.appendChild(el); setTimeout(()=>{ el.remove(); }, 2400);
+        } catch(_) { try { alert(msg); } catch(_){} }
+      }
+
+      async function addTestimonial(payload){
+        const ratingNum = Number(payload.rating);
+        const { error } = await supabase.from('testimonials').insert([{ name: payload.name, rating: ratingNum, text: payload.text, approved: false }]);
+        if (error) throw error;
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        if (window.lucide?.createIcons) window.lucide.createIcons();
+        const tForm = document.getElementById('tform');
+        const tName = document.getElementById('tname');
+        const tRating = document.getElementById('trating');
+        const tText = document.getElementById('ttext');
+        const tThanks = document.getElementById('tthanks');
+        const wrap = document.getElementById('tform-wrap');
+        const tclose = document.getElementById('tclose');
+
+        // Auto-open modal and focus
+        setTimeout(()=>{ try { tName?.focus(); } catch(_){} }, 60);
+        tclose?.addEventListener('click', ()=>{ wrap?.classList.add('hidden'); });
+        wrap?.addEventListener('click', (e)=>{ if (e.target === wrap) wrap.classList.add('hidden'); });
+        document.addEventListener('keydown', (e)=>{ if (e.key === 'Escape') wrap?.classList.add('hidden'); });
+
+        tForm?.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const payload = { name: (tName?.value||'').trim(), rating: (tRating?.value||'').trim(), text: (tText?.value||'').trim() };
+          if (!payload.text) { showToast((document.documentElement.lang==='ar'||document.documentElement.dir==='rtl')?'من فضلك اكتب تقييمك.':'Please write your testimonial.', false); return; }
+          try {
+            await addTestimonial(payload);
+            // Thanks
+            if (tThanks) { tThanks.classList.remove('hidden'); }
+            showToast((document.documentElement.lang==='ar'||document.documentElement.dir==='rtl')?'شكراً لك على تقييمك!':'Thank you for your review!', true);
+            // Redirect to homepage after 2.5s
+            setTimeout(()=>{ window.location.href = 'https://hijama.qa'; }, 2500);
+          } catch (err) {
+            showToast((document.documentElement.lang==='ar'||document.documentElement.dir==='rtl')?'حدث خطأ، حاول مرة أخرى.':'Sorry, failed to submit. Please try again.', false);
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

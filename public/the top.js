@@ -47,7 +47,7 @@
   const left = document.createElement('div');
   left.className = 'mh-left';
   const logoLink = document.createElement('a');
-  logoLink.href = '/landing.html#home';
+  logoLink.href = 'https://hijama.qa';
   logoLink.className = 'mh-logo-link';
   logoLink.setAttribute('aria-label','Go to Home');
   const badge = document.createElement('div');
