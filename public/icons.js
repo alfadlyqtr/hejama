@@ -13,8 +13,9 @@
     if (attrs && attrs.height){
       var h = parseInt(String(attrs.height), 10); if (!isNaN(h)) img.setAttribute('height', String(h + 8)); else img.setAttribute('height', attrs.height);
     }
-    // Ensure it behaves like an inline icon
-    var extra = ' inline-block object-contain align-middle';
+    // Ensure it behaves like an inline icon. If caller already specifies object-fit or full sizing, don't override it.
+    var hasObjectFit = className && /\bobject-(contain|cover|fill|scale-down|none)\b/.test(className);
+    var extra = ' inline-block align-middle' + (hasObjectFit ? '' : ' object-contain');
     if (className){
       var bumped = className
         .replace(/\bw-8\b/g, 'w-10')
