@@ -893,20 +893,26 @@
                 const msg = (t.text||t.message||'');
                 const moreLbl = rtl ? 'عرض المزيد' : 'Show more';
                 const lessLbl = rtl ? 'عرض أقل' : 'Show less';
-                const needsToggle = (msg || '').toString().length > 160;
                 card.innerHTML = `
                   <div class="flex items-center justify-between mb-2">
                     <div class="font-semibold text-gray-900">${(t.name||'Anonymous')}</div>
                     <div class="text-amber-500 text-sm">${'★'.repeat(t.rating||5)}${'☆'.repeat(Math.max(0,5-(t.rating||5)))}</div>
                   </div>
                   <p class="tmsg text-gray-700" data-expanded="0" style="overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;">${msg}</p>
-                  ${needsToggle ? `<button type="button" class="tmore mt-2 text-xs font-semibold text-violet-700 hover:text-violet-800">${moreLbl}</button>` : ''}
+                  <button type="button" class="tmore hidden mt-2 text-xs font-semibold text-violet-700 hover:text-violet-800">${moreLbl}</button>
                 `;
                 grid.appendChild(card);
                 // Toggle logic
                 const btn = card.querySelector('.tmore');
                 const msgEl = card.querySelector('.tmsg');
                 if (btn && msgEl){
+                  // After render: show button only if content actually overflows the 3-line clamp
+                  try{
+                    // Force a reflow before measurement
+                    void msgEl.offsetHeight;
+                    const isOverflowing = msgEl.scrollHeight > msgEl.clientHeight + 1; // tolerate rounding
+                    if (isOverflowing){ btn.classList.remove('hidden'); } else { btn.classList.add('hidden'); }
+                  }catch(_){ /* ignore */ }
                   btn.addEventListener('click', function(){
                     const expanded = msgEl.getAttribute('data-expanded') === '1';
                     if (expanded){
