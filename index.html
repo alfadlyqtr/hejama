@@ -239,6 +239,12 @@
       @media (max-width: 480px){
         #ig{ padding-top:.25rem !important; padding-bottom:.25rem !important; }
       }
+      /* Arabic typography adjustments for hero title */
+      html[dir='rtl'] h1[data-i18n="landing.hero.title"]{
+        line-height: 1.35 !important; /* increase vertical spacing */
+        word-spacing: .12em;          /* add space between words */
+        letter-spacing: .01em;        /* subtle tracking for readability */
+      }
     </style>
     
     <!-- Elevated shadows for requested elements -->
@@ -416,7 +422,7 @@
                 class="group relative rounded-3xl border-2 border-violet-100 overflow-hidden cursor-pointer transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl"
                 style="box-shadow: 0 10px 26px rgba(139,92,246,0.18);"
               >
-                <img src="/uploads/massage therapy.jpeg" alt="Massage Therapy" class="absolute inset-0 w-full h-full object-cover object-[50%_35%] transform group-hover:scale-105 transition-transform duration-700" />
+                <img src="/uploads/massage therapy1.jpg" alt="Massage Therapy" class="absolute inset-0 w-full h-full object-cover object-[50%_35%] transform group-hover:scale-105 transition-transform duration-700" />
                 <div class="absolute inset-0 bg-gradient-to-b from-black/20 via-black/10 to-white/5"></div>
                 <div class="relative z-10 p-5">
                   <div class="backdrop-blur-xl bg-white/0 border border-white/20 rounded-2xl p-4 shadow-[inset_0_1px_0_rgba(255,255,255,.50),0_2px_8px_rgba(0,0,0,.05)]">
@@ -436,7 +442,7 @@
 
         <!-- Trust & Team -->
         <section id="testimonials-section" class="px-5 py-16 bg-gradient-to-b from-white to-slate-50 relative overflow-hidden">
-          <div class="absolute top-1/2 left-0 w-96 h-96 bg-pink-200/20 rounded-full blur-3xl"></div>
+          <div class="absolute top-1/2 left-0 w-96 h-96 bg-pink-200/20 rounded-full blur-3xl pointer-events-none"></div>
           <div class="max-w-5xl mx-auto">
             <div class="text-center mb-10">
               <div class="inline-flex items-center gap-2 mb-3 px-4 py-2 rounded-full bg-pink-100 border border-pink-200 t-badge">

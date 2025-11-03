@@ -91,6 +91,8 @@
         #cupping .services-grid{ grid-template-columns: repeat(3, minmax(0,1fr)); }
         #therapies .tgrid{ grid-template-columns: repeat(3, minmax(0,1fr)); }
       }
+      html[dir='rtl'] .en{ display:none !important; }
+      html[dir='ltr'] .ar{ display:none !important; }
     </style>
 
     <!-- PWA manifest and service worker removed -->
@@ -190,7 +192,7 @@
               </div>
               <div class="group rounded-2xl glass card-teal p-5 shadow-glass hover:shadow-card transition card-tilt">
                 <div class="relative mb-3 rounded-xl overflow-hidden ring-1 ring-white/70">
-                  <img src="/uploads/dry cupping.jpeg" alt="Dry Cupping" class="w-full h-40 object-contain bg-white" loading="lazy">
+                  <img src="/uploads/dry cupping 2.jpeg" alt="Dry Cupping" class="w-full h-40 object-contain bg-white" loading="lazy">
                   <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/20 via-black/0 to-transparent"></div>
                 </div>
                 <div class="flex items-center gap-2"><i data-lucide="droplet" class="w-5 h-5 text-turquoise" aria-hidden="true"></i><h3 class="font-semibold text-turquoise" data-i18n="services.cupping.dry.title">Dry Cupping</h3></div>
@@ -223,7 +225,7 @@
 
               <div class="group rounded-2xl glass card-gold p-5 shadow-glass hover:shadow-card transition card-tilt">
                 <div class="relative mb-3 rounded-xl overflow-hidden ring-1 ring-white/70">
-                  <img src="/uploads/Magnetic Cupping.jpeg" alt="Magnetic Cupping" class="w-full h-40 object-contain bg-white" loading="lazy">
+                  <img src="/uploads/Magnetic Cupping1.jpg" alt="Magnetic Cupping" class="w-full h-40 object-contain bg-white" loading="lazy">
                   <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/20 via-black/0 to-transparent"></div>
                 </div>
                 <div class="flex items-center gap-2"><i data-lucide="magnet" class="w-5 h-5 text-gold" aria-hidden="true"></i><h3 class="font-semibold text-gold" data-i18n="services.cupping.magnetic.title">Magnetic Cupping</h3></div>
@@ -265,7 +267,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-3 2xl:grid-cols-3 auto-rows-auto gap-x-5 gap-y-6 tgrid">
               <div class="group rounded-2xl glass card-gold p-5 shadow-glass hover:shadow-card transition card-tilt">
                 <div class="relative mb-3 rounded-xl overflow-hidden ring-1 ring-white/70">
-                  <img src="/uploads/massage therapy.jpeg" alt="Massage Therapy" class="w-full h-40 object-contain bg-white" loading="lazy">
+                  <img src="/uploads/massage therapy1.jpg" alt="Massage Therapy" class="w-full h-40 object-contain bg-white" loading="lazy">
                   <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/20 via-black/0 to-transparent"></div>
                 </div>
                 <div class="flex items-center gap-2 rounded-md px-2 py-1"><i data-lucide="hand-heart" class="w-5 h-5 text-gold" aria-hidden="true"></i><h3 class="font-semibold text-gold" data-i18n="services.therapies.massage.title">Massage Therapy</h3></div>
@@ -275,7 +277,7 @@
               </div>
               <div class="group rounded-2xl glass card-teal p-5 shadow-glass hover:shadow-card transition card-tilt">
                 <div class="relative mb-3 rounded-xl overflow-hidden ring-1 ring-white/70">
-                  <img src="/uploads/dry needlig.jpg" alt="Dry Needling" class="w-full h-40 object-contain bg-white" loading="lazy">
+                  <img src="/uploads/Dry Needling1.jpg" alt="Dry Needling" class="w-full h-40 object-contain bg-white" loading="lazy">
                   <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/20 via-black/0 to-transparent"></div>
                 </div>
                 <div class="flex items-center gap-2 rounded-md px-2 py-1"><i data-lucide="syringe" class="w-5 h-5 text-turquoise" aria-hidden="true"></i><h3 class="font-semibold text-turquoise" data-i18n="services.therapies.needling.title">Dry Needling</h3></div>
@@ -293,12 +295,25 @@
               </div>
               <div class="group rounded-2xl glass card-teal p-5 shadow-glass hover:shadow-card transition card-tilt">
                 <div class="relative mb-3 rounded-xl overflow-hidden ring-1 ring-white/70">
-                  <img src="/uploads/massage-foot.jpg" alt="Foot Reflexology" class="w-full h-40 object-contain bg-white" loading="lazy">
+                  <img src="/uploads/Reflexology.jpg" alt="Foot Reflexology" class="w-full h-40 object-contain bg-white" loading="lazy">
                   <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/20 via-black/0 to-transparent"></div>
                 </div>
                 <div class="flex items-center gap-2 rounded-md px-2 py-1"><i data-lucide="footprints" class="w-5 h-5 text-turquoise" aria-hidden="true"></i><h3 class="font-semibold text-turquoise" data-i18n="services.therapies.reflex.title">Foot Reflexology</h3></div>
                 <p class="mt-2 text-sm text-gray-600" data-i18n="services.therapies.reflex.desc">Unlock your body's healing potential through our expert reflexology sessions. Our skilled practitioners apply precise pressure to key points on your feet, aiming to relieve tension, improve circulation, and restore holistic balance for profound relaxation and full-body wellness.</p>
                 <div class="details mt-3 text-sm text-gray-700"><ul class="list-disc pl-5 space-y-1"><li>Focus on reflex points mapped to the body</li><li>Deep relaxation benefit</li></ul></div>
+              </div>
+              <div class="group rounded-2xl glass card-gold p-5 shadow-glass hover:shadow-card transition card-tilt">
+                <div class="relative mb-3 rounded-xl overflow-hidden ring-1 ring-white/70">
+                  <img src="/uploads/colon massage.jpg" alt="Colon Massage" class="w-full h-40 object-contain bg-white" loading="lazy">
+                  <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/20 via-black/0 to-transparent"></div>
+                </div>
+                <div class="flex items-center gap-2 rounded-md px-2 py-1"><i data-lucide="activity" class="w-5 h-5 text-gold" aria-hidden="true"></i>
+                  <h3 class="font-semibold text-gold"><span class="en">Therapeutic Colon Massage</span><span class="ar">مساج القولون العلاجي</span></h3>
+                </div>
+                <p class="mt-2 text-sm text-gray-600">
+                  <span class="en">Experience a unique, targeted therapy designed to support digestive health from within. Our trained specialists use gentle, precise techniques on the abdomen to stimulate colon motility, relieve bloating, and improve elimination. This natural treatment helps flush toxins, ease internal tension, and restore digestive balance, leaving you feeling light and deeply comfortable.</span>
+                  <span class="ar">استعد لتجربة علاجية فريدة تهدف إلى تعزيز صحة الجهاز الهضمي من الداخل. يقوم أخصائيونا المدربون بتطبيق تقنيات دقيقة ولطيفة على منطقة البطن لتحفيز حركة القولون، تخفيف الانتفاخ، وتحسين عملية الإخراج. هذا العلاج الطبيعي يساعد على إزالة السموم، تقليل التوتر الداخلي، واستعادة التوازن الهضمي، مما يمنحك شعورًا بالخفة والراحة العميقة.</span>
+                </p>
               </div>
             </div>
           </div>
