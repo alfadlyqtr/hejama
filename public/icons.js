@@ -50,6 +50,10 @@
   function swapIcon(el){
     try{
       if (!el) return;
+      // Opt-out: do not replace if explicitly marked
+      if ((el.matches && el.matches('[data-no-swap], .no-icon-swap')) || (el.closest && el.closest('[data-no-swap], .no-icon-swap'))){
+        return;
+      }
       var cls = (el.getAttribute('class') || '').trim();
       var width = el.getAttribute('width');
       var height = el.getAttribute('height');
