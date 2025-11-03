@@ -1,6 +1,6 @@
 // Replace syringe icons with a provided image asset (china.jpg) sized like an icon
 (function(){
-  var ICON_SRC = '/uploads/china m.svg';
+  var ICON_SRC = '/uploads/need.jpg';
 
   function createImageIcon(className, attrs){
     var img = document.createElement('img');
@@ -60,8 +60,10 @@
 
   function replaceAll(root){
     root = root || document;
-    // Target both placeholders and already-rendered Lucide SVGs
-    var nodes = root.querySelectorAll('i[data-lucide="syringe"], svg.lucide-syringe, [data-lucide="needle"], [data-lucide="needle-cn"]');
+    // Target placeholders, rendered Lucide SVGs, and img-based syringe/needle icons
+    var nodes = root.querySelectorAll(
+      'i[data-lucide="syringe"], svg.lucide-syringe, img.lucide-syringe, [data-lucide="needle"], [data-lucide="needle-cn"], img[src*="china m.svg"], img[alt="needle"]'
+    );
     nodes.forEach(function(el){ swapIcon(el); });
   }
 
@@ -78,7 +80,7 @@
           if (m.type === 'childList'){
             m.addedNodes && m.addedNodes.forEach(function(n){
               if (n.nodeType !== 1) return;
-              if (n.matches && (n.matches('i[data-lucide="syringe"], svg.lucide-syringe, [data-lucide="needle"], [data-lucide="needle-cn"]'))){
+              if (n.matches && (n.matches('i[data-lucide="syringe"], svg.lucide-syringe, img.lucide-syringe, [data-lucide="needle"], [data-lucide="needle-cn"], img[src*="china m.svg"], img[alt="needle"]'))){
                 swapIcon(n);
               } else if (n.querySelectorAll){
                 replaceAll(n);
