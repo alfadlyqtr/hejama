@@ -44,7 +44,9 @@
       (function(){
         var host = location.hostname;
         if (host === 'localhost' || host === '127.0.0.1'){
-          fetch('/public/services/index.html', { cache: 'no-cache' })
+          // Vite serves files from /public at the root URL, so fetch /services/index.html
+          var url = '/services/index.html?t=' + Date.now();
+          fetch(url, { cache: 'no-cache' })
             .then(function(r){ return r.text(); })
             .then(function(html){ document.open(); document.write(html); document.close(); })
             .catch(function(){ /* fallback: keep current content */ });
@@ -161,7 +163,7 @@
                 <div class="flex items-center justify-between">
                   <div class="flex items-center gap-2 rounded-md px-2 py-1">
                     <i data-lucide="droplets" class="w-5 h-5 text-gold" aria-hidden="true"></i>
-                    <h3 class="font-semibold text-gold" data-i18n="services.cupping.wet.title">Wet Cupping (Hijama)</h3>
+                    <h3 class="font-semibold text-gold" data-i18n="services.cupping.wet.title">Wet Cupping</h3>
                   </div>
                   <span class="text-[11px] px-3 py-1 rounded-full bg-gradient-to-br from-amber-400 via-amber-500 to-amber-600 text-white font-semibold ring-1 ring-white/40 shadow-[0_10px_22px_rgba(245,158,11,0.38)] border border-amber-300/60" data-i18n="services.badge.popular"><span class="en">Popular</span><span class="ar">شائع</span></span>
                 </div>
