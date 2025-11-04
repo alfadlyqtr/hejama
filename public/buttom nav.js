@@ -4,7 +4,7 @@
   const MAX_W = 760;
   const LINKS = [
     { key: 'about', href: '/about.html', label: 'About', icon: 'info', i18nKey: 'nav.about' },
-    { key: 'services', href: '/services.html', label: 'Services', icon: 'sparkles', i18nKey: 'nav.services' },
+    { key: 'services', href: '/services/', label: 'Services', icon: 'sparkles', i18nKey: 'nav.services' },
     { key: 'home', href: '/', label: 'Home', icon: 'home', i18nKey: 'nav.home' },
     { key: 'team', href: '/team.html', label: 'Team', icon: 'users', i18nKey: 'nav.team' },
     { key: 'contact', href: '/contact.html', label: 'Contact', icon: 'phone', i18nKey: 'nav.contact' }
