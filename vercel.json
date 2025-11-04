@@ -1,5 +1,5 @@
 {
-  "cleanUrls": false,
+  "cleanUrls": true,
   "trailingSlash": false,
   "headers": [
     { "source": "/(.*)\\.js", "headers": [ { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" } ] },
@@ -17,14 +17,18 @@
   "rewrites": [
     { "source": "/ad", "destination": "/ad/index.html" },
     { "source": "/ad/", "destination": "/ad/index.html" },
-    { "source": "/services", "destination": "/services.html" },
-    { "source": "/services/", "destination": "/services.html" },
-    { "source": "/team", "destination": "/team.html" },
-    { "source": "/team/", "destination": "/team.html" },
-    { "source": "/about", "destination": "/about.html" },
-    { "source": "/about/", "destination": "/about.html" },
-    { "source": "/contact", "destination": "/contact.html" },
-    { "source": "/contact/", "destination": "/contact.html" },
+    { "source": "/services", "destination": "/services/index.html" },
+    { "source": "/services/", "destination": "/services/index.html" },
+    { "source": "/services.html", "destination": "/services/index.html" },
+    { "source": "/team", "destination": "/team/index.html" },
+    { "source": "/team/", "destination": "/team/index.html" },
+    { "source": "/team.html", "destination": "/team/index.html" },
+    { "source": "/about", "destination": "/about/index.html" },
+    { "source": "/about/", "destination": "/about/index.html" },
+    { "source": "/about.html", "destination": "/about/index.html" },
+    { "source": "/contact", "destination": "/contact/index.html" },
+    { "source": "/contact/", "destination": "/contact/index.html" },
+    { "source": "/contact.html", "destination": "/contact/index.html" },
     { "source": "/review", "destination": "/review.html" },
     { "source": "/review/", "destination": "/review.html" }
   ]
