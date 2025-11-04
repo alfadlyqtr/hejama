@@ -2,34 +2,14 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "headers": [
-    { "source": "/(.*)\\.js", "headers": [ { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" } ] },
-    { "source": "/(.*)\\.css", "headers": [ { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" } ] },
-    { "source": "/(.*)\\.html", "headers": [ { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" } ] },
-    { "source": "/(.*)\\.(png|jpg|jpeg|webp|gif|svg)", "headers": [ { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" } ] },
-    { "source": "/(.*)\\.(mp4|webm)", "headers": [ { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" } ] }
+    { "source": "/(.*)\\.(js|css|html|png|jpg|jpeg|webp|gif|svg|mp4|webm)", "headers": [ { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" } ] }
   ],
-  "redirects": [
-    { "source": "/ad/index.html", "destination": "/ad", "permanent": false },
-    { "source": "/team/index.html", "destination": "/team", "permanent": false },
-    { "source": "/about/index.html", "destination": "/about", "permanent": false },
-    { "source": "/contact/index.html", "destination": "/contact", "permanent": false }
-  ],
+  "redirects": [],
   "rewrites": [
-    { "source": "/ad", "destination": "/ad/index.html" },
-    { "source": "/ad/", "destination": "/ad/index.html" },
-    { "source": "/services", "destination": "/services/index.html" },
-    { "source": "/services/", "destination": "/services/index.html" },
-    { "source": "/services.html", "destination": "/services/index.html" },
-    { "source": "/team", "destination": "/team/index.html" },
-    { "source": "/team/", "destination": "/team/index.html" },
-    { "source": "/team.html", "destination": "/team/index.html" },
-    { "source": "/about", "destination": "/about/index.html" },
-    { "source": "/about/", "destination": "/about/index.html" },
-    { "source": "/about.html", "destination": "/about/index.html" },
-    { "source": "/contact", "destination": "/contact/index.html" },
-    { "source": "/contact/", "destination": "/contact/index.html" },
-    { "source": "/contact.html", "destination": "/contact/index.html" },
-    { "source": "/review", "destination": "/review.html" },
-    { "source": "/review/", "destination": "/review.html" }
+    { "source": "/services", "destination": "/services.html" },
+    { "source": "/about", "destination": "/about.html" },
+    { "source": "/team", "destination": "/team.html" },
+    { "source": "/contact", "destination": "/contact.html" },
+    { "source": "/review", "destination": "/review.html" }
   ]
 }
