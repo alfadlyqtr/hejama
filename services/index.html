@@ -1,6 +1,6 @@
 <!-- Dev copy of Services to support /services/ on localhost; canonical source remains public/services/index.html -->
 <!-- Removed redirect to avoid loop with cleanUrls; serving page content below -->
-<html lang="en" class="h-full" translate="no">
+<html lang="en" class="h-full" translate="no" dir="ltr">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -39,6 +39,18 @@
       }
     </script>
     <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <script>
+      // On localhost, always render the canonical production page to avoid drift
+      (function(){
+        var host = location.hostname;
+        if (host === 'localhost' || host === '127.0.0.1'){
+          fetch('/public/services/index.html', { cache: 'no-cache' })
+            .then(function(r){ return r.text(); })
+            .then(function(html){ document.open(); document.write(html); document.close(); })
+            .catch(function(){ /* fallback: keep current content */ });
+        }
+      })();
+    </script>
     <style>
       html, body { height:100%; transform:none !important; perspective:none !important; filter:none !important; overflow-x:hidden; }
       :root { --safe-top: env(safe-area-inset-top); --safe-bottom: env(safe-area-inset-bottom); }
