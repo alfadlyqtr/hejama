@@ -126,6 +126,11 @@
           const next = document.querySelector('[data-i18n="testimonials.next"]');
           if (next) next.textContent = 'التالي';
 
+          // Services: View all services buttons (top & bottom)
+          document.querySelectorAll('[data-i18n="services.viewAll"]').forEach(el => {
+            el.textContent = 'عرض كل الخدمات';
+          });
+
           // Rating options stay with stars; optionally add Arabic label prefix
           const ratingSel = document.getElementById('trating');
           if (ratingSel){
@@ -145,6 +150,11 @@
             const span = openBtn.querySelector('span');
             if (span) span.textContent = isArabic() ? 'شارك تجربتك' : 'Share your experience';
           }
+
+          // Update services view-all buttons dynamically on language change
+          document.querySelectorAll('[data-i18n="services.viewAll"]').forEach(el => {
+            el.textContent = isArabic() ? 'عرض كل الخدمات' : 'View all services';
+          });
         });
       })();
     </script>
@@ -293,22 +303,22 @@
         <!-- Hero: Full height feel on mobile -->
         <section class="hero relative flex items-center pt-20 md:pt-24">
           <div class="absolute inset-0">
-            <!-- Full-bleed background image (blended) -->
-            <img class="absolute inset-0 w-full h-full object-contain pointer-events-none" src="/uploads/logo.png" alt="hijama logo"
-              style="opacity:.50; mix-blend-mode:overlay; filter:saturate(1.1) contrast(1.05);" />
+            <!-- Full-bleed background image removed for clean white hero -->
+            <!-- (was blended logo image) -->
             
-            <div class="absolute -inset-px bg-gradient-to-br from-violet-100/40 via-white to-teal-100/40 rounded-[inherit]" style="border-radius: inherit;"></div>
+            <div class="absolute -inset-px bg-white rounded-[inherit]" style="border-radius: inherit;"></div>
             <!-- Brand tint overlay (soft) -->
-            <div class="absolute inset-0 pointer-events-none" style="mix-blend-mode: overlay; background: linear-gradient(135deg, rgba(139,92,246,0.08), rgba(20,184,166,0.08));"></div>
-            <div class="absolute top-20 left-10 w-72 h-72 bg-violet-300/20 rounded-full blur-3xl"></div>
-            <div class="absolute bottom-20 right-10 w-96 h-96 bg-teal-300/20 rounded-full blur-3xl"></div>
+            
+            <!-- Decorative color blobs removed for a pure white background in hero -->
             <!-- Bottom fade to blend hero into next section -->
             <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-b from-transparent via-white/85 to-white"></div>
           </div>
           <div class="relative z-10 w-full px-5 -mt-2 md:-mt-1">
             <!-- Inline logo image behind text -->
             <div class="pointer-events-none absolute inset-0 flex items-center justify-end pr-6 md:pr-16" aria-hidden="true" style="z-index:-1;">
-              <img class="w-80 h-80 md:w-96 md:h-96 object-contain opacity-50 transform -translate-y-3 md:-translate-y-6" src="/uploads/دقة عالية بدون خلفية .png" alt="hijama logo" />
+              <video class="w-80 h-80 md:w-96 md:h-96 object-contain opacity-100 transform -translate-y-3 md:-translate-y-6" autoplay muted loop playsinline>
+                <source src="/uploads/logo ani white 2.mp4" type="video/mp4" />
+              </video>
             </div>
             <div class="max-w-xl">
               <div class="inline-flex items-center gap-2 mb-3 px-4 py-2 rounded-full bg-white/80 backdrop-blur-sm border border-violet-200 shadow-lg hero-badge">
@@ -361,76 +371,86 @@
               <h2 class="text-3xl xs:text-4xl font-black text-gray-900 mb-3" style="background:linear-gradient(135deg, #8b5cf6 0%, #14b8a6 100%); -webkit-background-clip:text; background-clip:text; color:transparent;" data-i18n="landing.overview.title">Our Core Services</h2>
               <p class="text-slate-600 max-w-2xl mx-auto" data-i18n="landing.overview.subtitle">Expert treatments tailored to your wellness journey</p>
             </div>
+            <div class="mb-3 flex justify-end rtl:justify-start">
+              <a href="/services.html" id="view-services-top"
+                 class="z-20 inline-flex items-center gap-2 rounded-full px-4 py-2 text-base font-extrabold text-slate-900
+                        bg-white/40 backdrop-blur-md border border-white/50 ring-1 ring-white/60
+                        shadow-[0_10px_24px_rgba(139,92,246,0.25)] hover:shadow-[0_14px_32px_rgba(139,92,246,0.35)]
+                        hover:bg-white/55 transition-all duration-300">
+                <span class="relative" data-i18n="services.viewAll" style="background:linear-gradient(135deg, #8b5cf6 0%, #14b8a6 100%); -webkit-background-clip:text; background-clip:text; color:transparent;">View all services</span>
+                <i data-lucide="arrow-right" class="relative w-4 h-4 text-violet-700"></i>
+              </a>
+            </div>
 
             <div class="grid grid-cols-1 xs:grid-cols-2 md:grid-cols-4 gap-4 md:gap-5 services-grid">
               <!-- Card: Hijama (Photo Card) -->
               <div
-                class="group relative rounded-3xl border-2 border-violet-100 overflow-hidden cursor-pointer transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl"
+                class="group relative rounded-3xl border-2 border-violet-100 overflow-hidden cursor-pointer transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl h-[260px] md:h-[280px]"
                 style="box-shadow: 0 10px 26px rgba(139,92,246,0.18);"
               >
                 <img src="/uploads/cupping hero pic.jpg" alt="Hijama" class="absolute inset-0 w-full h-full object-cover object-[50%_60%] transform group-hover:scale-105 transition-transform duration-700" />
-                <div class="absolute inset-0 bg-gradient-to-b from-black/20 via-black/10 to-white/5"></div>
-                <div class="relative z-10 p-5">
-                  <div class="backdrop-blur-xl bg-white/0 border border-white/20 rounded-2xl p-4 shadow-[inset_0_1px_0_rgba(255,255,255,.50),0_2px_8px_rgba(0,0,0,.05)]">
+                <div class="absolute inset-0 bg-gradient-to-b from-black/10 via-black/5 to-transparent"></div>
+                <div class="relative z-10 h-full p-4 pb-1 md:p-5 md:pb-5 flex items-end">
+                  <div class="rounded-2xl p-3 md:p-4 bg-gradient-to-t from-black/35 via-black/12 to-transparent shadow-[inset_0_1px_0_rgba(255,255,255,.35),0_2px_8px_rgba(0,0,0,.05)]">
                     <div class="h-14 w-14 rounded-2xl bg-gradient-to-br from-violet-500 to-purple-600 flex items-center justify-center mb-3" style="box-shadow: 0 8px 20px rgba(139,92,246,0.35);">
                       <i data-lucide="droplets" class="w-7 h-7 text-white"></i>
                     </div>
-                    <div class="font-black text-sm xs:text-base md:text-lg text-gray-900 mb-1" data-i18n="landing.cards.hijama.title">Hijama (Cupping)</div>
-                    <p class="text-sm text-black leading-relaxed" data-i18n="landing.cards.hijama.desc">Traditional therapy to promote circulation and recovery.</p>
+                    <div class="font-black text-sm xs:text-base md:text-lg text-white mb-1 truncate" data-i18n="landing.cards.hijama.title">Hijama (Cupping)</div>
+                    <p class="text-sm text-white/90 leading-relaxed" data-i18n="landing.cards.hijama.desc">Traditional therapy to promote circulation and recovery.</p>
                   </div>
                 </div>
               </div>
 
               <!-- Card: Physiotherapy (Photo Card) -->
               <div
-                class="group relative rounded-3xl border-2 border-teal-100 overflow-hidden cursor-pointer transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl"
+                class="group relative rounded-3xl border-2 border-teal-100 overflow-hidden cursor-pointer transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl h-[260px] md:h-[280px]"
                 style="box-shadow: 0 10px 26px rgba(20,184,166,0.18);"
               >
                 <img src="/uploads/physiotherapy.jpeg" alt="Physiotherapy" class="absolute inset-0 w-full h-full object-cover object-[50%_30%] transform group-hover:scale-105 transition-transform duration-700" />
-                <div class="absolute inset-0 bg-gradient-to-b from-black/20 via-black/10 to-white/5"></div>
-                <div class="relative z-10 p-5">
-                  <div class="backdrop-blur-xl bg-white/0 border border-white/20 rounded-2xl p-4 shadow-[inset_0_1px_0_rgba(255,255,255,.50),0_2px_8px_rgba(0,0,0,.05)]">
+                <div class="absolute inset-0 bg-gradient-to-b from-black/10 via-black/5 to-transparent"></div>
+                <div class="relative z-10 h-full p-4 pb-1 md:p-5 md:pb-5 flex items-end">
+                  <div class="rounded-2xl p-3 md:p-4 bg-gradient-to-t from-black/35 via-black/12 to-transparent shadow-[inset_0_1px_0_rgba(255,255,255,.35),0_2px_8px_rgba(0,0,0,.05)]">
                     <div class="h-14 w-14 rounded-2xl bg-gradient-to-br from-teal-500 to-cyan-600 flex items-center justify-center mb-3" style="box-shadow: 0 8px 20px rgba(20,184,166,0.35);">
                       <i data-lucide="activity" class="w-7 h-7 text-white"></i>
                     </div>
-                    <div class="font-black text-sm xs:text-base md:text-lg text-gray-900 mb-1" data-i18n="landing.cards.physio.title">Physiotherapy</div>
-                    <p class="text-sm text-black leading-relaxed" data-i18n="landing.cards.physio.desc">Evidence-based care to restore movement and function.</p>
+                    <div class="font-black text-sm xs:text-base md:text-lg text-white mb-1 truncate" data-i18n="landing.cards.physio.title">Physiotherapy</div>
+                    <p class="text-sm text-white/90 leading-relaxed" data-i18n="landing.cards.physio.desc">Evidence-based care to restore movement and function.</p>
                   </div>
                 </div>
               </div>
 
               <!-- Card: Dry Needling (Photo Card) -->
               <div
-                class="group relative rounded-3xl border-2 border-gray-100 overflow-hidden cursor-pointer transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl"
+                class="group relative rounded-3xl border-2 border-gray-100 overflow-hidden cursor-pointer transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl h-[260px] md:h-[280px]"
                 style="box-shadow: 0 10px 26px rgba(0,0,0,0.16);"
               >
                 <img src="/uploads/dry needlig.jpg" alt="Dry Needling" class="absolute inset-0 w-full h-full object-cover object-[50%_40%] transform group-hover:scale-105 transition-transform duration-700" />
-                <div class="absolute inset-0 bg-gradient-to-b from-black/20 via-black/10 to-white/5"></div>
-                <div class="relative z-10 p-5">
-                  <div class="backdrop-blur-xl bg-white/0 border border-white/20 rounded-2xl p-4 shadow-[inset_0_1px_0_rgba(255,255,255,.50),0_2px_8px_rgba(0,0,0,.05)]">
+                <div class="absolute inset-0 bg-gradient-to-b from-black/10 via-black/5 to-transparent"></div>
+                <div class="relative z-10 h-full p-4 pb-2 md:p-5 md:pb-5 flex items-end">
+                  <div class="rounded-2xl p-3 md:p-4 bg-gradient-to-t from-black/40 via-black/15 to-transparent shadow-[inset_0_1px_0_rgba(255,255,255,.35),0_2px_8px_rgba(0,0,0,.05)]">
                     <div class="h-14 w-14 rounded-2xl flex items-center justify-center mb-3">
                       <img src="/uploads/wakti-ai-generated-1762184501145.webp" alt="needle" class="w-7 h-7 rounded-lg object-contain" aria-hidden="true" />
                     </div>
-                    <div class="font-black text-sm xs:text-base md:text-lg text-gray-900 mb-1" data-i18n="landing.cards.needling.title">Dry Needling</div>
-                    <p class="text-sm text-black leading-relaxed" data-i18n="landing.cards.needling.desc">Targeted relief for muscle tension and trigger points.</p>
+                    <div class="font-black text-sm xs:text-base md:text-lg text-white mb-1 truncate" data-i18n="landing.cards.needling.title">Dry Needling</div>
+                    <p class="text-sm text-white/90 leading-relaxed" data-i18n="landing.cards.needling.desc">Targeted relief for muscle tension and trigger points.</p>
                   </div>
                 </div>
               </div>
 
               <!-- Card: Massage Therapy (Photo Card) -->
               <div
-                class="group relative rounded-3xl border-2 border-violet-100 overflow-hidden cursor-pointer transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl"
+                class="group relative rounded-3xl border-2 border-violet-100 overflow-hidden cursor-pointer transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl h-[260px] md:h-[280px]"
                 style="box-shadow: 0 10px 26px rgba(139,92,246,0.18);"
               >
                 <img src="/uploads/massage therapy1.jpg" alt="Massage Therapy" class="absolute inset-0 w-full h-full object-cover object-[50%_35%] transform group-hover:scale-105 transition-transform duration-700" />
-                <div class="absolute inset-0 bg-gradient-to-b from-black/20 via-black/10 to-white/5"></div>
-                <div class="relative z-10 p-5">
-                  <div class="backdrop-blur-xl bg-white/0 border border-white/20 rounded-2xl p-4 shadow-[inset_0_1px_0_rgba(255,255,255,.50),0_2px_8px_rgba(0,0,0,.05)]">
+                <div class="absolute inset-0 bg-gradient-to-b from-black/10 via-black/5 to-transparent"></div>
+                <div class="relative z-10 h-full p-4 pb-2 md:p-5 md:pb-5 flex items-end">
+                  <div class="rounded-2xl p-3 md:p-4 bg-gradient-to-t from-black/40 via-black/15 to-transparent shadow-[inset_0_1px_0_rgba(255,255,255,.35),0_2px_8px_rgba(0,0,0,.05)]">
                     <div class="h-14 w-14 rounded-2xl bg-gradient-to-br from-violet-500 to-purple-600 flex items-center justify-center mb-3" style="box-shadow: 0 8px 20px rgba(139,92,246,0.35);">
                       <i data-lucide="hand-heart" class="w-7 h-7 text-white"></i>
                     </div>
-                    <div class="font-black text-sm xs:text-base md:text-lg text-gray-900 mb-1" data-i18n="landing.cards.massage.title">Massage Therapy</div>
-                    <p class="text-sm text-black leading-relaxed" data-i18n="landing.cards.massage.desc">Relaxation and recovery through therapeutic touch.</p>
+                    <div class="font-black text-sm xs:text-base md:text-lg text-white mb-1 truncate" data-i18n="landing.cards.massage.title">Massage Therapy</div>
+                    <p class="text-sm text-white/90 leading-relaxed" data-i18n="landing.cards.massage.desc">Relaxation and recovery through therapeutic touch.</p>
                   </div>
                 </div>
               </div>
@@ -494,24 +514,6 @@
             <div class="grid md:grid-cols-2 gap-6 md:gap-8" id="testimonials-grid">
               <!-- API Testimonials will be rendered here -->
             </div>
-
-            <div class="mt-6 flex items-center justify-center gap-3">
-              <button id="tprev" type="button" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-violet-500 to-purple-600 text-white px-6 py-2.5 text-sm font-bold transition-all duration-300 transform hover:scale-105 hover:shadow-xl active:scale-95" style="box-shadow: 0 6px 20px rgba(139,92,246,0.4);">
-                <i data-lucide="chevron-left" class="w-4 h-4"></i>
-                <span data-i18n="testimonials.prev">Prev</span>
-              </button>
-              <button id="tnext" type="button" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-violet-500 to-purple-600 text-white px-6 py-2.5 text-sm font-bold transition-all duration-300 transform hover:scale-105 hover:shadow-xl active:scale-95" style="box-shadow: 0 6px 20px rgba(139,92,246,0.4);">
-                <span data-i18n="testimonials.next">Next</span>
-                <i data-lucide="chevron-right" class="w-4 h-4"></i>
-              </button>
-            </div>
-          </div>
-        </section>
-
-        <!-- Instagram Feed -->
-        <section id="ig" class="px-5 py-16 bg-gradient-to-b from-slate-50 to-white relative overflow-hidden">
-          <div class="absolute top-1/2 right-0 w-96 h-96 bg-purple-200/20 rounded-full blur-3xl"></div>
-          <div class="max-w-5xl mx-auto relative z-10">
             <div class="text-center mb-8">
               <div class="inline-flex items-center gap-2 mb-3 px-4 py-2 rounded-full ig-badge" style="background:linear-gradient(90deg,rgba(245,133,41,0.1),rgba(221,42,123,0.1),rgba(129,52,175,0.1)); border:1px solid rgba(221,42,123,0.2);">
                 <i data-lucide="instagram" class="w-4 h-4" style="color:#dd2a7b;"></i>
