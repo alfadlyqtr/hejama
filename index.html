@@ -97,7 +97,7 @@
           const title = document.querySelector('#testimonials-section [data-i18n="testimonials.title"]');
           if (title) title.textContent = 'رعاية خبيرة يمكنك الوثوق بها';
           const subtitle = document.querySelector('#testimonials-section [data-i18n="testimonials.subtitle"]');
-          if (subtitle) subtitle.textContent = 'استمع إلى تجارب عملائنا المميزين';
+          if (subtitle) subtitle.textContent = 'اقرأ آراء عملائنا المميزين';
 
           // Open modal button
           const openBtn = document.getElementById('open-testimonial');
@@ -426,7 +426,7 @@
               >
                 <img src="/uploads/dry needlig.jpg" alt="Dry Needling" class="absolute inset-0 w-full h-full object-cover object-[50%_40%] transform group-hover:scale-105 transition-transform duration-700" />
                 <div class="absolute inset-0 bg-gradient-to-b from-black/10 via-black/5 to-transparent"></div>
-                <div class="relative z-10 h-full p-4 pb-2 md:p-5 md:pb-5 flex items-end">
+                <div class="relative z-10 h-full p-4 pb-1 md:p-5 md:pb-5 flex items-end">
                   <div class="rounded-2xl p-3 md:p-4 bg-gradient-to-t from-black/40 via-black/15 to-transparent shadow-[inset_0_1px_0_rgba(255,255,255,.35),0_2px_8px_rgba(0,0,0,.05)]">
                     <div class="h-14 w-14 rounded-2xl flex items-center justify-center mb-3">
                       <img src="/uploads/wakti-ai-generated-1762184501145.webp" alt="needle" class="w-7 h-7 rounded-lg object-contain" aria-hidden="true" />
@@ -444,7 +444,7 @@
               >
                 <img src="/uploads/massage therapy1.jpg" alt="Massage Therapy" class="absolute inset-0 w-full h-full object-cover object-[50%_35%] transform group-hover:scale-105 transition-transform duration-700" />
                 <div class="absolute inset-0 bg-gradient-to-b from-black/10 via-black/5 to-transparent"></div>
-                <div class="relative z-10 h-full p-4 pb-2 md:p-5 md:pb-5 flex items-end">
+                <div class="relative z-10 h-full p-4 pb-1 md:p-5 md:pb-5 flex items-end">
                   <div class="rounded-2xl p-3 md:p-4 bg-gradient-to-t from-black/40 via-black/15 to-transparent shadow-[inset_0_1px_0_rgba(255,255,255,.35),0_2px_8px_rgba(0,0,0,.05)]">
                     <div class="h-14 w-14 rounded-2xl bg-gradient-to-br from-violet-500 to-purple-600 flex items-center justify-center mb-3" style="box-shadow: 0 8px 20px rgba(139,92,246,0.35);">
                       <i data-lucide="hand-heart" class="w-7 h-7 text-white"></i>
@@ -470,7 +470,7 @@
                 <span class="text-sm font-semibold text-pink-700" data-i18n="testimonials.badge">Testimonials</span>
               </div>
               <h2 class="text-3xl xs:text-4xl font-black text-gray-900 mb-3" style="background:linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%); -webkit-background-clip:text; background-clip:text; color:transparent;" data-i18n="testimonials.title">Expert Care You Can Trust</h2>
-              <p class="text-slate-600 mb-6" data-i18n="testimonials.subtitle">Hear from our satisfied clients</p>
+              <p class="text-slate-600 mb-6" data-i18n="testimonials.subtitle">Read from our satisfied clients</p>
               <button id="open-testimonial" type="button" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-pink-500 to-rose-600 text-white px-5 py-2.5 text-sm font-bold transition-all duration-300 transform hover:scale-105 hover:shadow-2xl active:scale-95" style="box-shadow: 0 6px 20px rgba(236,72,153,0.4);">
                 <i data-lucide="message-square-plus" class="w-4 h-4"></i>
                 <span>شارك تجربتك</span>
@@ -513,6 +513,17 @@
 
             <div class="grid md:grid-cols-2 gap-6 md:gap-8" id="testimonials-grid">
               <!-- API Testimonials will be rendered here -->
+            </div>
+            <div id="tdots" class="mt-2 flex items-center justify-center gap-1" aria-hidden="true"></div>
+            <div class="mt-6 flex items-center justify-center gap-3">
+              <button id="tprev" type="button" class="inline-flex items-center gap-2 rounded-xl btn-3d px-4 py-2 text-sm font-bold text-slate-800 hover:shadow">
+                <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                <span data-i18n="testimonials.prev">Prev</span>
+              </button>
+              <button id="tnext" type="button" class="inline-flex items-center gap-2 rounded-xl btn-3d px-4 py-2 text-sm font-bold text-slate-800 hover:shadow">
+                <span data-i18n="testimonials.next">Next</span>
+                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              </button>
             </div>
             <div class="text-center mt-4 mb-8">
               <div class="inline-flex items-center gap-2 mb-3 px-4 py-2 rounded-full ig-badge" style="background:linear-gradient(90deg,rgba(245,133,41,0.1),rgba(221,42,123,0.1),rgba(129,52,175,0.1)); border:1px solid rgba(221,42,123,0.2);">
@@ -934,13 +945,32 @@
                   });
                 }
               }
+              // Render dots
+              const dotsWrap = document.getElementById('tdots');
+              if (dotsWrap){
+                const totalPages = Math.max(1, Math.ceil(arr.length / pp));
+                const currentPage = Math.floor((window.__t_idx||0) / pp) % totalPages;
+                let html = '';
+                for (let p = 0; p < totalPages; p++){
+                  const active = p === currentPage;
+                  html += `<button type="button" class="inline-block rounded-full ${active?'bg-violet-600':'bg-slate-300'}" style="width:${active?10:6}px;height:${active?10:6}px" data-page="${p}" aria-label="Go to page ${p+1}"></button>`;
+                }
+                dotsWrap.innerHTML = html;
+                dotsWrap.querySelectorAll('button[data-page]').forEach(function(b){
+                  b.addEventListener('click', function(){
+                    const p = parseInt(b.getAttribute('data-page')||'0',10) || 0;
+                    window.__t_idx = p * pp;
+                    renderPage();
+                  });
+                });
+              }
             }
-            // Bind controls (override any previous handlers safely)
-            const prevBtn = document.getElementById('tprev');
-            const nextBtn = document.getElementById('tnext');
-            prevBtn?.addEventListener('click', function(){
-              const pp = window.matchMedia('(min-width: 768px)').matches ? 2 : 1;
-              window.__t_idx = (window.__t_idx - pp + (window.__t_items?.length||0)) % (window.__t_items?.length||1);
+          // Bind controls (override any previous handlers safely)
+          const prevBtn = document.getElementById('tprev');
+          const nextBtn = document.getElementById('tnext');
+          prevBtn?.addEventListener('click', function(){
+            const pp = window.matchMedia('(min-width: 768px)').matches ? 2 : 1;
+            window.__t_idx = (window.__t_idx - pp + (window.__t_items?.length||0)) % (window.__t_items?.length||1);
               renderPage();
             });
             nextBtn?.addEventListener('click', function(){
