@@ -1,12 +1,17 @@
 <!DOCTYPE html>
-<html lang="en" class="h-full" translate="no">
+<html lang="en" class="h-full i18n-pending" translate="no">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Leave a Testimonial</title>
 
+    <!-- Prevent flicker: hide translations until ready and set lang/dir pre-paint -->
+    <style>.i18n-pending [data-i18n], .i18n-pending [data-i18n-html]{visibility:hidden}</style>
+    <script>(function(){var qs=new URLSearchParams(location.search);var stored=null;try{stored=localStorage.getItem('lang')}catch(_){stored=null}var lang=(qs.get('lang')||stored||'en').toLowerCase();var isAR=lang.startsWith('ar');document.documentElement.lang=isAR?'ar':'en';document.documentElement.dir=isAR?'rtl':'ltr';document.documentElement.classList.toggle('rtl',isAR);if(!stored){try{localStorage.setItem('lang',isAR?'ar':'en')}catch(_){}}})();</script>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load i18n early for instant cached apply -->
+    <script src="/i18n.js"></script>
     <script>
       tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter','system-ui','ui-sans-serif','Segoe UI','Roboto','Helvetica Neue','Arial','Noto Sans'] } } } };
     </script>

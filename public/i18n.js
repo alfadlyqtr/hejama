@@ -10,6 +10,21 @@
     dict: {}
   };
 
+  // Simple cache helpers
+  function cacheKey(lang){ return `i18n:dict:${(lang||'en').toLowerCase()}`; }
+  function loadCache(lang){
+    try{
+      const raw = localStorage.getItem(cacheKey(lang));
+      if (!raw) return null;
+      return JSON.parse(raw);
+    }catch(_){ return null; }
+  }
+  function saveCache(lang, dict){
+    try{
+      localStorage.setItem(cacheKey(lang), JSON.stringify(dict||{}));
+    }catch(_){ /* ignore quota */ }
+  }
+
   function get(obj, path){
     try{
       return obj[path];
@@ -21,6 +36,7 @@
       const res = await fetch(`/i18n/locales/${lang}/common.json`, { cache:'no-store' });
       if (!res.ok) throw new Error('load failed');
       state.dict = await res.json();
+      saveCache(lang, state.dict);
     }catch(e){
       if (lang !== 'en') return loadDict('en');
       state.dict = {};
@@ -75,9 +91,19 @@
   }
 
   async function init(){
+    // 1) Try cached dict for instant, no-flicker apply
+    const cached = loadCache(state.lang);
+    if (cached){
+      state.dict = cached;
+      flipDir();
+      apply();
+      try{ document.documentElement.classList.remove('i18n-pending'); }catch(_){ }
+    }
+    // 2) Fetch fresh dict in background and re-apply when ready
     await loadDict(state.lang);
     flipDir();
     apply();
+    try{ document.documentElement.classList.remove('i18n-pending'); }catch(_){ }
     window.dispatchEvent(new CustomEvent('langchange', { detail: { lang: state.lang } }));
   }
 
@@ -85,9 +111,19 @@
     state.lang = lang || 'en';
     localStorage.setItem('lang', state.lang);
     window.currentLang = state.lang;
+    // Apply cached immediately if available
+    const cached = loadCache(state.lang);
+    if (cached){
+      state.dict = cached;
+      flipDir();
+      apply();
+      try{ document.documentElement.classList.remove('i18n-pending'); }catch(_){ }
+    }
+    // Then fetch fresh and re-apply
     await loadDict(state.lang);
     flipDir();
     apply();
+    try{ document.documentElement.classList.remove('i18n-pending'); }catch(_){ }
     window.dispatchEvent(new CustomEvent('langchange', { detail: { lang: state.lang } }));
   };
 

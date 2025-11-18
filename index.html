@@ -1,5 +1,5 @@
             <!DOCTYPE html>
-<html lang="en" class="h-full" translate="no" dir="ltr">
+<html lang="en" class="h-full i18n-pending" translate="no" dir="ltr">
   <head>
     <!-- Meta: Core -->
     <meta charset="UTF-8" />
@@ -17,6 +17,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
+    <style>.i18n-pending [data-i18n], .i18n-pending [data-i18n-html]{visibility:hidden}</style>
+    <script>(function(){var qs=new URLSearchParams(location.search);var stored=null;try{stored=localStorage.getItem('lang')}catch(_){stored=null}var lang=(qs.get('lang')||stored||'en').toLowerCase();var isAR=lang.startsWith('ar');document.documentElement.lang=isAR?'ar':'en';document.documentElement.dir=isAR?'rtl':'ltr';document.documentElement.classList.toggle('rtl',isAR);if(!stored){try{localStorage.setItem('lang',isAR?'ar':'en')}catch(_){}}})();</script>
     <!-- Tailwind CSS via CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -395,7 +397,7 @@
                     <div class="h-14 w-14 rounded-2xl bg-gradient-to-br from-violet-500 to-purple-600 flex items-center justify-center mb-3" style="box-shadow: 0 8px 20px rgba(139,92,246,0.35);">
                       <i data-lucide="droplets" class="w-7 h-7 text-white"></i>
                     </div>
-                    <div class="font-black text-sm xs:text-base md:text-lg text-white mb-1 truncate" data-i18n="landing.cards.hijama.title">Hijama (Cupping)</div>
+                    <div class="font-black text-xs xs:text-sm md:text-lg text-white mb-1 truncate" data-i18n="landing.cards.hijama.title">Hijama (Cupping)</div>
                     <p class="text-sm text-white/90 leading-relaxed" data-i18n="landing.cards.hijama.desc">Traditional therapy to promote circulation and recovery.</p>
                   </div>
                 </div>
@@ -413,7 +415,7 @@
                     <div class="h-14 w-14 rounded-2xl bg-gradient-to-br from-teal-500 to-cyan-600 flex items-center justify-center mb-3" style="box-shadow: 0 8px 20px rgba(20,184,166,0.35);">
                       <i data-lucide="activity" class="w-7 h-7 text-white"></i>
                     </div>
-                    <div class="font-black text-sm xs:text-base md:text-lg text-white mb-1 truncate" data-i18n="landing.cards.physio.title">Physiotherapy</div>
+                    <div class="font-black text-xs xs:text-sm md:text-lg text-white mb-1 truncate" data-i18n="landing.cards.physio.title">Physiotherapy</div>
                     <p class="text-sm text-white/90 leading-relaxed" data-i18n="landing.cards.physio.desc">Evidence-based care to restore movement and function.</p>
                   </div>
                 </div>
@@ -431,7 +433,7 @@
                     <div class="h-14 w-14 rounded-2xl flex items-center justify-center mb-3">
                       <img src="/uploads/wakti-ai-generated-1762184501145.webp" alt="needle" class="w-7 h-7 rounded-lg object-contain" aria-hidden="true" />
                     </div>
-                    <div class="font-black text-sm xs:text-base md:text-lg text-white mb-1 truncate" data-i18n="landing.cards.needling.title">Dry Needling</div>
+                    <div class="font-black text-xs xs:text-sm md:text-lg text-white mb-1 truncate" data-i18n="landing.cards.needling.title">Dry Needling</div>
                     <p class="text-sm text-white/90 leading-relaxed" data-i18n="landing.cards.needling.desc">Targeted relief for muscle tension and trigger points.</p>
                   </div>
                 </div>
@@ -449,7 +451,7 @@
                     <div class="h-14 w-14 rounded-2xl bg-gradient-to-br from-violet-500 to-purple-600 flex items-center justify-center mb-3" style="box-shadow: 0 8px 20px rgba(139,92,246,0.35);">
                       <i data-lucide="hand-heart" class="w-7 h-7 text-white"></i>
                     </div>
-                    <div class="font-black text-sm xs:text-base md:text-lg text-white mb-1 truncate" data-i18n="landing.cards.massage.title">Massage Therapy</div>
+                    <div class="font-black text-xs xs:text-sm md:text-lg text-white mb-1 truncate" data-i18n="landing.cards.massage.title">Massage Therapy</div>
                     <p class="text-sm text-white/90 leading-relaxed" data-i18n="landing.cards.massage.desc">Relaxation and recovery through therapeutic touch.</p>
                   </div>
                 </div>
