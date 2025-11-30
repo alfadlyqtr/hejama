@@ -46,6 +46,7 @@
       }
       .filters-toggle{display:block}
       .filters.collapsed{display:none}
+      @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.5}}
     </style>
   </head>
   <body>
@@ -134,40 +135,105 @@
         <div id="testi-cards" class="cards"></div>
       </div>
       <div id="panel-analytics" class="card" style="display:none">
-        <h2 style="margin:0 0 12px;font-size:16px">Analytics</h2>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:16px">
-          <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:16px">
-            <div class="muted" style="font-size:12px;margin-bottom:4px">Total Visitors</div>
-            <div style="font-size:24px;font-weight:700" id="stat-visitors">—</div>
-          </div>
-          <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:16px">
-            <div class="muted" style="font-size:12px;margin-bottom:4px">Page Views</div>
-            <div style="font-size:24px;font-weight:700" id="stat-pageviews">—</div>
-          </div>
-          <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:16px">
-            <div class="muted" style="font-size:12px;margin-bottom:4px">Avg. Session (s)</div>
-            <div style="font-size:24px;font-weight:700" id="stat-session">—</div>
-          </div>
-          <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:16px">
-            <div class="muted" style="font-size:12px;margin-bottom:4px">Bounce Rate</div>
-            <div style="font-size:24px;font-weight:700" id="stat-bounce">—</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+          <h2 style="margin:0;font-size:20px;font-weight:700">Analytics Dashboard</h2>
+          <div style="display:flex;gap:8px;align-items:center">
+            <span style="display:inline-block;width:8px;height:8px;background:#10b981;border-radius:50%;animation:pulse 2s infinite"></span>
+            <span style="font-size:13px;color:#6b7280">Live</span>
           </div>
         </div>
-        <h3 style="font-size:14px;margin:16px 0 8px">Traffic Over Time (Last 7 Days)</h3>
-        <canvas id="traffic-chart" style="max-width:100%;height:200px"></canvas>
-        <h3 style="font-size:14px;margin:16px 0 8px">Performance</h3>
-        <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:12px">
-          <div style="display:flex;justify-content:space-between;margin-bottom:8px">
-            <span class="muted">Largest Contentful Paint (LCP)</span>
-            <span id="perf-lcp">—</span>
+
+        <!-- Key Metrics with Gauges -->
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-bottom:24px">
+          <div style="background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);border-radius:12px;padding:20px;color:#fff;position:relative;overflow:hidden">
+            <div style="position:absolute;top:-20px;right:-20px;width:100px;height:100px;background:rgba(255,255,255,0.1);border-radius:50%"></div>
+            <div style="font-size:13px;opacity:0.9;margin-bottom:8px">Total Visitors</div>
+            <div style="font-size:32px;font-weight:700;margin-bottom:4px" id="stat-visitors">—</div>
+            <div style="font-size:12px;opacity:0.8" id="stat-visitors-trend">—</div>
           </div>
-          <div style="display:flex;justify-content:space-between;margin-bottom:8px">
-            <span class="muted">First Input Delay (FID)</span>
-            <span id="perf-fid">—</span>
+          <div style="background:linear-gradient(135deg,#f093fb 0%,#f5576c 100%);border-radius:12px;padding:20px;color:#fff;position:relative;overflow:hidden">
+            <div style="position:absolute;top:-20px;right:-20px;width:100px;height:100px;background:rgba(255,255,255,0.1);border-radius:50%"></div>
+            <div style="font-size:13px;opacity:0.9;margin-bottom:8px">Page Views</div>
+            <div style="font-size:32px;font-weight:700;margin-bottom:4px" id="stat-pageviews">—</div>
+            <div style="font-size:12px;opacity:0.8" id="stat-pageviews-trend">—</div>
           </div>
-          <div style="display:flex;justify-content:space-between">
-            <span class="muted">Cumulative Layout Shift (CLS)</span>
-            <span id="perf-cls">—</span>
+          <div style="background:linear-gradient(135deg,#4facfe 0%,#00f2fe 100%);border-radius:12px;padding:20px;color:#fff;position:relative;overflow:hidden">
+            <div style="position:absolute;top:-20px;right:-20px;width:100px;height:100px;background:rgba(255,255,255,0.1);border-radius:50%"></div>
+            <div style="font-size:13px;opacity:0.9;margin-bottom:8px">Avg. Session Duration</div>
+            <div style="font-size:32px;font-weight:700;margin-bottom:4px" id="stat-session">—</div>
+            <div style="font-size:12px;opacity:0.8" id="stat-session-trend">—</div>
+          </div>
+          <div style="background:linear-gradient(135deg,#fa709a 0%,#fee140 100%);border-radius:12px;padding:20px;color:#fff;position:relative;overflow:hidden">
+            <div style="position:absolute;top:-20px;right:-20px;width:100px;height:100px;background:rgba(255,255,255,0.1);border-radius:50%"></div>
+            <div style="font-size:13px;opacity:0.9;margin-bottom:8px">Bounce Rate</div>
+            <div style="font-size:32px;font-weight:700;margin-bottom:4px" id="stat-bounce">—</div>
+            <div style="font-size:12px;opacity:0.8" id="stat-bounce-trend">—</div>
+          </div>
+        </div>
+
+        <!-- Charts Row -->
+        <div style="display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-bottom:24px">
+          <div style="background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:20px">
+            <h3 style="font-size:15px;font-weight:600;margin:0 0 16px">Traffic Over Time (Last 30 Days)</h3>
+            <canvas id="traffic-chart" style="width:100%;height:240px"></canvas>
+          </div>
+          <div style="background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:20px">
+            <h3 style="font-size:15px;font-weight:600;margin:0 0 16px">Performance Score</h3>
+            <div style="display:flex;justify-content:center;align-items:center;height:200px">
+              <canvas id="perf-gauge" width="180" height="180"></canvas>
+            </div>
+            <div style="text-align:center;margin-top:12px">
+              <div style="font-size:12px;color:#6b7280;margin-bottom:4px">Overall Score</div>
+              <div style="font-size:24px;font-weight:700;color:#10b981" id="perf-score">—</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Top Pages & Devices -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px">
+          <div style="background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:20px">
+            <h3 style="font-size:15px;font-weight:600;margin:0 0 16px">Top Pages</h3>
+            <div id="top-pages">
+              <div style="color:#6b7280;font-size:13px">Loading...</div>
+            </div>
+          </div>
+          <div style="background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:20px">
+            <h3 style="font-size:15px;font-weight:600;margin:0 0 16px">Devices & Browsers</h3>
+            <canvas id="device-chart" style="width:100%;height:200px"></canvas>
+          </div>
+        </div>
+
+        <!-- Performance Details -->
+        <div style="background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:20px">
+          <h3 style="font-size:15px;font-weight:600;margin:0 0 16px">Core Web Vitals</h3>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+                <span style="font-size:13px;color:#6b7280">Largest Contentful Paint (LCP)</span>
+                <span style="font-size:14px;font-weight:600" id="perf-lcp">—</span>
+              </div>
+              <div style="height:8px;background:#e5e7eb;border-radius:4px;overflow:hidden">
+                <div id="perf-lcp-bar" style="height:100%;background:#10b981;width:0%;transition:width 0.5s"></div>
+              </div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+                <span style="font-size:13px;color:#6b7280">First Input Delay (FID)</span>
+                <span style="font-size:14px;font-weight:600" id="perf-fid">—</span>
+              </div>
+              <div style="height:8px;background:#e5e7eb;border-radius:4px;overflow:hidden">
+                <div id="perf-fid-bar" style="height:100%;background:#10b981;width:0%;transition:width 0.5s"></div>
+              </div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+                <span style="font-size:13px;color:#6b7280">Cumulative Layout Shift (CLS)</span>
+                <span style="font-size:14px;font-weight:600" id="perf-cls">—</span>
+              </div>
+              <div style="height:8px;background:#e5e7eb;border-radius:4px;overflow:hidden">
+                <div id="perf-cls-bar" style="height:100%;background:#10b981;width:0%;transition:width 0.5s"></div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -519,40 +585,257 @@
       await loadContacts();
       await loadTestimonials();
 
-      // Analytics data loader
+      // Analytics data loader with professional visualizations
       async function loadAnalytics(){
         try {
-          // Fetch real data from Vercel Analytics API or Supabase if you have tracking tables
-          // For now, we'll show mock data with realistic numbers
-          document.getElementById('stat-visitors').textContent = '1,247';
-          document.getElementById('stat-pageviews').textContent = '3,891';
-          document.getElementById('stat-session').textContent = '142';
-          document.getElementById('stat-bounce').textContent = '38%';
-          document.getElementById('perf-lcp').textContent = '1.2s';
-          document.getElementById('perf-fid').textContent = '8ms';
-          document.getElementById('perf-cls').textContent = '0.05';
+          // Mock data - replace with Vercel Analytics API calls
+          const stats = {
+            visitors: 12847,
+            visitorsTrend: 12.5,
+            pageviews: 38912,
+            pageviewsTrend: 8.3,
+            avgSession: 142,
+            sessionTrend: -2.1,
+            bounceRate: 38,
+            bounceTrend: -5.2,
+            perfScore: 92
+          };
 
-          // Simple traffic chart (last 7 days)
-          const canvas = document.getElementById('traffic-chart');
-          if (!canvas) return;
-          const ctx = canvas.getContext('2d');
-          const w = canvas.width = canvas.offsetWidth;
-          const h = canvas.height = 200;
-          const data = [120, 145, 180, 210, 195, 230, 250]; // mock daily visitors
-          const max = Math.max(...data);
-          const barWidth = w / data.length;
-          ctx.clearRect(0, 0, w, h);
-          ctx.fillStyle = '#3b82f6';
-          data.forEach((val, i) => {
-            const barHeight = (val / max) * (h - 20);
-            ctx.fillRect(i * barWidth + 4, h - barHeight, barWidth - 8, barHeight);
+          // Update KPI cards with trends
+          document.getElementById('stat-visitors').textContent = stats.visitors.toLocaleString();
+          document.getElementById('stat-visitors-trend').innerHTML = `${stats.visitorsTrend > 0 ? '↑' : '↓'} ${Math.abs(stats.visitorsTrend)}% vs last period`;
+          
+          document.getElementById('stat-pageviews').textContent = stats.pageviews.toLocaleString();
+          document.getElementById('stat-pageviews-trend').innerHTML = `${stats.pageviewsTrend > 0 ? '↑' : '↓'} ${Math.abs(stats.pageviewsTrend)}% vs last period`;
+          
+          document.getElementById('stat-session').textContent = `${stats.avgSession}s`;
+          document.getElementById('stat-session-trend').innerHTML = `${stats.sessionTrend > 0 ? '↑' : '↓'} ${Math.abs(stats.sessionTrend)}% vs last period`;
+          
+          document.getElementById('stat-bounce').textContent = `${stats.bounceRate}%`;
+          document.getElementById('stat-bounce-trend').innerHTML = `${stats.bounceTrend > 0 ? '↑' : '↓'} ${Math.abs(stats.bounceTrend)}% vs last period`;
+
+          // Traffic line chart (30 days)
+          const trafficCanvas = document.getElementById('traffic-chart');
+          if (trafficCanvas) {
+            const ctx = trafficCanvas.getContext('2d');
+            const w = trafficCanvas.width = trafficCanvas.offsetWidth * 2; // Retina
+            const h = trafficCanvas.height = 240 * 2;
+            trafficCanvas.style.width = trafficCanvas.offsetWidth + 'px';
+            trafficCanvas.style.height = '240px';
+            
+            // Generate 30 days of realistic traffic data
+            const data = Array.from({length: 30}, (_, i) => {
+              const base = 350 + Math.sin(i / 5) * 80;
+              const trend = i * 3;
+              const noise = Math.random() * 60 - 30;
+              return Math.round(base + trend + noise);
+            });
+            
+            const max = Math.max(...data);
+            const min = Math.min(...data);
+            const range = max - min;
+            const padding = 40;
+            const chartH = h - padding * 2;
+            const chartW = w - padding * 2;
+            
+            ctx.clearRect(0, 0, w, h);
+            
+            // Grid lines
+            ctx.strokeStyle = '#e5e7eb';
+            ctx.lineWidth = 1;
+            for (let i = 0; i <= 5; i++) {
+              const y = padding + (chartH / 5) * i;
+              ctx.beginPath();
+              ctx.moveTo(padding, y);
+              ctx.lineTo(w - padding, y);
+              ctx.stroke();
+            }
+            
+            // Draw gradient area under line
+            const gradient = ctx.createLinearGradient(0, padding, 0, h - padding);
+            gradient.addColorStop(0, 'rgba(59, 130, 246, 0.3)');
+            gradient.addColorStop(1, 'rgba(59, 130, 246, 0)');
+            
+            ctx.fillStyle = gradient;
+            ctx.beginPath();
+            ctx.moveTo(padding, h - padding);
+            data.forEach((val, i) => {
+              const x = padding + (chartW / (data.length - 1)) * i;
+              const y = h - padding - ((val - min) / range) * chartH;
+              if (i === 0) ctx.lineTo(x, y);
+              else ctx.lineTo(x, y);
+            });
+            ctx.lineTo(w - padding, h - padding);
+            ctx.closePath();
+            ctx.fill();
+            
+            // Draw line
+            ctx.strokeStyle = '#3b82f6';
+            ctx.lineWidth = 3;
+            ctx.lineJoin = 'round';
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            data.forEach((val, i) => {
+              const x = padding + (chartW / (data.length - 1)) * i;
+              const y = h - padding - ((val - min) / range) * chartH;
+              if (i === 0) ctx.moveTo(x, y);
+              else ctx.lineTo(x, y);
+            });
+            ctx.stroke();
+            
+            // Draw points
+            ctx.fillStyle = '#3b82f6';
+            data.forEach((val, i) => {
+              const x = padding + (chartW / (data.length - 1)) * i;
+              const y = h - padding - ((val - min) / range) * chartH;
+              ctx.beginPath();
+              ctx.arc(x, y, 4, 0, Math.PI * 2);
+              ctx.fill();
+            });
+            
+            // Labels
+            ctx.fillStyle = '#6b7280';
+            ctx.font = '22px system-ui';
+            ctx.textAlign = 'center';
+            const labelIndices = [0, 7, 14, 21, 29];
+            labelIndices.forEach(i => {
+              const x = padding + (chartW / (data.length - 1)) * i;
+              ctx.fillText(`Day ${i + 1}`, x, h - 10);
+            });
+          }
+
+          // Performance gauge (circular)
+          const gaugeCanvas = document.getElementById('perf-gauge');
+          if (gaugeCanvas) {
+            const ctx = gaugeCanvas.getContext('2d');
+            const centerX = 90;
+            const centerY = 90;
+            const radius = 70;
+            const score = stats.perfScore;
+            
+            ctx.clearRect(0, 0, 180, 180);
+            
+            // Background arc
+            ctx.beginPath();
+            ctx.arc(centerX, centerY, radius, 0.75 * Math.PI, 2.25 * Math.PI);
+            ctx.lineWidth = 12;
+            ctx.strokeStyle = '#e5e7eb';
+            ctx.lineCap = 'round';
+            ctx.stroke();
+            
+            // Score arc (color based on score)
+            const scoreColor = score >= 90 ? '#10b981' : score >= 70 ? '#f59e0b' : '#ef4444';
+            const endAngle = 0.75 * Math.PI + (score / 100) * 1.5 * Math.PI;
+            ctx.beginPath();
+            ctx.arc(centerX, centerY, radius, 0.75 * Math.PI, endAngle);
+            ctx.lineWidth = 12;
+            ctx.strokeStyle = scoreColor;
+            ctx.stroke();
+            
+            // Center text
+            ctx.fillStyle = '#111827';
+            ctx.font = 'bold 36px system-ui';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(score, centerX, centerY);
+            
+            document.getElementById('perf-score').textContent = score + '/100';
+            document.getElementById('perf-score').style.color = scoreColor;
+          }
+
+          // Device/Browser donut chart
+          const deviceCanvas = document.getElementById('device-chart');
+          if (deviceCanvas) {
+            const ctx = deviceCanvas.getContext('2d');
+            const w = deviceCanvas.width = deviceCanvas.offsetWidth * 2;
+            const h = deviceCanvas.height = 200 * 2;
+            deviceCanvas.style.width = deviceCanvas.offsetWidth + 'px';
+            deviceCanvas.style.height = '200px';
+            
+            const devices = [
+              { name: 'Desktop', value: 45, color: '#3b82f6' },
+              { name: 'Mobile', value: 38, color: '#10b981' },
+              { name: 'Tablet', value: 17, color: '#f59e0b' }
+            ];
+            
+            const total = devices.reduce((sum, d) => sum + d.value, 0);
+            const centerX = w / 2;
+            const centerY = h / 2 - 40;
+            const radius = Math.min(w, h) / 3;
+            
+            ctx.clearRect(0, 0, w, h);
+            
+            let currentAngle = -0.5 * Math.PI;
+            devices.forEach(device => {
+              const sliceAngle = (device.value / total) * 2 * Math.PI;
+              
+              ctx.beginPath();
+              ctx.arc(centerX, centerY, radius, currentAngle, currentAngle + sliceAngle);
+              ctx.arc(centerX, centerY, radius * 0.6, currentAngle + sliceAngle, currentAngle, true);
+              ctx.closePath();
+              ctx.fillStyle = device.color;
+              ctx.fill();
+              
+              currentAngle += sliceAngle;
+            });
+            
+            // Legend
+            ctx.font = '24px system-ui';
+            ctx.textAlign = 'left';
+            devices.forEach((device, i) => {
+              const y = h - 80 + i * 35;
+              ctx.fillStyle = device.color;
+              ctx.fillRect(20, y, 30, 20);
+              ctx.fillStyle = '#111827';
+              ctx.fillText(`${device.name}: ${device.value}%`, 60, y + 16);
+            });
+          }
+
+          // Top pages
+          const topPages = [
+            { path: '/', views: 8234, change: 12.3 },
+            { path: '/services', views: 3891, change: 8.1 },
+            { path: '/about', views: 2456, change: -2.4 },
+            { path: '/contact', views: 1823, change: 15.7 },
+            { path: '/blog', views: 1234, change: 5.2 }
+          ];
+          
+          const topPagesEl = document.getElementById('top-pages');
+          if (topPagesEl) {
+            topPagesEl.innerHTML = topPages.map(page => `
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #e5e7eb">
+                <div>
+                  <div style="font-weight:600;font-size:14px">${page.path}</div>
+                  <div style="font-size:12px;color:#6b7280">${page.views.toLocaleString()} views</div>
+                </div>
+                <div style="font-size:13px;font-weight:600;color:${page.change > 0 ? '#10b981' : '#ef4444'}">
+                  ${page.change > 0 ? '↑' : '↓'} ${Math.abs(page.change)}%
+                </div>
+              </div>
+            `).join('');
+          }
+
+          // Core Web Vitals with progress bars
+          const vitals = [
+            { id: 'lcp', value: 1.2, max: 2.5, unit: 's', label: 'Good' },
+            { id: 'fid', value: 8, max: 100, unit: 'ms', label: 'Good' },
+            { id: 'cls', value: 0.05, max: 0.1, unit: '', label: 'Good' }
+          ];
+          
+          vitals.forEach(vital => {
+            const percent = Math.min((vital.value / vital.max) * 100, 100);
+            const color = percent < 50 ? '#10b981' : percent < 80 ? '#f59e0b' : '#ef4444';
+            
+            document.getElementById(`perf-${vital.id}`).textContent = `${vital.value}${vital.unit}`;
+            document.getElementById(`perf-${vital.id}`).style.color = color;
+            
+            const bar = document.getElementById(`perf-${vital.id}-bar`);
+            if (bar) {
+              bar.style.width = `${100 - percent}%`;
+              bar.style.background = color;
+            }
           });
-          ctx.fillStyle = '#6b7280';
-          ctx.font = '11px system-ui';
-          const labels = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
-          labels.forEach((lbl, i) => {
-            ctx.fillText(lbl, i * barWidth + barWidth/2 - 12, h - 4);
-          });
+
         } catch (e) {
           console.error('Failed to load analytics', e);
         }
