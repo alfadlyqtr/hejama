@@ -479,7 +479,7 @@
                 <td>${new Date(r.created_at).toLocaleString()}</td>
                 <td>
                   ${approved
-                    ? `<button data-act="unapprove" data-id="${r.id}" style="padding:6px 8px;border-radius:6px;border:1px solid #e5e7eb">Unapprove</button>`
+                    ? `<button data-act="unapprove" data-id="${r.id}" style="padding:6px 8px;border-radius:6px;border:1px solid #10b981;background:#fff;color:#10b981;font-weight:600">Approved ✓</button>`
                     : `<button data-act="approve" data-id="${r.id}" style="padding:6px 8px;border-radius:6px;background:#10b981;color:#fff;border:0">Approve</button>`}
                   <button data-act="delete" data-id="${r.id}" style="margin-left:6px;padding:6px 8px;border-radius:6px;border:1px solid #ef4444;background:#fff;color:#ef4444">Delete</button>
                 </td>
@@ -497,7 +497,7 @@
                     <strong>${r.name||''}</strong>
                     <div>
                       ${approved
-                        ? `<button data-act="unapprove" data-id="${r.id}" style="padding:6px 8px;border-radius:8px;border:1px solid #e5e7eb;background:#fff">Unapprove</button>`
+                        ? `<button data-act="unapprove" data-id="${r.id}" style="padding:6px 8px;border-radius:8px;border:1px solid #10b981;background:#fff;color:#10b981;font-weight:600">Approved ✓</button>`
                         : `<button data-act="approve" data-id="${r.id}" style="padding:6px 8px;border-radius:8px;background:#10b981;color:#fff;border:0">Approve</button>`}
                       <button data-act="delete" data-id="${r.id}" style="padding:6px 8px;border-radius:8px;border:1px solid #ef4444;background:#fff;color:#ef4444;margin-left:6px">Delete</button>
                     </div>
@@ -815,7 +815,7 @@
             `).join('');
           }
 
-          // Core Web Vitals with progress bars
+          // Core Web Vitals with progress bars (lower is better, so invert for visual)
           const vitals = [
             { id: 'lcp', value: 1.2, max: 2.5, unit: 's', label: 'Good' },
             { id: 'fid', value: 8, max: 100, unit: 'ms', label: 'Good' },
@@ -831,6 +831,7 @@
             
             const bar = document.getElementById(`perf-${vital.id}-bar`);
             if (bar) {
+              // For Web Vitals, lower is better - show inverse as "good" progress
               bar.style.width = `${100 - percent}%`;
               bar.style.background = color;
             }
