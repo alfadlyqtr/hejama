@@ -24,3 +24,7 @@ dist-ssr
 *.sw?
 
 .vercel
+
+
+.windsurf/rules/kluster-code-verify.md
+.kluster

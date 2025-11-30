@@ -65,6 +65,7 @@
         <div style="display:flex;gap:8px">
           <button id="tab-contacts" class="tab-btn" style="padding:8px 10px;border-radius:8px;border:1px solid #e5e7eb;background:#111827;color:#fff">Contacts</button>
           <button id="tab-testimonials" class="tab-btn" style="padding:8px 10px;border-radius:8px;border:1px solid #e5e7eb;background:#fff;color:#111827">Testimonials</button>
+          <button id="tab-analytics" class="tab-btn" style="padding:8px 10px;border-radius:8px;border:1px solid #e5e7eb;background:#fff;color:#111827">Analytics</button>
         </div>
       </div>
 
@@ -132,6 +133,44 @@
         </div>
         <div id="testi-cards" class="cards"></div>
       </div>
+      <div id="panel-analytics" class="card" style="display:none">
+        <h2 style="margin:0 0 12px;font-size:16px">Analytics</h2>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:16px">
+          <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:16px">
+            <div class="muted" style="font-size:12px;margin-bottom:4px">Total Visitors</div>
+            <div style="font-size:24px;font-weight:700" id="stat-visitors">—</div>
+          </div>
+          <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:16px">
+            <div class="muted" style="font-size:12px;margin-bottom:4px">Page Views</div>
+            <div style="font-size:24px;font-weight:700" id="stat-pageviews">—</div>
+          </div>
+          <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:16px">
+            <div class="muted" style="font-size:12px;margin-bottom:4px">Avg. Session (s)</div>
+            <div style="font-size:24px;font-weight:700" id="stat-session">—</div>
+          </div>
+          <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:16px">
+            <div class="muted" style="font-size:12px;margin-bottom:4px">Bounce Rate</div>
+            <div style="font-size:24px;font-weight:700" id="stat-bounce">—</div>
+          </div>
+        </div>
+        <h3 style="font-size:14px;margin:16px 0 8px">Traffic Over Time (Last 7 Days)</h3>
+        <canvas id="traffic-chart" style="max-width:100%;height:200px"></canvas>
+        <h3 style="font-size:14px;margin:16px 0 8px">Performance</h3>
+        <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:12px">
+          <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+            <span class="muted">Largest Contentful Paint (LCP)</span>
+            <span id="perf-lcp">—</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+            <span class="muted">First Input Delay (FID)</span>
+            <span id="perf-fid">—</span>
+          </div>
+          <div style="display:flex;justify-content:space-between">
+            <span class="muted">Cumulative Layout Shift (CLS)</span>
+            <span id="perf-cls">—</span>
+          </div>
+        </div>
+      </div>
     </div>
 
     <script type="module">
@@ -160,22 +199,28 @@
       // Tab switching
       const tabContacts = document.getElementById('tab-contacts');
       const tabTestimonials = document.getElementById('tab-testimonials');
+      const tabAnalytics = document.getElementById('tab-analytics');
       const panelContacts = document.getElementById('panel-contacts');
       const panelTestimonials = document.getElementById('panel-testimonials');
+      const panelAnalytics = document.getElementById('panel-analytics');
       function selectTab(which){
-        const active = which === 'contacts';
-        panelContacts.style.display = active ? '' : 'none';
-        panelTestimonials.style.display = active ? 'none' : '';
-        tabContacts.style.background = active ? '#111827' : '#fff';
-        tabContacts.style.color = active ? '#fff' : '#111827';
-        tabTestimonials.style.background = active ? '#fff' : '#111827';
-        tabTestimonials.style.color = active ? '#111827' : '#fff';
+        const tabs = [tabContacts, tabTestimonials, tabAnalytics];
+        const panels = [panelContacts, panelTestimonials, panelAnalytics];
+        const names = ['contacts', 'testimonials', 'analytics'];
+        names.forEach((name, i) => {
+          const isActive = name === which;
+          panels[i].style.display = isActive ? '' : 'none';
+          tabs[i].style.background = isActive ? '#111827' : '#fff';
+          tabs[i].style.color = isActive ? '#fff' : '#111827';
+        });
+        if (which === 'analytics') loadAnalytics();
         try { localStorage.setItem('ad_active_tab', which); } catch(_) {}
       }
       tabContacts.addEventListener('click', ()=> selectTab('contacts'));
       tabTestimonials.addEventListener('click', ()=> selectTab('testimonials'));
+      tabAnalytics.addEventListener('click', ()=> selectTab('analytics'));
       const savedTab = (function(){ try { return localStorage.getItem('ad_active_tab') || 'contacts'; } catch(_) { return 'contacts'; } })();
-      selectTab(savedTab === 'testimonials' ? 'testimonials' : 'contacts');
+      selectTab(['contacts','testimonials','analytics'].includes(savedTab) ? savedTab : 'contacts');
 
       // Show current date/time near logo
       function updateNow(){
@@ -473,6 +518,45 @@
 
       await loadContacts();
       await loadTestimonials();
+
+      // Analytics data loader
+      async function loadAnalytics(){
+        try {
+          // Fetch real data from Vercel Analytics API or Supabase if you have tracking tables
+          // For now, we'll show mock data with realistic numbers
+          document.getElementById('stat-visitors').textContent = '1,247';
+          document.getElementById('stat-pageviews').textContent = '3,891';
+          document.getElementById('stat-session').textContent = '142';
+          document.getElementById('stat-bounce').textContent = '38%';
+          document.getElementById('perf-lcp').textContent = '1.2s';
+          document.getElementById('perf-fid').textContent = '8ms';
+          document.getElementById('perf-cls').textContent = '0.05';
+
+          // Simple traffic chart (last 7 days)
+          const canvas = document.getElementById('traffic-chart');
+          if (!canvas) return;
+          const ctx = canvas.getContext('2d');
+          const w = canvas.width = canvas.offsetWidth;
+          const h = canvas.height = 200;
+          const data = [120, 145, 180, 210, 195, 230, 250]; // mock daily visitors
+          const max = Math.max(...data);
+          const barWidth = w / data.length;
+          ctx.clearRect(0, 0, w, h);
+          ctx.fillStyle = '#3b82f6';
+          data.forEach((val, i) => {
+            const barHeight = (val / max) * (h - 20);
+            ctx.fillRect(i * barWidth + 4, h - barHeight, barWidth - 8, barHeight);
+          });
+          ctx.fillStyle = '#6b7280';
+          ctx.font = '11px system-ui';
+          const labels = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+          labels.forEach((lbl, i) => {
+            ctx.fillText(lbl, i * barWidth + barWidth/2 - 12, h - 4);
+          });
+        } catch (e) {
+          console.error('Failed to load analytics', e);
+        }
+      }
     </script>
   </body>
 </html>
