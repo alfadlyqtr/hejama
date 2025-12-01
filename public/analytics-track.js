@@ -24,7 +24,9 @@ function detectBrowser() {
 
 async function logPageView() {
   try {
-    const path = window.location.pathname || '/';
+    const path = (window.HEJAMA_TRACK_PATH && typeof window.HEJAMA_TRACK_PATH === 'string')
+      ? window.HEJAMA_TRACK_PATH
+      : (window.location.pathname || '/');
     const referrer = document.referrer || null;
     const device = detectDevice();
     const browser = detectBrowser();
