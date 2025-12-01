@@ -3,11 +3,11 @@
   const TOP_PX = 0; // stick to very top
   const MAX_W = 760;
   const LINKS = [
-    { key: 'about', href: '/about.html', label: 'About', icon: 'info', i18nKey: 'nav.about' },
-    { key: 'services', href: '/services/', label: 'Services', icon: 'sparkles', i18nKey: 'nav.services' },
+    { key: 'about', href: '/about', label: 'About', icon: 'info', i18nKey: 'nav.about' },
+    { key: 'services', href: '/services', label: 'Services', icon: 'sparkles', i18nKey: 'nav.services' },
     { key: 'home', href: '/', label: 'Home', icon: 'home', i18nKey: 'nav.home' },
-    { key: 'team', href: '/team.html', label: 'Team', icon: 'users', i18nKey: 'nav.team' },
-    { key: 'contact', href: '/contact.html', label: 'Contact', icon: 'phone', i18nKey: 'nav.contact' }
+    { key: 'team', href: '/team', label: 'Team', icon: 'users', i18nKey: 'nav.team' },
+    { key: 'contact', href: '/contact', label: 'Contact', icon: 'phone', i18nKey: 'nav.contact' }
   ];
 
   // Create style
@@ -128,10 +128,10 @@
   const p = location.pathname;
   const h = (location.hash || '').toLowerCase();
   let activeKey = 'home';
-  if (p.includes('services')) activeKey = 'services';
-  else if (p.includes('about')) activeKey = 'about';
-  else if (p.includes('team')) activeKey = 'team';
-  else if (h.includes('contact') || p.includes('contact')) activeKey = 'contact';
+  if (p.includes('/services')) activeKey = 'services';
+  else if (p.includes('/about')) activeKey = 'about';
+  else if (p.includes('/team')) activeKey = 'team';
+  else if (h.includes('contact') || p.includes('/contact')) activeKey = 'contact';
   document.querySelectorAll('.mh-nav a').forEach(a=>{
     if (a.dataset.key === activeKey) a.setAttribute('data-active','true');
   });
