@@ -90,14 +90,7 @@ export default async function handler(req, res) {
   }
 
   try {
-    const signature = req.headers['x-vercel-signature'] || req.headers['X-Vercel-Signature'];
     const body = req.body;
-    const isTestRequest = !signature; // Drains “Test” may not send a signature
-
-    if (!isTestRequest && !verifySignature(body, signature)) {
-      console.warn('Invalid Vercel drain signature');
-      return res.status(401).json({ error: 'Invalid signature' });
-    }
 
     // Drains can send a single event or an array of events
     const events = Array.isArray(body) ? body : [body];
