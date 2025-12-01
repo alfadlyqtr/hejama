@@ -1051,6 +1051,18 @@
               value: Math.round((count / total) * 100)
             }));
 
+          // Build daily time series for last 30 days from currentEvents
+          const trafficSeries = [];
+          for (let i = 0; i < 30; i++) {
+            const dayStart = new Date(thirtyDaysAgo.getTime() + i * 24 * 60 * 60 * 1000);
+            const dayEnd = new Date(dayStart.getTime() + 24 * 60 * 60 * 1000);
+            const count = currentEvents.filter(e => {
+              const t = new Date(e.received_at);
+              return t >= dayStart && t < dayEnd;
+            }).length;
+            trafficSeries.push(count);
+          }
+
           return {
             visitors,
             visitorsTrend,
@@ -1063,7 +1075,8 @@
             perfScore: 90,
             realDataAvailable: true,
             topPages,
-            devices
+            devices,
+            trafficSeries
           };
         } catch (error) {
           console.error('Error fetching analytics from vercel_analytics_events:', error);

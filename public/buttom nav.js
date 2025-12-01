@@ -93,7 +93,12 @@
     li.appendChild(a); ul.appendChild(li);
   });
 
-  // Track bottom-nav clicks as virtual section visits
+  const right = null;
+  wrap.appendChild(ul);
+  header.appendChild(wrap);
+  document.body.appendChild(header);
+
+  // Track bottom-nav clicks as virtual section visits (AFTER nav is in DOM)
   document.querySelectorAll('.mh-nav a').forEach(a => {
     a.addEventListener('click', function(){
       try {
@@ -103,11 +108,6 @@
       } catch(_) {}
     });
   });
-
-  const right = null;
-  wrap.appendChild(ul);
-  header.appendChild(wrap);
-  document.body.appendChild(header);
 
   // Activate icons
   if (window.lucide?.createIcons) window.lucide.createIcons();
