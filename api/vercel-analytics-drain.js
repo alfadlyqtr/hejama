@@ -92,6 +92,16 @@ export default async function handler(req, res) {
   try {
     const body = req.body;
 
+    // If a drain secret is configured AND a signature header is present,
+    // verify it. Otherwise, accept the request (useful for initial setup).
+    const signature = req.headers['x-vercel-signature'] || req.headers['X-Vercel-Signature'];
+    if (VERCEL_DRAIN_SECRET && signature) {
+      if (!verifySignature(body, signature)) {
+        console.warn('Invalid Vercel drain signature');
+        return res.status(401).json({ error: 'Invalid signature' });
+      }
+    }
+
     // Drains can send a single event or an array of events
     const events = Array.isArray(body) ? body : [body];
 

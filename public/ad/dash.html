@@ -902,33 +902,43 @@
         }
       }
 
-      // Fetch analytics data from Supabase page_views
+      // Fetch analytics data from vercel_analytics_events (Vercel Web Analytics Drain)
       async function fetchVercelAnalytics() {
         try {
           const now = new Date();
           const thirtyDaysAgo = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
           const sixtyDaysAgo = new Date(now.getTime() - 60 * 24 * 60 * 60 * 1000);
 
-          // Current 30 days
-          const { data: currentViews, error: curErr } = await supabase
-            .from('page_views')
-            .select('path, device, occurred_at')
-            .gte('occurred_at', thirtyDaysAgo.toISOString());
+          // Current 30 days of drain events
+          const { data: currentEventsRaw, error: curErr } = await supabase
+            .from('vercel_analytics_events')
+            .select('path, device, browser, received_at')
+            .gte('received_at', thirtyDaysAgo.toISOString());
 
           if (curErr) throw curErr;
 
-          // Previous 30 days (for trends)
-          const { data: prevViews, error: prevErr } = await supabase
-            .from('page_views')
-            .select('path, device, occurred_at')
-            .gte('occurred_at', sixtyDaysAgo.toISOString())
-            .lt('occurred_at', thirtyDaysAgo.toISOString());
+          // Previous 30 days (for trend comparison)
+          const { data: prevEventsRaw, error: prevErr } = await supabase
+            .from('vercel_analytics_events')
+            .select('path, device, browser, received_at')
+            .gte('received_at', sixtyDaysAgo.toISOString())
+            .lt('received_at', thirtyDaysAgo.toISOString());
 
           if (prevErr) throw prevErr;
 
-          const curCount = currentViews?.length || 0;
-          const prevCount = prevViews?.length || 0;
+          // Ignore Vercel test paths like /test-page so dashboard only shows real pages
+          const filterReal = (row) => {
+            const p = row?.path || '';
+            return !p.startsWith('/test');
+          };
 
+          const currentEvents = (currentEventsRaw || []).filter(filterReal);
+          const prevEvents = (prevEventsRaw || []).filter(filterReal);
+
+          const curCount = currentEvents.length;
+          const prevCount = prevEvents.length;
+
+          // For now, treat every event as a pageview and approximate visitors by pageviews
           const visitors = curCount;
           const pageviews = curCount;
 
@@ -942,8 +952,8 @@
 
           // Top pages (current 30 days)
           const pageMap = new Map();
-          for (const v of (currentViews || [])) {
-            const key = v.path || '/';
+          for (const e of currentEvents) {
+            const key = e.path || '/';
             pageMap.set(key, (pageMap.get(key) || 0) + 1);
           }
           const topPages = Array.from(pageMap.entries())
@@ -951,17 +961,18 @@
             .sort((a, b) => b.views - a.views)
             .slice(0, 5);
 
-          // Device breakdown
+          // Device breakdown (fallback to "Unknown" if device missing)
           const deviceMap = new Map();
-          for (const v of (currentViews || [])) {
-            const key = v.device || 'Unknown';
+          for (const e of (currentEvents || [])) {
+            const raw = e.device || 'Unknown';
+            const key = raw.charAt(0).toUpperCase() + raw.slice(1);
             deviceMap.set(key, (deviceMap.get(key) || 0) + 1);
           }
           const total = curCount || 1;
           const devices = Array.from(deviceMap.entries())
-            .map(([name, count]) => ({ 
-              name: name.charAt(0).toUpperCase() + name.slice(1), 
-              value: Math.round((count / total) * 100) 
+            .map(([name, count]) => ({
+              name,
+              value: Math.round((count / total) * 100)
             }));
 
           return {
@@ -979,7 +990,7 @@
             devices
           };
         } catch (error) {
-          console.error('Error fetching analytics from page_views:', error);
+          console.error('Error fetching analytics from vercel_analytics_events:', error);
           return {
             visitors: 0,
             visitorsTrend: 0,
