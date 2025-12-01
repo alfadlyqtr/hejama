@@ -93,6 +93,17 @@
     li.appendChild(a); ul.appendChild(li);
   });
 
+  // Track bottom-nav clicks as virtual section visits
+  document.querySelectorAll('.mh-nav a').forEach(a => {
+    a.addEventListener('click', function(){
+      try {
+        if (window.hejamaTrackNavClick) {
+          window.hejamaTrackNavClick(a.dataset.key || 'nav');
+        }
+      } catch(_) {}
+    });
+  });
+
   const right = null;
   wrap.appendChild(ul);
   header.appendChild(wrap);

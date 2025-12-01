@@ -49,4 +49,27 @@ if (typeof window !== 'undefined') {
   } else {
     logPageView();
   }
+
+  // Global helper so other scripts (like bottom nav) can log nav click events
+  window.hejamaTrackNavClick = async function(sectionKey) {
+    try {
+      const path = (window.HEJAMA_TRACK_PATH && typeof window.HEJAMA_TRACK_PATH === 'string')
+        ? window.HEJAMA_TRACK_PATH
+        : (window.location.pathname || '/');
+      const referrer = document.referrer || null;
+      const device = detectDevice();
+      const browser = detectBrowser();
+
+      await supabase.from('page_views').insert({
+        path,
+        section: 'nav:' + String(sectionKey || '').toLowerCase(),
+        country: null,
+        device,
+        browser,
+        referrer
+      });
+    } catch (_e) {
+      // ignore
+    }
+  };
 }
