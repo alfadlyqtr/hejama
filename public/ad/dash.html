@@ -172,6 +172,7 @@
         <div class="analytics-header" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
           <h2 style="margin:0;font-size:20px;font-weight:700">Analytics Dashboard</h2>
           <div style="display:flex;gap:8px;align-items:center">
+            <button id="analytics-refresh" style="padding:6px 10px;border-radius:8px;border:1px solid #e5e7eb;background:#fff;color:#111827;font-size:12px;cursor:pointer">Refresh</button>
             <span style="display:inline-block;width:8px;height:8px;background:#10b981;border-radius:50%;animation:pulse 2s infinite"></span>
             <span style="font-size:13px;color:#6b7280">Live</span>
           </div>
@@ -234,6 +235,14 @@
           <div class="chart-container" style="background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:20px">
             <h3 style="font-size:15px;font-weight:600;margin:0 0 16px">Devices & Browsers</h3>
             <canvas id="device-chart" style="width:100%;height:200px"></canvas>
+          </div>
+        </div>
+
+        <!-- Nav menu click analytics -->
+        <div class="chart-container" style="background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:20px;margin-bottom:16px">
+          <h3 style="font-size:15px;font-weight:600;margin:0 0 16px">Nav Menu Clicks (Last 30 Days)</h3>
+          <div id="nav-clicks">
+            <div style="color:#6b7280;font-size:13px">Loading...</div>
           </div>
         </div>
 
@@ -619,6 +628,11 @@
       await loadContacts();
       await loadTestimonials();
 
+      // Refresh button for analytics tab
+      document.getElementById('analytics-refresh')?.addEventListener('click', () => {
+        loadAnalytics();
+      });
+
       // Analytics data loader with professional visualizations
       async function loadAnalytics(){
         try {
@@ -638,7 +652,7 @@
           document.getElementById('stat-bounce').textContent = `${stats.bounceRate}%`;
           document.getElementById('stat-bounce-trend').innerHTML = `${stats.bounceTrend > 0 ? '↑' : '↓'} ${Math.abs(stats.bounceTrend)}% vs last period`;
 
-          // Traffic line chart (30 days)
+          // Traffic line chart (30 days) - use real counts from stats.trafficSeries
           const trafficCanvas = document.getElementById('traffic-chart');
           if (trafficCanvas) {
             const ctx = trafficCanvas.getContext('2d');
@@ -646,14 +660,16 @@
             const h = trafficCanvas.height = 240 * 2;
             trafficCanvas.style.width = trafficCanvas.offsetWidth + 'px';
             trafficCanvas.style.height = '240px';
-            
-            // Generate 30 days of realistic traffic data
-            const data = Array.from({length: 30}, (_, i) => {
-              const base = 350 + Math.sin(i / 5) * 80;
-              const trend = i * 3;
-              const noise = Math.random() * 60 - 30;
-              return Math.round(base + trend + noise);
-            });
+
+            const data = Array.isArray(stats.trafficSeries) ? stats.trafficSeries : [];
+            if (!data.length || data.every(v => !v)) {
+              ctx.clearRect(0, 0, w, h);
+              ctx.fillStyle = '#6b7280';
+              ctx.font = '22px system-ui';
+              ctx.textAlign = 'center';
+              ctx.fillText('No traffic data yet', w / 2, h / 2);
+              return;
+            }
             
             const max = Math.max(...data);
             const min = Math.min(...data);
@@ -684,10 +700,9 @@
             ctx.beginPath();
             ctx.moveTo(padding, h - padding);
             data.forEach((val, i) => {
-              const x = padding + (chartW / (data.length - 1)) * i;
-              const y = h - padding - ((val - min) / range) * chartH;
-              if (i === 0) ctx.lineTo(x, y);
-              else ctx.lineTo(x, y);
+              const x = padding + (chartW / Math.max(data.length - 1, 1)) * i;
+              const y = h - padding - (range === 0 ? 0 : ((val - min) / range) * chartH);
+              ctx.lineTo(x, y);
             });
             ctx.lineTo(w - padding, h - padding);
             ctx.closePath();
@@ -700,8 +715,8 @@
             ctx.lineCap = 'round';
             ctx.beginPath();
             data.forEach((val, i) => {
-              const x = padding + (chartW / (data.length - 1)) * i;
-              const y = h - padding - ((val - min) / range) * chartH;
+              const x = padding + (chartW / Math.max(data.length - 1, 1)) * i;
+              const y = h - padding - (range === 0 ? 0 : ((val - min) / range) * chartH);
               if (i === 0) ctx.moveTo(x, y);
               else ctx.lineTo(x, y);
             });
@@ -721,7 +736,7 @@
             ctx.fillStyle = '#6b7280';
             ctx.font = '22px system-ui';
             ctx.textAlign = 'center';
-            const labelIndices = [0, 7, 14, 21, 29];
+            const labelIndices = [0, 7, 14, 21, 29].filter(i => i < data.length);
             labelIndices.forEach(i => {
               const x = padding + (chartW / (data.length - 1)) * i;
               ctx.fillText(`Day ${i + 1}`, x, h - 10);
@@ -872,6 +887,48 @@
                   </div>
                 </div>
               `).join('');
+            }
+          }
+
+          // Nav menu click stats (from page_views.section = 'nav:*')
+          const navClicksEl = document.getElementById('nav-clicks');
+          if (navClicksEl) {
+            try {
+              const nowNav = new Date();
+              const thirtyDaysAgoNav = new Date(nowNav.getTime() - 30 * 24 * 60 * 60 * 1000);
+              let navReq = supabase
+                .from('page_views')
+                .select('section, created_at')
+                .gte('created_at', thirtyDaysAgoNav.toISOString())
+                .not('section', 'is', null)
+                .ilike('section', 'nav:%');
+
+              const { data: navRows, error: navErr } = await navReq;
+              if (navErr) throw navErr;
+
+              const navMap = new Map();
+              (navRows || []).forEach(row => {
+                const raw = row.section || '';
+                const key = raw.replace(/^nav:/, '') || 'unknown';
+                navMap.set(key, (navMap.get(key) || 0) + 1);
+              });
+
+              const navStats = Array.from(navMap.entries())
+                .map(([key, count]) => ({ key, count }))
+                .sort((a, b) => b.count - a.count);
+
+              if (!navStats.length) {
+                navClicksEl.innerHTML = '<div style="color:#6b7280;font-size:13px">No nav clicks logged yet</div>';
+              } else {
+                navClicksEl.innerHTML = navStats.map(item => `
+                  <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #e5e7eb">
+                    <div style="font-size:14px;font-weight:500;text-transform:capitalize">${item.key}</div>
+                    <div style="font-size:13px;color:#6b7280">${item.count.toLocaleString()} clicks</div>
+                  </div>
+                `).join('');
+              }
+            } catch (_e) {
+              navClicksEl.innerHTML = '<div style="color:#6b7280;font-size:13px">Failed to load nav clicks</div>';
             }
           }
 
