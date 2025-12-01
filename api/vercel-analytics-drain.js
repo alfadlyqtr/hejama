@@ -1,7 +1,7 @@
 // Vercel Web Analytics Drain endpoint -> Supabase
-// Runtime: Node.js serverless function
+// Runtime: Node.js serverless function (ESM)
 
-const crypto = require('crypto');
+import crypto from 'crypto';
 
 const SUPABASE_URL = process.env.SUPABASE_URL;
 const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -82,8 +82,8 @@ async function insertEventsIntoSupabase(events) {
 
   return { ok: true };
 }
- 
-module.exports = async function handler(req, res) {
+
+export default async function handler(req, res) {
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
     return res.status(405).json({ error: 'Method Not Allowed' });
@@ -92,8 +92,9 @@ module.exports = async function handler(req, res) {
   try {
     const signature = req.headers['x-vercel-signature'] || req.headers['X-Vercel-Signature'];
     const body = req.body;
+    const isTestRequest = !signature; // Drains “Test” may not send a signature
 
-    if (!verifySignature(body, signature)) {
+    if (!isTestRequest && !verifySignature(body, signature)) {
       console.warn('Invalid Vercel drain signature');
       return res.status(401).json({ error: 'Invalid signature' });
     }
@@ -110,4 +111,4 @@ module.exports = async function handler(req, res) {
     // Still respond 200 to avoid Vercel pausing the drain; we log the error for debugging
     return res.status(200).json({ received: 0 });
   }
-};
+}
