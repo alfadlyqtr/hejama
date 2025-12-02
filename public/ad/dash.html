@@ -698,24 +698,18 @@
             { key: 'contact', label: 'Contact', path: '/contact' }
           ];
 
-          const navStats = items
-            .map(item => ({
-              label: item.label,
-              key: item.key,
-              count: counts.get(item.path) || 0
-            }))
-            .filter(item => item.count > 0);
+          const navStats = items.map(item => ({
+            label: item.label,
+            key: item.key,
+            count: counts.get(item.path) || 0
+          }));
 
-          if (!navStats.length) {
-            navClicksEl.innerHTML = '<div style="color:#6b7280;font-size:13px">No nav traffic yet.<br><small style="font-size:11px;margin-top:4px;display:block">Visits to Home, About, Services, Team and Contact will appear here.</small></div>';
-          } else {
-            navClicksEl.innerHTML = navStats.map(item => `
-              <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #e5e7eb">
-                <div style="font-size:14px;font-weight:500">${item.label}</div>
-                <div style="font-size:13px;color:#6b7280">${item.count.toLocaleString()} visits</div>
-              </div>
-            `).join('');
-          }
+          navClicksEl.innerHTML = navStats.map(item => `
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #e5e7eb">
+              <div style="font-size:14px;font-weight:500">${item.label}</div>
+              <div style="font-size:13px;color:#6b7280">${item.count.toLocaleString()} visits</div>
+            </div>
+          `).join('');
         } catch (e) {
           console.error('Nav clicks (page_views) error:', e);
           navClicksEl.innerHTML = '<div style="color:#6b7280;font-size:13px">Failed to load nav clicks</div>';
