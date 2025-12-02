@@ -646,9 +646,9 @@
         navClicksSubscription = supabase
           .channel('nav-clicks-realtime')
           .on('postgres_changes', 
-            { event: 'INSERT', schema: 'public', table: 'page_views', filter: 'section=ilike.nav:%' },
+            { event: '*', schema: 'public', table: 'nav_clicks' },
             (payload) => {
-              console.log('Nav click detected in real-time:', payload.new);
+              console.log('Nav click updated:', payload);
               // Reload just the nav clicks section
               loadNavClicks();
             }
@@ -656,49 +656,32 @@
           .subscribe();
       }
 
-      // Separate function for nav clicks so we can reload it in real-time
+      // Simple function to load nav click counts from the counter table
       async function loadNavClicks() {
         const navClicksEl = document.getElementById('nav-clicks');
         if (!navClicksEl) return;
         
         try {
-          const nowNav = new Date();
-          const thirtyDaysAgoNav = new Date(nowNav.getTime() - 30 * 24 * 60 * 60 * 1000);
-          let navReq = supabase
-            .from('page_views')
-            .select('section, occurred_at')
-            .gte('occurred_at', thirtyDaysAgoNav.toISOString())
-            .not('section', 'is', null)
-            .ilike('section', 'nav:%');
+          // Just read the simple counter table
+          const { data: navRows, error: navErr } = await supabase
+            .from('nav_clicks')
+            .select('nav_key, click_count')
+            .order('click_count', { ascending: false });
 
-          const { data: navRows, error: navErr } = await navReq;
           if (navErr) {
             console.error('Nav clicks query error:', navErr);
             throw navErr;
           }
           
-          console.log('Nav clicks raw data:', navRows);
+          console.log('Nav clicks data:', navRows);
 
-          const navMap = new Map();
-          (navRows || []).forEach(row => {
-            const raw = row.section || '';
-            const key = raw.replace(/^nav:/, '') || 'unknown';
-            navMap.set(key, (navMap.get(key) || 0) + 1);
-          });
-
-          const navStats = Array.from(navMap.entries())
-            .map(([key, count]) => ({ key, count }))
-            .sort((a, b) => b.count - a.count);
-
-          console.log('Nav stats computed:', navStats);
-
-          if (!navStats.length) {
-            navClicksEl.innerHTML = '<div style="color:#6b7280;font-size:13px">No nav clicks logged yet.<br><small style="font-size:11px;margin-top:4px;display:block">Click bottom nav items on the live site to generate data.</small></div>';
+          if (!navRows || navRows.length === 0) {
+            navClicksEl.innerHTML = '<div style="color:#6b7280;font-size:13px">No nav clicks yet.<br><small style="font-size:11px;margin-top:4px;display:block">Click bottom nav items to see counts.</small></div>';
           } else {
-            navClicksEl.innerHTML = navStats.map(item => `
+            navClicksEl.innerHTML = navRows.map(item => `
               <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #e5e7eb">
-                <div style="font-size:14px;font-weight:500;text-transform:capitalize">${item.key}</div>
-                <div style="font-size:13px;color:#6b7280">${item.count.toLocaleString()} clicks</div>
+                <div style="font-size:14px;font-weight:500;text-transform:capitalize">${item.nav_key}</div>
+                <div style="font-size:13px;color:#6b7280">${item.click_count.toLocaleString()} clicks</div>
               </div>
             `).join('');
           }

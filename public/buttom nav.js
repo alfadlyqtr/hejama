@@ -98,14 +98,19 @@
   header.appendChild(wrap);
   document.body.appendChild(header);
 
-  // Track bottom-nav clicks as virtual section visits (AFTER nav is in DOM)
+  // Simple click counter - just record which button was clicked
   document.querySelectorAll('.mh-nav a').forEach(a => {
     a.addEventListener('click', function(){
-      try {
-        if (window.hejamaTrackNavClick) {
-          window.hejamaTrackNavClick(a.dataset.key || 'nav');
-        }
-      } catch(_) {}
+      const key = a.dataset.key || 'unknown';
+      // Dead simple: just POST the click, no fancy tracking
+      fetch('https://tpcjpbbfctlybywekhfq.supabase.co/rest/v1/rpc/increment_nav_click', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'apikey': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRwY2pwYmJmY3RseWJ5d2VraGZxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3MzI1MzQwNzEsImV4cCI6MjA0ODExMDA3MX0.r_T7vJqy3xqKjKHQU_DKJCZPRdUzQDFXC3ioJEe4Fhk'
+        },
+        body: JSON.stringify({ nav_key: key })
+      }).catch(() => {}); // ignore errors, just fire and forget
     });
   });
 
