@@ -637,57 +637,48 @@
         loadAnalytics();
       });
 
-      // Real-time subscription for nav clicks (updates instantly)
-      let navClicksSubscription = null;
-      function setupNavClicksRealtime() {
-        if (navClicksSubscription) {
-          supabase.removeChannel(navClicksSubscription);
-        }
-        navClicksSubscription = supabase
-          .channel('nav-clicks-realtime')
-          .on('postgres_changes', 
-            { event: '*', schema: 'public', table: 'nav_clicks' },
-            (payload) => {
-              console.log('Nav click updated:', payload);
-              // Reload just the nav clicks section
-              loadNavClicks();
-            }
-          )
-          .subscribe();
-      }
+      // Nav clicks realtime helper kept as a no-op (we now derive nav stats from page visits)
+      function setupNavClicksRealtime() {}
 
-      // Simple function to load nav click counts from the counter table
-      async function loadNavClicks() {
+      // Render Nav Menu Clicks using existing page view stats (no extra writes)
+      function renderNavClicksFromStats(stats) {
         const navClicksEl = document.getElementById('nav-clicks');
         if (!navClicksEl) return;
-        
-        try {
-          // Just read the simple counter table
-          const { data: navRows, error: navErr } = await supabase
-            .from('nav_clicks')
-            .select('nav_key, click_count')
-            .order('click_count', { ascending: false });
 
-          if (navErr) {
-            console.error('Nav clicks query error:', navErr);
-            throw navErr;
-          }
-          
-          console.log('Nav clicks data:', navRows);
+        const topPages = Array.isArray(stats.topPages) ? stats.topPages : [];
 
-          if (!navRows || navRows.length === 0) {
-            navClicksEl.innerHTML = '<div style="color:#6b7280;font-size:13px">No nav clicks yet.<br><small style="font-size:11px;margin-top:4px;display:block">Click bottom nav items to see counts.</small></div>';
-          } else {
-            navClicksEl.innerHTML = navRows.map(item => `
-              <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #e5e7eb">
-                <div style="font-size:14px;font-weight:500;text-transform:capitalize">${item.nav_key}</div>
-                <div style="font-size:13px;color:#6b7280">${item.click_count.toLocaleString()} clicks</div>
-              </div>
-            `).join('');
-          }
-        } catch (e) {
-          console.error('Nav clicks error:', e);
-          navClicksEl.innerHTML = '<div style="color:#6b7280;font-size:13px">Failed to load nav clicks</div>';
+        // Build a quick lookup: path -> views
+        const pathMap = new Map();
+        topPages.forEach(p => {
+          const key = p.path || '/';
+          pathMap.set(key, (pathMap.get(key) || 0) + (p.views || 0));
+        });
+
+        const items = [
+          { key: 'home', label: 'Home', path: '/' },
+          { key: 'about', label: 'About', path: '/about' },
+          { key: 'services', label: 'Services', path: '/services' },
+          { key: 'team', label: 'Team', path: '/team' },
+          { key: 'contact', label: 'Contact', path: '/contact' }
+        ];
+
+        const navStats = items
+          .map(item => ({
+            label: item.label,
+            key: item.key,
+            count: pathMap.get(item.path) || 0
+          }))
+          .filter(item => item.count > 0);
+
+        if (!navStats.length) {
+          navClicksEl.innerHTML = '<div style="color:#6b7280;font-size:13px">No nav traffic yet.<br><small style="font-size:11px;margin-top:4px;display:block">Visits to Home, About, Services, Team and Contact will appear here.</small></div>';
+        } else {
+          navClicksEl.innerHTML = navStats.map(item => `
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #e5e7eb">
+              <div style="font-size:14px;font-weight:500">${item.label}</div>
+              <div style="font-size:13px;color:#6b7280">${item.count.toLocaleString()} visits</div>
+            </div>
+          `).join('');
         }
       }
 
@@ -959,8 +950,8 @@
             }
           }
 
-          // Nav menu click stats - now extracted to separate function for real-time updates
-          await loadNavClicks();
+          // Nav menu click stats - reuse pageview stats from topPages
+          renderNavClicksFromStats(stats);
 
           // Core Web Vitals with progress bars (lower is better, so invert for visual)
           const vitals = [
