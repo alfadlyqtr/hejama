@@ -60,16 +60,26 @@ if (typeof window !== 'undefined') {
       const device = detectDevice();
       const browser = detectBrowser();
 
-      await supabase.from('page_views').insert({
+      const navData = {
         path,
         section: 'nav:' + String(sectionKey || '').toLowerCase(),
         country: null,
         device,
         browser,
         referrer
-      });
-    } catch (_e) {
-      // ignore
+      };
+
+      console.log('🔵 Tracking nav click:', navData);
+
+      const result = await supabase.from('page_views').insert(navData);
+      
+      if (result.error) {
+        console.error('❌ Nav click insert error:', result.error);
+      } else {
+        console.log('✅ Nav click tracked successfully');
+      }
+    } catch (e) {
+      console.error('❌ Nav click tracking exception:', e);
     }
   };
 }
