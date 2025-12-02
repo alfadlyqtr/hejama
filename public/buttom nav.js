@@ -5,6 +5,7 @@
   const LINKS = [
     { key: 'home', href: '/', label: 'Home', icon: 'home', i18nKey: 'nav.home' },
     { key: 'about', href: '/about', label: 'About', icon: 'info', i18nKey: 'nav.about' },
+    { key: 'services', href: '/services', label: 'Services', icon: 'sparkles', i18nKey: 'nav.services' },
     { key: 'team', href: '/team', label: 'Team', icon: 'users', i18nKey: 'nav.team' },
     { key: 'contact', href: '/contact', label: 'Contact', icon: 'phone', i18nKey: 'nav.contact' }
   ];

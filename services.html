@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full i18n-pending" translate="no">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="google" content="notranslate" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <link rel="icon" type="image/png" href="/uploads/logo.png" />
+    <title>hijama · Services</title>
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <style>.i18n-pending [data-i18n], .i18n-pending [data-i18n-html]{visibility:hidden}</style>
+    <script>(function(){var qs=new URLSearchParams(location.search);var stored=null;try{stored=localStorage.getItem('lang')}catch(_){stored=null}var lang=(qs.get('lang')||stored||'en').toLowerCase();var isAR=lang.startsWith('ar');document.documentElement.lang=isAR?'ar':'en';document.documentElement.dir=isAR?'rtl':'ltr';document.documentElement.classList.toggle('rtl',isAR);if(!stored){try{localStorage.setItem('lang',isAR?'ar':'en')}catch(_){}}})();</script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="/i18n.js"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter','system-ui','ui-sans-serif','Segoe UI','Roboto','Helvetica Neue','Arial','Noto Sans','Apple Color Emoji','Segoe UI Emoji','Segoe UI Symbol'],
+            },
+            colors: {
+              gold: { DEFAULT: '#c5a052', dark: '#a78842', light: '#e3cb86' },
+              turquoise: { DEFAULT: '#14b8a6', dark: '#0d9488', light: '#5eead4' },
+            }
+          }
+        }
+      };
+    </script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+      html, body { height:100%; overflow-x:hidden; }
+      body{
+        background:
+          radial-gradient(circle at 20% 10%, rgba(139,92,246,0.15) 0%, transparent 50%),
+          radial-gradient(circle at 80% 80%, rgba(236,72,153,0.12) 0%, transparent 50%),
+          radial-gradient(circle at 40% 60%, rgba(20,184,166,0.1) 0%, transparent 50%),
+          linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        margin:0; padding:0;
+      }
+    </style>
+    <script>window.HEJAMA_TRACK_PATH = '/services';</script>
+  </head>
+  <body class="flex flex-col min-h-screen">
+    <main class="flex-1 flex items-center justify-center px-4">
+      <div class="text-center max-w-2xl mx-auto">
+        <div class="mb-6 inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-br from-purple-500 to-turquoise text-white">
+          <i data-lucide="sparkles" class="w-10 h-10"></i>
+        </div>
+        <h1 class="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-purple-600 to-turquoise bg-clip-text text-transparent">
+          Our Services
+        </h1>
+        <p class="text-lg text-gray-600 mb-8">
+          Expert treatments tailored to your wellness journey
+        </p>
+        <div class="grid gap-6 md:grid-cols-2 text-left">
+          <div class="p-6 bg-white rounded-2xl shadow-lg">
+            <div class="w-12 h-12 rounded-full bg-gold/10 flex items-center justify-center mb-4">
+              <i data-lucide="droplet" class="w-6 h-6 text-gold"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-2">Cupping Services</h3>
+            <p class="text-gray-600">Wet, dry, sliding flash, electric, magnetic, facial</p>
+          </div>
+          <div class="p-6 bg-white rounded-2xl shadow-lg">
+            <div class="w-12 h-12 rounded-full bg-turquoise/10 flex items-center justify-center mb-4">
+              <i data-lucide="activity" class="w-6 h-6 text-turquoise"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-2">Therapies</h3>
+            <p class="text-gray-600">Physiotherapy, massage, lymphatic drainage, reflexology</p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script src="/i18n.js"></script>
+    <script src="/the top.js"></script>
+    <script src="/buttom nav.js"></script>
+    <script src="/icons.js"></script>
+    <script src="/footer.js"></script>
+    <script>
+      if (window.lucide?.createIcons) window.lucide.createIcons();
+    </script>
+  </body>
+</html>
