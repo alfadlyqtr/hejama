@@ -637,8 +637,32 @@
         loadAnalytics();
       });
 
-      // Nav clicks realtime helper kept as a no-op (we now derive nav stats from page_views)
-      function setupNavClicksRealtime() {}
+      // Nav clicks realtime helper: subscribe to page_views inserts so counts update automatically
+      let navClicksSubscription = null;
+      function setupNavClicksRealtime() {
+        if (!window.supabase) return;
+
+        if (navClicksSubscription) {
+          try {
+            supabase.removeChannel(navClicksSubscription);
+          } catch (_) {}
+        }
+
+        try {
+          navClicksSubscription = supabase
+            .channel('page-views-nav-clicks')
+            .on('postgres_changes',
+              { event: 'INSERT', schema: 'public', table: 'page_views' },
+              () => {
+                // New page view arrived → refresh Nav Menu Clicks panel
+                loadNavClicksFromPageViews();
+              }
+            )
+            .subscribe();
+        } catch (e) {
+          console.error('Failed to setup nav clicks realtime subscription', e);
+        }
+      }
 
       // Load Nav Menu Clicks directly from page_views for the last 30 days
       async function loadNavClicksFromPageViews() {
