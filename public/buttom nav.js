@@ -102,6 +102,8 @@
   document.querySelectorAll('.mh-nav a').forEach(a => {
     a.addEventListener('click', function(){
       const key = a.dataset.key || 'unknown';
+      console.log('🔵 Nav button clicked:', key);
+      
       // Dead simple: just POST the click, no fancy tracking
       fetch('https://tpcjpbbfctlybywekhfq.supabase.co/rest/v1/rpc/increment_nav_click', {
         method: 'POST',
@@ -110,7 +112,17 @@
           'apikey': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRwY2pwYmJmY3RseWJ5d2VraGZxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3MzI1MzQwNzEsImV4cCI6MjA0ODExMDA3MX0.r_T7vJqy3xqKjKHQU_DKJCZPRdUzQDFXC3ioJEe4Fhk'
         },
         body: JSON.stringify({ nav_key: key })
-      }).catch(() => {}); // ignore errors, just fire and forget
+      })
+      .then(res => {
+        if (res.ok) {
+          console.log('✅ Click recorded for:', key);
+        } else {
+          console.error('❌ Click failed:', res.status, res.statusText);
+        }
+      })
+      .catch(err => {
+        console.error('❌ Click error:', err);
+      });
     });
   });
 
