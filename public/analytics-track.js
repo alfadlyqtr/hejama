@@ -66,15 +66,26 @@ if (typeof window !== 'undefined') {
         country: null,
         device,
         browser,
-        referrer
+        referrer,
+        occurred_at: new Date().toISOString()
       };
 
       console.log('🔵 Tracking nav click:', navData);
 
-      const result = await supabase.from('page_views').insert(navData);
+      // Use direct fetch to bypass tracking prevention blocking Supabase client
+      const response = await fetch('https://tpcjpbbfctlybywekhfq.supabase.co/rest/v1/page_views', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'apikey': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRwY2pwYmJmY3RseWJ5d2VraGZxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3MzI1MzQwNzEsImV4cCI6MjA0ODExMDA3MX0.r_T7vJqy3xqKjKHQU_DKJCZPRdUzQDFXC3ioJEe4Fhk',
+          'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRwY2pwYmJmY3RseWJ5d2VraGZxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3MzI1MzQwNzEsImV4cCI6MjA0ODExMDA3MX0.r_T7vJqy3xqKjKHQU_DKJCZPRdUzQDFXC3ioJEe4Fhk',
+          'Prefer': 'return=minimal'
+        },
+        body: JSON.stringify(navData)
+      });
       
-      if (result.error) {
-        console.error('❌ Nav click insert error:', result.error);
+      if (!response.ok) {
+        console.error('❌ Nav click insert error:', response.status, response.statusText);
       } else {
         console.log('✅ Nav click tracked successfully');
       }
